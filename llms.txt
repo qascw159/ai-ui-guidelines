@@ -2,6 +2,11 @@
 
 > 以 Apple Human Interface Guidelines 为主要参考的独立 Web 组件库。用同一版本的 CSS 和 HTML 复用视觉与结构，用业务代码补齐实际交互。
 
+## 快速检索 / Quick lookup
+
+- [轻量清单 / Component registry](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/components/registry.json) 只含元数据。先按 id、label、group、usage 和 states 选组件。按 categories[category] 找到目录，读取 components/<目录>/<id>.html，或用 npm 的 getComponent(id) 获取含资源的 HTML。
+- [English guide](https://github.com/qascw159/ai-ui-guidelines/blob/main/README.en.md) Start with components/registry.json to select a component without loading images. Use ui.json for a self-contained copy with the matching HTML, CSS, scripts and guidelines.
+
 ## 获取
 
 - [完整 ZIP](https://github.com/qascw159/ai-ui-guidelines/archive/refs/heads/main.zip) 下载后解压，打开 index.html 预览。需要可重复构建时固定 Git 提交并使用该版本下的全部文件。

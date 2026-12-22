@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.webp binary
+/index.html linguist-generated=true
+/preview.html linguist-generated=true
+/ui.json linguist-generated=true

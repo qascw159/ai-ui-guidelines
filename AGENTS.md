@@ -17,7 +17,7 @@
 
 需要的组件未收录时，先组合现有组件。仍有缺口时，复用现有变量定义局部样式，在交付说明中列明新增部分。
 
-维护组件库本身时，编辑 `index.html` 中的组件片段及其元数据，再更新样式、行为与文档。运行 `python3 scripts/build.py` 生成 `ui.json` 和 `preview.html`，用 `python3 scripts/build.py --check` 检查同步情况。
+维护组件库时，先读 [贡献指南](CONTRIBUTING.md)。使用 [轻量清单](components/registry.json) 登记元数据，编辑 `components/<目录>/<id>.html` 片段。预览外壳在 `demo/index.template.html`。更新样式、行为与文档后，运行 `npm run build` 生成 `index.html`、`ui.json` 和 `preview.html`，用 `npm run check` 检查同步、清单、颜色和打包结果，用 `npm test` 完成交互测试。
 
 ## 交付说明
 

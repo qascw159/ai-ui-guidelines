@@ -45,7 +45,8 @@ $("#copy-source").onclick = () => copy(sourceText);
 $("#install").onclick = () => copy($("#install-command").textContent);
 $("#prompt").onclick = () => copy($("#prompt-text").textContent.trim());
 
-const labels = { type: "Typography", market: "Market", segment: "Segmented Control", bars: "Bar Chart", allocation: "Donut Chart", numeric: "Numbers", code: "Code Block", rank: "Bar Ranking", trend: "Area Chart", modal: "Dialog", sheet: "Action Sheet", heatmap: "Heatmap", candlestick: "Candlestick", avatars: "Avatar Group" };
+const registry = JSON.parse($("#registry").textContent);
+const metadata = new Map(registry.components.map(entry => [entry.id, entry]));
 // Small illustrations for the library index, drawn on a shared 36px grid.
 const icons = {
   "全部": '<rect x="4" y="4" width="11" height="11" rx="3"/><rect x="21" y="4" width="11" height="11" rx="3"/><rect x="4" y="21" width="11" height="11" rx="3"/><rect x="21" y="21" width="11" height="11" rx="3"/>',
@@ -59,23 +60,19 @@ const icons = {
   "导航": '<circle cx="18" cy="18" r="15"/><path d="m26 10-5 11-11 5 5-11Z"/>',
   "反馈": '<path d="M3 9a5 5 0 0 1 5-5h20a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H17l-8 6v-6H8a5 5 0 0 1-5-5Z"/><path d="M10 16h.5m7 0h.5m7 0h.5" stroke-width="3"/>'
 };
-const webGroups = new Map([
-  ["#web", "全部"], ["#web/showcase", "官网展示"], ["#web/workspace", "工作区"],
-  ["#web/data", "数据管理"], ["#web/forms", "表单与操作"]
-]);
+const webGroups = new Map([["#web", "全部"], ...Object.entries(registry.webGroups)]);
 const search = $("#search");
 let currentCategory = "全部";
 let currentGroup = "全部";
 
 for (const article of articles) {
   const sample = article.querySelector(".sample");
-  const metadata = [...sample.childNodes].find(node => node.nodeType === Node.COMMENT_NODE);
-  const info = JSON.parse(metadata.data.trim().slice("component".length));
-  const html = sample.innerHTML.replace(/<!--[\s\S]*?-->/g, "").trim();
+  const info = metadata.get(article.dataset.id);
+  const html = sample.innerHTML.trim();
   const heading = document.createElement("h2");
   heading.textContent = info.name;
   const label = document.createElement("small");
-  label.textContent = info.label || labels[info.id] || info.id[0].toUpperCase() + info.id.slice(1);
+  label.textContent = info.label;
   const button = document.createElement("button");
   button.className = "icon-btn source";
   button.type = "button";
@@ -129,7 +126,8 @@ for (const [hash, group] of webGroups) {
   button.onclick = () => selectWebGroup(hash);
   $("#web-filters").append(button);
 }
-for (const [category, icon] of Object.entries(icons)) {
+for (const category of ["全部", ...Object.keys(registry.categories)]) {
+  const icon = icons[category] || icons["全部"];
   const button = document.createElement("button");
   button.type = "button";
   button.dataset.category = category;

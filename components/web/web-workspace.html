@@ -1,0 +1,82 @@
+<div class="ui-web-workspace">
+  <div class="ui-web-shell">
+    <aside aria-label="项目导航">
+      <strong>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 3.5 11 6v15L1 18.5zm12 2.6L20 2v13.7l-7 4.1zM22 6l2-.5v13L15 21l7-4z"/></svg>
+        田野编辑室
+      </strong>
+      <div role="group" aria-label="项目范围">
+        <button type="button" data-scope="all" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></svg>
+          全部项目
+        </button>
+        <button type="button" data-scope="mine" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
+          我的项目
+        </button>
+        <button type="button" data-scope="star" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.5 7 1-5 5 1.2 7L12 18l-6.3 3.5 1.2-7-5-5 7-1Z"/></svg>
+          已收藏
+        </button>
+      </div>
+      <div class="ui-web-user"><span>安</span><b>安然</b>图片编辑</div>
+    </aside>
+    <div class="ui-web-desk">
+      <div class="ui-web-topline">
+        <button type="button" aria-label="收起侧栏" aria-expanded="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16M5.5 9h.1m-.1 3h.1"/></svg>
+        </button>
+        <b>全部项目</b>
+        <label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" aria-label="搜索项目或负责人" placeholder="搜索项目或负责人">
+        </label>
+      </div>
+      <div class="ui-web-desk-body">
+        <table aria-label="项目进展">
+          <thead><tr><th>项目名称</th><th>负责人</th><th>进度</th><th>截稿日</th><th>收藏</th></tr></thead>
+          <tbody>
+            <tr data-mine>
+              <th scope="row"><span>
+                <svg viewBox="0 0 60 44" aria-hidden="true"><rect width="60" height="44" fill="#dae5eb"/><path d="M0 28 21 8l10 10L44 5l16 16v23H0Z" fill="#fff"/><path d="m4 35 17-27-4 12 6-3 2 6L44 5 33 24l14-9 13 12v17H0" fill="#8da5b8"/><path d="m0 23 16 5 7 5 14-5 6 1 17-10v25H0" fill="#455d6a"/><path d="M0 37q20 3 36-3l24-4v14H0Z" fill="#213a42"/></svg>
+                山川影集
+              </span></th><td>安然</td>
+              <td><progress value="75" max="100" aria-label="山川影集"></progress>75%</td>
+              <td><time datetime="2026-06-18">6 月 18 日</time></td><td><button type="button" aria-label="收藏山川影集" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.5 7 1-5 5 1.2 7L12 18l-6.3 3.5 1.2-7-5-5 7-1Z"/></svg></button></td>
+            </tr>
+            <tr>
+              <th scope="row"><span>
+                <svg viewBox="0 0 60 44" aria-hidden="true"><rect width="60" height="44" fill="#eedac0"/><circle cx="42" cy="15" r="8" fill="#bf5636"/><path d="M0 18 15 26h45v18H0Z" fill="#859795"/><path d="M0 12 12 19l12 2 13 8-37 3Z" fill="#364443"/><path d="M0 41q16-6 41-7L60 30v14H0Z" fill="#faf4dc"/><path d="M0 36q34 2 54-9-8 6-54 12" fill="#fff6dc"/></svg>
+                海岸线特刊
+              </span></th><td>许宁</td>
+              <td><progress value="42" max="100" aria-label="海岸线特刊"></progress>42%</td>
+              <td><time datetime="2026-06-24">6 月 24 日</time></td><td><button type="button" aria-label="收藏海岸线特刊" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.5 7 1-5 5 1.2 7L12 18l-6.3 3.5 1.2-7-5-5 7-1Z"/></svg></button></td>
+            </tr>
+            <tr data-mine>
+              <th scope="row"><span>
+                <svg viewBox="0 0 60 44" aria-hidden="true"><rect width="60" height="44" fill="#c5cbb5"/><path d="M13 44Q25 25 52 2" stroke="#294b43" stroke-width="1.25"/><path d="M18 39Q-2 22 7 1q19 20 11 38 16-15 42-9-20 16-42 9m12-17Q17 10 28 0q11 6 2 22 8-12 30-14-4 15-30 14" fill="#355647"/><path d="M0 24q12 10 14 20H0ZM30 44q15-4 30-20v20" fill="#1b3932"/></svg>
+                林间植物志
+              </span></th><td>安然</td>
+              <td><progress value="28" max="100" aria-label="林间植物志"></progress>28%</td>
+              <td><time datetime="2026-07-05">7 月 5 日</time></td><td><button type="button" aria-label="收藏林间植物志" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.5 7 1-5 5 1.2 7L12 18l-6.3 3.5 1.2-7-5-5 7-1Z"/></svg></button></td>
+            </tr>
+            <tr>
+              <th scope="row"><span>
+                <svg viewBox="0 0 60 44" aria-hidden="true"><rect width="60" height="44" fill="#c9c8c5"/><path d="M0 28 23 20v24H0ZM30 7l30 10v27H30" fill="#535558"/><path d="M0 18 30 7v37H0M45 28l15-6v22H45" fill="#f5f3e8"/><path d="M4 27l21-8m-21 16 21-8M4 43l21-8" stroke="#62636a" stroke-width="3"/><path d="M30 7v37h7V10" fill="#191a1f"/></svg>
+                城市建筑年鉴
+              </span></th><td>林可</td>
+              <td><progress value="100" max="100" aria-label="城市建筑年鉴"></progress>100%</td>
+              <td><time datetime="2026-06-08">6 月 8 日</time></td><td><button type="button" aria-label="收藏城市建筑年鉴" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.5 7 1-5 5 1.2 7L12 18l-6.3 3.5 1.2-7-5-5 7-1Z"/></svg></button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ui-web-no-match" hidden>没有匹配的项目。<button type="button">查看全部</button></div>
+        <dl aria-live="polite" aria-atomic="true">
+          <div><dt>项目总数</dt><dd>4</dd></div>
+          <div><dt>进行中</dt><dd>3</dd></div>
+          <div><dt>已完成</dt><dd>1</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>

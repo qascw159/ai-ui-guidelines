@@ -1,9 +1,8 @@
-"""从组件预览生成自包含的 ui.json 和 preview.html。仅使用 Python 标准库。"""
+"""从组件清单与片段生成 index.html、ui.json 和 preview.html。仅使用 Python 标准库。"""
 import argparse
 import base64
 import json
 import re
-import textwrap
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -62,33 +61,82 @@ class ClassCheck(HTMLParser):
                         require(cls in self.defined, f"组件样式未定义 .{cls}")
 
 
-def parse_components(html, css):
-    checker = ClassCheck(css)
-    components = []
-    seen = set()
-    markers = list(re.finditer(r"<!--\s*(/?)component\b(.*?)-->", html, flags=re.S))
-    require(markers and len(markers) % 2 == 0, "组件标记为空或没有配对")
-    for start, end in zip(markers[::2], markers[1::2]):
-        require(not start[1] and end[1] and not end[2].strip(), "组件标记顺序错误或存在嵌套")
-        snippet = html[start.end():end.start()]
-        entry = json.loads(start[2])
-        require(isinstance(entry, dict), "组件元数据必须是对象")
-        for key in ("id", "name", "category", "usage"):
-            require(isinstance(entry.get(key), str) and entry[key].strip(), f"缺少组件字段 {key}")
-        key = entry["id"]
-        require(key not in seen, f"组件 ID 重复 {key}")
-        seen.add(key)
-        states = entry.get("states")
-        require(isinstance(states, list) and states and all(isinstance(s, str) and s.strip() for s in states),
+SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
+REQUIRED = {"id", "name", "label", "category", "usage", "states"}
+OPTIONAL = {"group", "wide", "research"}
+
+
+def nonempty(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def validate_registry(registry):
+    """Return source paths in display order. Reject unknown fields and ambiguous IDs."""
+    require(isinstance(registry, dict), "组件清单必须为对象")
+    categories = registry.get("categories")
+    groups = registry.get("webGroups")
+    items = registry.get("components")
+    require(isinstance(categories, dict) and categories and all(
+        nonempty(name) and name != "全部" and nonempty(folder) and SLUG.fullmatch(folder)
+        for name, folder in categories.items()), "无效分类或目录名")
+    require(len(set(categories.values())) == len(categories), "分类目录重复")
+    require(isinstance(groups, dict) and all(
+        re.fullmatch(r"#web/[a-z][a-z0-9-]*", route) and nonempty(name) and name != "全部"
+        for route, name in groups.items()), "无效 Web 分组")
+    require(len(set(groups.values())) == len(groups), "Web 分组重复")
+    require(isinstance(items, list) and items, "清单缺少组件")
+    paths = {}
+    for index, item in enumerate(items):
+        require(isinstance(item, dict), f"components[{index}] 必须为对象")
+        key = item.get("id")
+        require(nonempty(key) and SLUG.fullmatch(key), f"无效组件 ID {key}")
+        require(key not in paths, f"组件 ID 重复 {key}")
+        unknown = item.keys() - REQUIRED - OPTIONAL
+        require(not unknown, f"{key} 未知字段 {sorted(unknown)}")
+        for field in REQUIRED - {"states"}:
+            require(nonempty(item.get(field)), f"{key} 缺少字段 {field}")
+        category = item["category"]
+        require(category in categories, f"{key} 未登记的分类 {category}")
+        if category == "Web":
+            require(item.get("group") in groups.values(), f"{key} 无效 Web 分组")
+        else:
+            require("group" not in item, f"{key} 非 Web 组件不能指定 Web 分组")
+        for flag in ("wide", "research"):
+            require(isinstance(item.get(flag, False), bool), f"{key} 的 {flag} 必须为布尔值")
+        states = item.get("states")
+        require(isinstance(states, list) and states and all(map(nonempty, states)),
                 f"{key} 需要非空状态列表")
         require(len(states) == len(set(states)), f"{key} 状态重复")
-        require(snippet.strip(), f"{key} 片段为空")
+        paths[key] = Path("components", categories[category], key + ".html")
+    return paths
+
+
+def render_catalog(template, registry, css, version):
+    paths = validate_registry(registry)
+    sources = {path.relative_to(ROOT) for path in (ROOT / "components").rglob("*.html")}
+    expected = set(paths.values())
+    require(expected == sources,
+            f"缺少片段 {sorted(map(str, expected - sources))}，未登记片段 {sorted(map(str, sources - expected))}")
+    checker = ClassCheck(css)
+    cards, components = [], []
+    for item in registry["components"]:
+        key = item["id"]
+        snippet = read(paths[key]).strip()
         checker.feed(snippet)
         checker.close()
         checker.reset()
-        entry["html"] = textwrap.dedent(snippet).strip()
-        components.append(entry)
-    return components
+        flags = {"web": item["category"] == "Web", "wide": item.get("wide"), "research": item.get("research")}
+        attrs = "".join(f" data-{flag}" for flag, active in flags.items() if active)
+        cards.append(f'<article data-id="{key}"{attrs}>\n<div class="sample">\n{snippet}\n</div>\n</article>')
+        components.append({**item, "html": embed_images(snippet)})
+
+    # Metadata is JSON data, never executable JavaScript. A label may contain a literal </script>.
+    config = json.dumps(registry, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    slots = {"registry": config, "version": version, "components": "\n\n".join(cards)}
+    for name in slots:
+        require(template.count("{{" + name + "}}") == 1, f"模板需要且仅需一个 {name} 插槽")
+    html = re.sub(r"\{\{(registry|version|components)\}\}", lambda m: slots[m[1]], template)
+    return html, components
 
 
 def image_data(path):
@@ -128,17 +176,21 @@ def standalone(html, files):
 
 
 def build():
-    html = read("index.html")
+    version = json.loads(read("package.json"))["version"]
+    registry = json.loads(read("components/registry.json"))
     files = {path: read(path) for path in STYLES + SCRIPTS}
+    html, components = render_catalog(read("demo/index.template.html"), registry,
+                                      files["styles/components.css"], version)
     kit = {
-        "version": json.loads(read("package.json"))["version"],
+        "version": version,
         "guidelines": {path: read(path) for path in ("AGENTS.md", "DESIGN.md")},
         "tokens": parse_tokens(files["styles/tokens.css"]),
-        "components": parse_components(embed_images(html), files["styles/components.css"]),
+        "components": components,
         "styles": {Path(p).name: files[p] for p in STYLES if p.startswith("styles/")},
         "javascript": files["styles/behaviors.js"],
     }
     return {
+        "index.html": html,
         "ui.json": json.dumps(kit, ensure_ascii=False, indent=2) + "\n",
         "preview.html": standalone(html, files),
     }

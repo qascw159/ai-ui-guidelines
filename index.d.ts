@@ -4,6 +4,8 @@ export interface Component {
   readonly category: string;
   readonly group?: string;
   readonly label?: string;
+  readonly wide?: boolean;
+  readonly research?: boolean;
   readonly usage: string;
   readonly states: readonly string[];
   readonly html: string;

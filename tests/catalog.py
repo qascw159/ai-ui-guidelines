@@ -13,8 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 CARDS = "article[data-id]"
 KIT = json.loads((ROOT / "ui.json").read_text(encoding="utf-8"))
 COMPONENTS = KIT["components"]
-RESEARCH_IDS = {item["id"] for item in COMPONENTS if "ui-figure" in item["html"]}
-WEB_IDS = {item["id"] for item in COMPONENTS if item["category"] == "Web"}
+REGISTRY = json.loads((ROOT / "components/registry.json").read_text(encoding="utf-8"))
+RESEARCH_IDS = {item["id"] for item in REGISTRY["components"] if item.get("research")}
+WEB_IDS = {item["id"] for item in REGISTRY["components"] if item["category"] == "Web"}
 SHOWCASE_IDS = {"web-product", "web-editorial"}
 WIDTHS = (360, 768, 1440)
 
@@ -35,7 +36,7 @@ def check_clipboard(page, expected):
 
 
 def check_layout(page):
-    counts = {"variables": 0, "rules": 0, "research": 12, "web": len(WEB_IDS), "library": len(COMPONENTS)}
+    counts = {"variables": 0, "rules": 0, "research": len(RESEARCH_IDS), "web": len(WEB_IDS), "library": len(COMPONENTS)}
     for width in WIDTHS:
         page.set_viewport_size({"width": width, "height": 900})
         for theme in ("light", "dark"):
@@ -95,7 +96,7 @@ def check_catalog(page):
 
 def check_figures(page, export=False):
     figures = page.locator(".ui-figure:visible")
-    expect(figures).to_have_count(12)
+    expect(figures).to_have_count(len(RESEARCH_IDS))
     ids = figures.evaluate_all("items => items.map(el => el.closest('[data-id]').dataset.id)")
     assert set(ids) == RESEARCH_IDS, ids
     for figure in figures.all():
@@ -122,7 +123,7 @@ def check_figures(page, export=False):
 def check_research(page):
     route(page, "research")
     visible = page.locator(CARDS + ":visible")
-    expect(visible).to_have_count(12)
+    expect(visible).to_have_count(len(RESEARCH_IDS))
     assert set(visible.evaluate_all("items => items.map(el => el.dataset.id)")) == RESEARCH_IDS
     check_figures(page, export=True)
 
@@ -155,29 +156,31 @@ def check_web_showcase(page, *, embedded):
 def check_web_filters(page):
     cards = page.locator(CARDS + ":visible")
     filters = page.locator("#web-filters")
-    groups = {"工作区": "workspace", "数据管理": "data", "表单与操作": "forms"}
-    expect(filters.locator("button[data-group]")).to_have_count(len(groups) + 2)
+    groups = REGISTRY["webGroups"]
+    expect(filters.locator("button[data-group]")).to_have_count(len(groups) + 1)
     seen = set()
-    for group in groups:
+    for route_name, group in groups.items():
         filters.locator(f'button[data-group="{group}"]').click()
-        assert page.url.endswith("#web/" + groups[group])
+        assert page.url.endswith(route_name)
         ids = set(cards.evaluate_all("cards => cards.map(card => card.dataset.id)"))
-        assert ids and not seen.intersection(ids), (group, ids)
+        expected = {item["id"] for item in REGISTRY["components"] if item.get("group") == group}
+        assert ids and ids == expected and not seen.intersection(ids), (group, ids)
         seen.update(ids)
-    assert seen == WEB_IDS - SHOWCASE_IDS, seen
+    assert seen == WEB_IDS, seen
 
     # 在「官网展示」内搜索，清空输入保留分组，清除筛选则回到全部 Web 组件。
     filters.locator('button[data-group="官网展示"]').click()
     assert page.url.endswith("#web/showcase")
     page.reload()
     expect(filters.locator('[data-group="官网展示"]')).to_have_attribute("aria-pressed", "true")
-    assert set(cards.evaluate_all("cards => cards.map(card => card.dataset.id)")) == SHOWCASE_IDS
+    assert SHOWCASE_IDS <= set(cards.evaluate_all("cards => cards.map(card => card.dataset.id)"))
+    showcase_count = cards.count()
     search = page.locator("#search")
     search.fill("web-product")
     expect(cards).to_have_count(1)
     expect(cards).to_have_attribute("data-id", "web-product")
     search.fill("")
-    expect(cards).to_have_count(len(SHOWCASE_IDS))
+    expect(cards).to_have_count(showcase_count)
     search.fill("web-table")
     expect(cards).to_have_count(0)
     expect(page.locator("#empty")).to_be_visible()
@@ -470,8 +473,8 @@ def check_bundle(browser):
 
 
 def main():
-    assert len(RESEARCH_IDS) == 12, RESEARCH_IDS
-    assert len(WEB_IDS) == 14, WEB_IDS
+    assert {"grouped-bar", "scatter", "pie", "error-bar"} <= RESEARCH_IDS
+    assert SHOWCASE_IDS | {"web-workspace", "web-table"} <= WEB_IDS
     handler = partial(SimpleHTTPRequestHandler, directory=str(ROOT))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as runner:
         Thread(target=server.serve_forever, daemon=True).start()

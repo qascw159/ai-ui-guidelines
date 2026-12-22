@@ -880,10 +880,31 @@
 
 .ui-web-table :is([data-controls], [data-pages]) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-2); }
 .ui-web-table [data-controls] label { position: relative; flex: 0 1 264px; min-width: 0; max-width: 100%; }
-.ui-web-table [data-controls] svg { position: absolute; width: 18px; left: 12px; color: var(--ui-muted); pointer-events: none; }
+.ui-web-table [data-controls] svg { position: absolute; inset-block-start: 50%; transform: translateY(-50%); color: var(--ui-muted); pointer-events: none; }
+.ui-web-table [data-controls] label svg { width: 18px; height: 18px; inset-inline-start: var(--ui-space-3); }
 .ui-web-table input[type=search], .ui-web-table select { background: var(--ui-bg); border-radius: var(--ui-radius-sm); }
-.ui-web-table input[type=search] { width: 100%; padding-left: 38px; cursor: text; }
+.ui-web-table input[type=search] { width: 100%; padding-inline-start: 38px; cursor: text; }
 .ui-web-table input::placeholder { color: var(--ui-muted); opacity: 1; }
+/* Keep the native picker. Reserve an inset, an icon and a gap even when the toolbar wraps. */
+.ui-web-table [data-status-filter] {
+  position: relative; display: inline-flex; flex: none; max-inline-size: 100%;
+  --arrow-size: 16px;
+  --arrow-inset: var(--ui-space-3);
+  --arrow-space: calc(var(--arrow-inset) + var(--arrow-size) + var(--ui-space-2));
+}
+.ui-web-table [data-status-filter] select {
+  -webkit-appearance: none; appearance: none;
+  padding-inline: var(--ui-space-3) var(--arrow-space);
+  min-inline-size: min(100%, calc(4em + var(--ui-space-4) + var(--arrow-space)));
+  text-align: start; white-space: nowrap;
+}
+.ui-web-table [data-status-filter] svg {
+  width: var(--arrow-size); height: var(--arrow-size); inset-inline-end: var(--arrow-inset);
+}
+@media (forced-colors: active) {
+  .ui-web-table [data-status-filter] select { appearance: auto; padding-inline-end: var(--ui-space-2); }
+  .ui-web-table [data-status-filter] svg { display: none; }
+}
 .ui-web-table [data-reset] { margin-inline-start: auto; background: transparent; color: var(--ui-muted); }
 .ui-web-table [data-batch] { border-radius: var(--ui-radius-sm); }
 .ui-web-table [data-batch]:disabled { background: var(--ui-bg); color: var(--ui-muted); opacity: 1; }
@@ -922,7 +943,7 @@
 .ui-web-table thead button:hover { color: var(--ui-primary); }
 @container (max-width: 600px) {
   .ui-web-table [data-controls] label { flex-basis: 100%; }
-  .ui-web-table [data-controls] :is(button,select) { padding-inline: var(--ui-space-2); }
+  .ui-web-table [data-controls] button { padding-inline: var(--ui-space-2); }
 }
 
 /* 文件树 */

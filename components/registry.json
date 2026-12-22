@@ -1,0 +1,1005 @@
+{
+  "categories": {
+    "Web": "web",
+    "基础": "basic",
+    "表单": "forms",
+    "排版": "typography",
+    "图表": "charts",
+    "金融": "finance",
+    "布局": "layout",
+    "导航": "navigation",
+    "反馈": "feedback"
+  },
+  "webGroups": {
+    "#web/showcase": "官网展示",
+    "#web/workspace": "工作区",
+    "#web/data": "数据管理",
+    "#web/forms": "表单与操作"
+  },
+  "components": [
+    {
+      "id": "button",
+      "name": "按钮",
+      "label": "Button",
+      "category": "基础",
+      "usage": "单个操作区只突出一个主要操作。点击体验示例反馈。",
+      "states": [
+        "正常",
+        "按下",
+        "禁用"
+      ]
+    },
+    {
+      "id": "market",
+      "name": "行情走势",
+      "label": "Market",
+      "category": "金融",
+      "usage": "相对昨收展示模拟日内走势，切换市场配色保留方向。",
+      "states": [
+        "红涨绿跌",
+        "绿涨红跌"
+      ]
+    },
+    {
+      "id": "switch",
+      "name": "开关",
+      "label": "Switch",
+      "category": "表单",
+      "usage": "适用于即时生效的二元设置。点击整行或用空格键切换。",
+      "states": [
+        "开",
+        "关"
+      ]
+    },
+    {
+      "id": "type",
+      "name": "文字层级",
+      "label": "Typography",
+      "category": "排版",
+      "usage": "页面标题、分区标题、正文和说明使用连续的语义层级。",
+      "states": [
+        "默认"
+      ]
+    },
+    {
+      "id": "allocation",
+      "name": "环形图",
+      "label": "Donut Chart",
+      "category": "图表",
+      "usage": "分项之和等于总体，图例标明每项占比。",
+      "states": [
+        "默认"
+      ]
+    },
+    {
+      "id": "segment",
+      "name": "分段控制器",
+      "label": "Segmented Control",
+      "category": "基础",
+      "usage": "在同层级的互斥视图之间切换。",
+      "states": [
+        "选中",
+        "未选中"
+      ]
+    },
+    {
+      "id": "candlestick",
+      "name": "K 线图",
+      "label": "Candlestick",
+      "category": "金融",
+      "usage": "拖动图表或用方向键选择分钟，查看该分钟的开盘、最高、最低与收盘价。",
+      "states": [
+        "默认",
+        "选择分钟",
+        "键盘焦点"
+      ]
+    },
+    {
+      "id": "bars",
+      "name": "柱状图",
+      "label": "Bar Chart",
+      "category": "图表",
+      "usage": "以零为起点，点击或聚焦单柱查看当日数值。",
+      "states": [
+        "选中",
+        "聚焦"
+      ]
+    },
+    {
+      "id": "positions",
+      "name": "持仓明细",
+      "label": "Positions",
+      "category": "金融",
+      "usage": "展示持仓市值及相对昨收的日涨跌幅。点击涨跌幅表头切换排序。",
+      "states": [
+        "默认",
+        "升序",
+        "降序",
+        "持平"
+      ]
+    },
+    {
+      "id": "web-product",
+      "name": "产品首屏",
+      "label": "Product Hero",
+      "category": "Web",
+      "group": "官网展示",
+      "usage": "官网展示一个产品。用名称、品类和一个主要操作配清晰的产品图。打开技术规格后可用 Esc 或关闭按钮返回。型号和参数仅作示例，使用时替换图片、替代文本和数据。",
+      "states": [
+        "图文并排",
+        "窄屏堆叠",
+        "查看规格",
+        "关闭"
+      ],
+      "wide": true
+    },
+    {
+      "id": "web-editorial",
+      "name": "专题导读",
+      "label": "Editorial Feature",
+      "category": "Web",
+      "group": "官网展示",
+      "usage": "杂志或内容首页的一篇重点文章。图片和标题各占一栏，窄屏按顺序排列。短文可原地打开，长文请使用指向详情页的链接。",
+      "states": [
+        "图文并排",
+        "窄屏堆叠",
+        "阅读全文",
+        "返回导读"
+      ],
+      "wide": true
+    },
+    {
+      "id": "web-workspace",
+      "name": "项目工作区",
+      "label": "Workspace",
+      "category": "Web",
+      "group": "工作区",
+      "usage": "在侧栏切换项目范围，按名称或负责人搜索。列表底部同步汇总结果，点击星标可调整收藏。",
+      "states": [
+        "全部项目",
+        "侧栏收起",
+        "我的项目",
+        "已收藏",
+        "搜索结果",
+        "无结果"
+      ],
+      "wide": true
+    },
+    {
+      "id": "web-split",
+      "name": "可调分栏",
+      "label": "Split view",
+      "category": "Web",
+      "group": "工作区",
+      "usage": "选择邮件查看正文。点击调宽或调窄按钮，拖动分隔条，或聚焦后用左右方向键、Home、End 调整列宽。窄屏自动上下排列。",
+      "states": [
+        "选中",
+        "拖动",
+        "键盘调整",
+        "窄屏堆叠"
+      ],
+      "wide": true
+    },
+    {
+      "id": "web-kanban",
+      "name": "任务看板",
+      "label": "Kanban",
+      "category": "Web",
+      "group": "工作区",
+      "usage": "按阶段组织任务。用箭头按钮把任务移到相邻阶段，计数和焦点随之更新。窄屏依次纵向排列。",
+      "states": [
+        "待处理",
+        "进行中",
+        "已完成",
+        "空列",
+        "移动反馈"
+      ],
+      "wide": true
+    },
+    {
+      "id": "web-table",
+      "name": "数据表格",
+      "label": "Data Table",
+      "category": "Web",
+      "group": "数据管理",
+      "usage": "搜索项目或负责人，按状态筛选。点击进度或更新日期排序。可跨页选择并批量完成，修改筛选会取消选择，重置示例还原所有模拟记录。",
+      "states": [
+        "默认",
+        "筛选",
+        "升序",
+        "降序",
+        "部分选中",
+        "全选当前页",
+        "跨页选择",
+        "批量完成",
+        "空结果",
+        "翻页"
+      ],
+      "wide": true
+    },
+    {
+      "id": "web-tree",
+      "name": "文件树",
+      "label": "File Tree",
+      "category": "Web",
+      "group": "数据管理",
+      "usage": "层级浏览项目文件。上下方向键选择相邻节点，右方向键展开或进入，左方向键收起或返回上级。详情面板同步显示路径、类型和大小。",
+      "states": [
+        "展开",
+        "收起",
+        "选中文件",
+        "选中文件夹",
+        "键盘焦点"
+      ],
+      "wide": true
+    },
+    {
+      "id": "web-transfer",
+      "name": "穿梭框",
+      "label": "Transfer",
+      "category": "Web",
+      "group": "数据管理",
+      "usage": "为照片清单配置显示字段，右侧展示样例值。勾选一项或多项后移动，支持两侧全选与反向移回，移动后显示最新项数。",
+      "states": [
+        "待选",
+        "已选",
+        "部分勾选",
+        "全选",
+        "移动",
+        "空列表"
+      ],
+      "wide": true
+    },
+    {
+      "id": "web-upload",
+      "name": "拖放上传",
+      "label": "File Upload",
+      "category": "Web",
+      "group": "表单与操作",
+      "usage": "拖入文件或点击选择，可逐个移除。仅在本地展示名称与大小，不读取文件内容或上传。",
+      "states": [
+        "默认",
+        "拖入",
+        "已选择",
+        "移除",
+        "无可用文件"
+      ]
+    },
+    {
+      "id": "web-drawer",
+      "name": "侧边抽屉",
+      "label": "Drawer",
+      "category": "Web",
+      "group": "表单与操作",
+      "usage": "点击编辑从右侧打开抽屉。保存仅更新本次页面，取消或按 Esc 放弃更改。",
+      "states": [
+        "默认",
+        "打开",
+        "校验错误",
+        "保存",
+        "取消"
+      ]
+    },
+    {
+      "id": "web-combobox",
+      "name": "可搜索多选框",
+      "label": "Multi-select Combobox",
+      "category": "Web",
+      "group": "表单与操作",
+      "usage": "输入关键词搜索，用上下方向键移动、回车切换选项、Esc 收起。点击标签移除，空输入时按退格移除末项。",
+      "states": [
+        "默认",
+        "展开",
+        "搜索",
+        "多选",
+        "移除",
+        "无结果"
+      ]
+    },
+    {
+      "id": "web-range",
+      "name": "日期区间筛选",
+      "label": "Date Range",
+      "category": "Web",
+      "group": "表单与操作",
+      "usage": "选择起止日期，按自然日计算区间并统计符合条件的工单。结束日期不可早于开始日期。",
+      "states": [
+        "默认",
+        "筛选",
+        "错误",
+        "无匹配",
+        "重置"
+      ]
+    },
+    {
+      "id": "web-command",
+      "name": "命令面板",
+      "label": "Command Palette",
+      "category": "Web",
+      "group": "表单与操作",
+      "usage": "打开面板后搜索命令。方向键移动，回车执行，Esc 退出。",
+      "states": [
+        "关闭",
+        "搜索",
+        "无匹配",
+        "执行"
+      ]
+    },
+    {
+      "id": "web-menu",
+      "name": "操作菜单",
+      "label": "Action Menu",
+      "category": "Web",
+      "group": "表单与操作",
+      "usage": "点击菜单按钮或右键文件，使用上下键、Home 和 End 在操作间移动，Esc 退出。",
+      "states": [
+        "收起",
+        "展开",
+        "收藏",
+        "已归档"
+      ]
+    },
+    {
+      "id": "grouped-bar",
+      "name": "分组柱状图",
+      "label": "Grouped Bar",
+      "category": "图表",
+      "usage": "比较同一条件下不同方法的测量值。",
+      "states": [
+        "默认",
+        "数据表",
+        "导出 SVG"
+      ],
+      "research": true
+    },
+    {
+      "id": "multi-line",
+      "name": "多系列折线图",
+      "label": "Multi-line",
+      "category": "图表",
+      "usage": "比较同一时间轴上的多组变化，线型和标记形状区分系列。",
+      "states": [
+        "默认",
+        "数据表",
+        "导出 SVG"
+      ],
+      "research": true
+    },
+    {
+      "id": "pie",
+      "name": "饼图",
+      "label": "Pie",
+      "category": "图表",
+      "usage": "用互斥的类别表示整体构成，标明总数与分母。",
+      "states": [
+        "默认",
+        "数据表",
+        "导出 SVG"
+      ],
+      "research": true
+    },
+    {
+      "id": "error-bar",
+      "name": "误差棒柱状图",
+      "label": "Error Bar",
+      "category": "图表",
+      "usage": "用柱高表示算术均值，误差棒为正负一个样本标准差。",
+      "states": [
+        "默认",
+        "数据表",
+        "导出 SVG"
+      ],
+      "research": true
+    },
+    {
+      "id": "interval-line",
+      "name": "区间折线图",
+      "label": "Range Band",
+      "category": "图表",
+      "usage": "实线表示均值，阴影带覆盖每个时间点的最小值到最大值。",
+      "states": [
+        "默认",
+        "数据表",
+        "导出 SVG"
+      ],
+      "research": true
+    },
+    {
+      "id": "compare-pie",
+      "name": "双饼图",
+      "label": "Paired Pie",
+      "category": "图表",
+      "usage": "对比两组的类别比例，各组独立归一化并显示样本量。",
+      "states": [
+        "默认",
+        "数据表",
+        "导出 SVG"
+      ],
+      "research": true
+    },
+    {
+      "id": "stacked-bar",
+      "name": "堆叠柱状图",
+      "label": "Stacked Bar",
+      "category": "图表",
+      "usage": "各部分采用同一计量单位，比较分量和总量。",
+      "states": [
+        "默认",
+        "数据表",
+        "导出 SVG"
+      ],
+      "research": true
+    },
+    {
+      "id": "percent-bar",
+      "name": "百分比堆叠柱状图",
+      "label": "100% Stacked",
+      "category": "图表",
+      "usage": "按各列总量归一化，比较组内各类别的比例。",
+      "states": [
+        "默认",
+        "数据表",
+        "导出 SVG"
+      ],
+      "research": true
+    },
+    {
+      "id": "histogram",
+      "name": "频数直方图",
+      "label": "Histogram",
+      "category": "图表",
+      "usage": "将连续测量按等宽区间分箱。左闭右开，最后一箱含右端。",
+      "states": [
+        "默认",
+        "数据表",
+        "导出 SVG"
+      ],
+      "research": true
+    },
+    {
+      "id": "line",
+      "name": "单系列折线图",
+      "label": "Line",
+      "category": "图表",
+      "usage": "按实际横坐标间距连线。缺失值留空，不跨缺口连线。",
+      "states": [
+        "默认",
+        "数据表",
+        "导出 SVG"
+      ],
+      "research": true
+    },
+    {
+      "id": "step-line",
+      "name": "阶梯折线图",
+      "label": "Step Line",
+      "category": "图表",
+      "usage": "在下一次记录前保持上一观测值，适用于离散切换。",
+      "states": [
+        "默认",
+        "数据表",
+        "导出 SVG"
+      ],
+      "research": true
+    },
+    {
+      "id": "scatter",
+      "name": "散点图",
+      "label": "Scatter",
+      "category": "图表",
+      "usage": "展示成对观测值的分布，避免把相关性解释为因果关系。",
+      "states": [
+        "默认",
+        "数据表",
+        "导出 SVG"
+      ],
+      "research": true
+    },
+    {
+      "id": "masonry",
+      "name": "瀑布流",
+      "label": "Masonry",
+      "category": "布局",
+      "usage": "按容器宽度自动分列，追加不同高度的壁纸时沿用原排序。",
+      "states": [
+        "自适应分列",
+        "展开更多",
+        "收起"
+      ]
+    },
+    {
+      "id": "badge",
+      "name": "状态标签",
+      "label": "Badge",
+      "category": "基础",
+      "usage": "用文字和颜色共同表示状态。",
+      "states": [
+        "审核中",
+        "成功",
+        "失败"
+      ]
+    },
+    {
+      "id": "avatars",
+      "name": "头像组",
+      "label": "Avatar Group",
+      "category": "基础",
+      "usage": "优先显示关键成员，用加号表达剩余人数。",
+      "states": [
+        "默认",
+        "超出"
+      ]
+    },
+    {
+      "id": "card",
+      "name": "内容卡片",
+      "label": "Card",
+      "category": "基础",
+      "usage": "把可以独立理解的内容组织在同一表面。",
+      "states": [
+        "默认"
+      ]
+    },
+    {
+      "id": "disclosure",
+      "name": "折叠面板",
+      "label": "Disclosure",
+      "category": "基础",
+      "usage": "按需展开详细说明，保留用户阅读位置。",
+      "states": [
+        "展开",
+        "折叠"
+      ]
+    },
+    {
+      "id": "input",
+      "name": "输入框",
+      "label": "Input",
+      "category": "表单",
+      "usage": "可见标签与输入框关联。输入后移开焦点，查看格式校验。",
+      "states": [
+        "默认",
+        "聚焦",
+        "错误",
+        "成功"
+      ]
+    },
+    {
+      "id": "slider",
+      "name": "滑块",
+      "label": "Slider",
+      "category": "表单",
+      "usage": "调节连续数值。显示当前刻度和单位。",
+      "states": [
+        "默认",
+        "拖动",
+        "键盘"
+      ]
+    },
+    {
+      "id": "checkbox",
+      "name": "复选框",
+      "label": "Checkbox",
+      "category": "表单",
+      "usage": "多项选择，保留其他选项状态。",
+      "states": [
+        "已选",
+        "未选"
+      ]
+    },
+    {
+      "id": "radio",
+      "name": "单选框",
+      "label": "Radio",
+      "category": "表单",
+      "usage": "每组只能选择一项。",
+      "states": [
+        "已选",
+        "未选"
+      ]
+    },
+    {
+      "id": "select",
+      "name": "下拉选择",
+      "label": "Select",
+      "category": "表单",
+      "usage": "使用系统原生选择菜单。",
+      "states": [
+        "默认",
+        "展开",
+        "选择"
+      ]
+    },
+    {
+      "id": "textarea",
+      "name": "多行文本框",
+      "label": "Text Area",
+      "category": "表单",
+      "usage": "限制长度时显示实时计数。",
+      "states": [
+        "空",
+        "输入",
+        "上限"
+      ]
+    },
+    {
+      "id": "stepper",
+      "name": "步进器",
+      "label": "Stepper",
+      "category": "表单",
+      "usage": "在 1 至 10 范围内按整数调整人数，到达边界时禁用相应操作。",
+      "states": [
+        "默认",
+        "最小",
+        "最大"
+      ]
+    },
+    {
+      "id": "date",
+      "name": "日期选择",
+      "label": "Date",
+      "category": "表单",
+      "usage": "复用浏览器的原生选择器与本地格式。",
+      "states": [
+        "默认",
+        "选择"
+      ]
+    },
+    {
+      "id": "time",
+      "name": "时间选择",
+      "label": "Time",
+      "category": "表单",
+      "usage": "复用浏览器的原生选择器与本地格式。",
+      "states": [
+        "默认",
+        "选择"
+      ]
+    },
+    {
+      "id": "search",
+      "name": "搜索框",
+      "label": "Search",
+      "category": "表单",
+      "usage": "输入关键词立即筛选，可清空并恢复。",
+      "states": [
+        "默认",
+        "结果",
+        "空"
+      ]
+    },
+    {
+      "id": "rating",
+      "name": "星级评分",
+      "label": "Rating",
+      "category": "表单",
+      "usage": "点选或用键盘给出 1 至 5 星评分。",
+      "states": [
+        "默认",
+        "已评分"
+      ]
+    },
+    {
+      "id": "numeric",
+      "name": "数字排版",
+      "label": "Numbers",
+      "category": "排版",
+      "usage": "使用等宽数字和右对齐，统一币种、精度与小数位。",
+      "states": [
+        "默认"
+      ]
+    },
+    {
+      "id": "quote",
+      "name": "引用文字",
+      "label": "Quote",
+      "category": "排版",
+      "usage": "用边线和缩进区分引文与作者。",
+      "states": [
+        "默认"
+      ]
+    },
+    {
+      "id": "article",
+      "name": "文章摘要",
+      "label": "Article",
+      "category": "排版",
+      "usage": "内容标题保留换行，正文使用适合中文的行高。",
+      "states": [
+        "默认"
+      ]
+    },
+    {
+      "id": "ellipsis",
+      "name": "文本省略",
+      "label": "Ellipsis",
+      "category": "排版",
+      "usage": "长文本可主动展开查看全文。",
+      "states": [
+        "收起",
+        "展开"
+      ]
+    },
+    {
+      "id": "code",
+      "name": "代码块",
+      "label": "Code Block",
+      "category": "排版",
+      "usage": "展示代码时保留缩进并允许长字符串断行。",
+      "states": [
+        "默认"
+      ]
+    },
+    {
+      "id": "progress",
+      "name": "进度环",
+      "label": "Progress",
+      "category": "图表",
+      "usage": "同时提供可读百分比及具体分母。",
+      "states": [
+        "默认"
+      ]
+    },
+    {
+      "id": "rank",
+      "name": "条形图",
+      "label": "Bar Ranking",
+      "category": "图表",
+      "usage": "长标签使用横向条形，比较同一尺度下的数量。",
+      "states": [
+        "默认"
+      ]
+    },
+    {
+      "id": "heatmap",
+      "name": "热力图",
+      "label": "Heatmap",
+      "category": "图表",
+      "usage": "显示连续 14 日的活动频次，格内同时显示数值。",
+      "states": [
+        "默认"
+      ]
+    },
+    {
+      "id": "trend",
+      "name": "面积图",
+      "label": "Area Chart",
+      "category": "图表",
+      "usage": "简化趋势图辅以起止值与关键数据。",
+      "states": [
+        "默认"
+      ]
+    },
+    {
+      "id": "balance",
+      "name": "资产余额",
+      "label": "Balance",
+      "category": "金融",
+      "usage": "可切换金额可见性，仅用于视觉遮蔽。",
+      "states": [
+        "显示",
+        "隐藏"
+      ]
+    },
+    {
+      "id": "performance",
+      "name": "区间收益",
+      "label": "Performance",
+      "category": "金融",
+      "usage": "用文字标签、符号与颜色区分不同时间窗口的累计收益率。",
+      "states": [
+        "上涨",
+        "下跌",
+        "持平"
+      ]
+    },
+    {
+      "id": "modal",
+      "name": "对话框",
+      "label": "Dialog",
+      "category": "反馈",
+      "usage": "使用原生模态层管理焦点，支持 Esc 和取消。",
+      "states": [
+        "关闭",
+        "打开",
+        "取消",
+        "确认"
+      ]
+    },
+    {
+      "id": "sheet",
+      "name": "底部操作表",
+      "label": "Action Sheet",
+      "category": "反馈",
+      "usage": "使用原生模态层管理焦点，支持 Esc 和取消。",
+      "states": [
+        "关闭",
+        "打开",
+        "取消",
+        "确认"
+      ]
+    },
+    {
+      "id": "notice",
+      "name": "提示信息",
+      "label": "Notice",
+      "category": "反馈",
+      "usage": "提示当前操作的范围或影响。",
+      "states": [
+        "默认"
+      ]
+    },
+    {
+      "id": "empty",
+      "name": "空状态",
+      "label": "Empty",
+      "category": "反馈",
+      "usage": "解释空白原因并提供恢复入口。",
+      "states": [
+        "无结果",
+        "恢复"
+      ]
+    },
+    {
+      "id": "skeleton",
+      "name": "加载占位",
+      "label": "Skeleton",
+      "category": "反馈",
+      "usage": "加载时保留内容的空间，完成后替换占位元素。",
+      "states": [
+        "加载",
+        "成功"
+      ]
+    },
+    {
+      "id": "retry",
+      "name": "失败与重试",
+      "label": "Retry",
+      "category": "反馈",
+      "usage": "模拟失败后恢复，等待期间防止重复请求。",
+      "states": [
+        "失败",
+        "加载",
+        "成功"
+      ]
+    },
+    {
+      "id": "orderbook",
+      "name": "盘口深度",
+      "label": "Order Book",
+      "category": "金融",
+      "usage": "并排展示买卖各三档限价和委托量。条形长度表示本档股数占六档最大单档股数的比例。",
+      "states": [
+        "默认"
+      ]
+    },
+    {
+      "id": "feed",
+      "name": "动态列表",
+      "label": "Feed",
+      "category": "布局",
+      "usage": "按时间倒序排列更新，展开单条动态查看详情。",
+      "states": [
+        "折叠",
+        "展开"
+      ]
+    },
+    {
+      "id": "grid",
+      "name": "快捷网格",
+      "label": "Grid",
+      "category": "布局",
+      "usage": "把同级数据按两列排列，便于横向比较。",
+      "states": [
+        "默认",
+        "窄屏换行"
+      ]
+    },
+    {
+      "id": "playlist",
+      "name": "媒体列表",
+      "label": "Playlist",
+      "category": "布局",
+      "usage": "缩略图、标题和时长保持列对齐，点击切换选中的曲目。",
+      "states": [
+        "未选",
+        "已选"
+      ]
+    },
+    {
+      "id": "settings",
+      "name": "分组设置",
+      "label": "Settings",
+      "category": "布局",
+      "usage": "把相关偏好并列在一个分组里，使用原生选择器就地修改。",
+      "states": [
+        "默认",
+        "选择",
+        "已更改"
+      ]
+    },
+    {
+      "id": "carousel",
+      "name": "轮播",
+      "label": "Carousel",
+      "category": "布局",
+      "usage": "用上一个和下一个按钮手动浏览，保留当前位置提示。",
+      "states": [
+        "首张",
+        "切换",
+        "循环"
+      ]
+    },
+    {
+      "id": "tabbar",
+      "name": "标签栏",
+      "label": "Tab Bar",
+      "category": "导航",
+      "usage": "在平级视图之间切换，保留图标和文字，当前项使用 aria-current。",
+      "states": [
+        "当前视图",
+        "未选择"
+      ]
+    },
+    {
+      "id": "breadcrumb",
+      "name": "面包屑",
+      "label": "Breadcrumb",
+      "category": "导航",
+      "usage": "展示当前文件夹的层级，选择上级返回，选择下方文件夹重新进入。",
+      "states": [
+        "根目录",
+        "上级目录",
+        "当前位置"
+      ]
+    },
+    {
+      "id": "pagination",
+      "name": "分页",
+      "label": "Pagination",
+      "category": "导航",
+      "usage": "页数较少时提供直接跳页，首尾页禁用不可用的方向键。",
+      "states": [
+        "第一页",
+        "中间页",
+        "最后一页"
+      ]
+    },
+    {
+      "id": "toolbar",
+      "name": "工具栏",
+      "label": "Toolbar",
+      "category": "导航",
+      "usage": "聚合同组编辑操作。用左右方向键移动焦点，空格切换格式，允许多个选项同时启用。",
+      "states": [
+        "未启用",
+        "已启用",
+        "组合格式"
+      ]
+    },
+    {
+      "id": "steps",
+      "name": "步骤条",
+      "label": "Steps",
+      "category": "导航",
+      "usage": "把已知流程拆成有序阶段，选择阶段查看对应任务。实际流程应先校验输入再允许前进。",
+      "states": [
+        "已完成",
+        "当前步骤",
+        "未开始"
+      ]
+    },
+    {
+      "id": "navbar",
+      "name": "导航栏",
+      "label": "Navigation Bar",
+      "category": "导航",
+      "usage": "逐级打开详情，返回键标明上一级名称。下钻和返回时把焦点移到新视图中的可操作项。",
+      "states": [
+        "上一级",
+        "详情",
+        "返回"
+      ]
+    }
+  ]
+}

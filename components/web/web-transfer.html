@@ -1,0 +1,24 @@
+<div class="ui-web-transfer" role="group" aria-label="照片清单字段">
+  <div role="group" aria-label="待选字段">
+    <label><input type="checkbox" aria-label="全选待选字段">待选字段<output>4 项</output></label>
+    <div data-fields>
+      <label><input type="checkbox" checked>摄影师<small>许宁</small></label>
+      <label><input type="checkbox">拍摄日期<small>2026-06-08</small></label>
+      <label><input type="checkbox">拍摄地点<small>东极岛</small></label>
+      <label><input type="checkbox">图像尺寸<small>6000 × 4000 px</small></label>
+    </div>
+    <p hidden>暂无待选字段</p>
+  </div>
+  <div data-move>
+    <button type="button" data-add>添加<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+    <button type="button" data-remove disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>移回</button>
+  </div>
+  <div role="group" aria-label="已选字段">
+    <label><input type="checkbox" aria-label="全选已选字段">已选字段<output>2 项</output></label>
+    <div data-fields>
+      <label><input type="checkbox">照片名称<small>退潮.tif</small></label>
+      <label><input type="checkbox">所属项目<small>海岸线特刊</small></label>
+    </div>
+    <p hidden>暂无已选字段</p>
+  </div>
+</div>

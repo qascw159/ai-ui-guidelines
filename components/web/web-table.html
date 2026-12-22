@@ -1,0 +1,108 @@
+<div class="ui-web-table">
+  <div data-controls>
+    <label>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" aria-label="搜索项目或负责人" placeholder="搜索项目或负责人">
+    </label>
+    <span data-status-filter>
+      <select aria-label="项目状态">
+        <option value="">全部状态</option>
+        <option>进行中</option>
+        <option>待启动</option>
+        <option>已完成</option>
+      </select>
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg>
+    </span>
+    <button type="button" data-reset>重置示例</button>
+    <button type="button" data-batch disabled>批量完成</button>
+  </div>
+  <div data-scroll tabindex="0" role="region" aria-label="项目列表，可横向滚动">
+    <table aria-label="项目进度，模拟数据">
+      <thead><tr>
+        <th scope="col"><label><input type="checkbox" aria-label="全选当前页"></label></th>
+        <th scope="col">项目名称</th><th scope="col">负责人</th><th scope="col">状态</th>
+        <th scope="col"><button type="button" data-sort="progress">进度 <span aria-hidden="true">↕</span></button></th>
+        <th scope="col" aria-sort="descending"><button type="button" data-sort="date">更新日期 <span aria-hidden="true">↓</span></button></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择移动端首页改版"></label></td>
+          <th scope="row">移动端首页改版</th><td>林越</td>
+          <td><span data-state="进行中">进行中</span></td>
+          <td><progress max="100" value="72" aria-label="移动端首页改版进度"></progress><span>72%</span></td>
+          <td>2026-05-27</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择品牌插画手册"></label></td>
+          <th scope="row">品牌插画手册</th><td>宋雨宁</td>
+          <td><span data-state="已完成">已完成</span></td>
+          <td><progress max="100" value="100" aria-label="品牌插画手册进度"></progress><span>100%</span></td>
+          <td>2026-05-26</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择无障碍审查"></label></td>
+          <th scope="row">无障碍审查</th><td>陈乔</td>
+          <td><span data-state="待启动">待启动</span></td>
+          <td><progress max="100" value="0" aria-label="无障碍审查进度"></progress><span>0%</span></td>
+          <td>2026-05-25</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择组件文档更新"></label></td>
+          <th scope="row">组件文档更新</th><td>林越</td>
+          <td><span data-state="进行中">进行中</span></td>
+          <td><progress max="100" value="45" aria-label="组件文档更新进度"></progress><span>45%</span></td>
+          <td>2026-05-24</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择夏季活动专题"></label></td>
+          <th scope="row">夏季活动专题</th><td>徐然</td>
+          <td><span data-state="进行中">进行中</span></td>
+          <td><progress max="100" value="86" aria-label="夏季活动专题进度"></progress><span>86%</span></td>
+          <td>2026-05-23</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择多语言适配"></label></td>
+          <th scope="row">多语言适配</th><td>宋雨宁</td>
+          <td><span data-state="进行中">进行中</span></td>
+          <td><progress max="100" value="35" aria-label="多语言适配进度"></progress><span>35%</span></td>
+          <td>2026-05-22</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择账单流程优化"></label></td>
+          <th scope="row">账单流程优化</th><td>赵青</td>
+          <td><span data-state="已完成">已完成</span></td>
+          <td><progress max="100" value="100" aria-label="账单流程优化进度"></progress><span>100%</span></td>
+          <td>2026-05-21</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择支付体验调研"></label></td>
+          <th scope="row">支付体验调研</th><td>陈乔</td>
+          <td><span data-state="待启动">待启动</span></td>
+          <td><progress max="100" value="0" aria-label="支付体验调研进度"></progress><span>0%</span></td>
+          <td>2026-05-20</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择图标库整理"></label></td>
+          <th scope="row">图标库整理</th><td>徐然</td>
+          <td><span data-state="进行中">进行中</span></td>
+          <td><progress max="100" value="60" aria-label="图标库整理进度"></progress><span>60%</span></td>
+          <td>2026-05-19</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择深色模式测试"></label></td>
+          <th scope="row">深色模式测试</th><td>赵青</td>
+          <td><span data-state="进行中">进行中</span></td>
+          <td><progress max="100" value="25" aria-label="深色模式测试进度"></progress><span>25%</span></td>
+          <td>2026-05-18</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p hidden>未找到匹配的项目。<button type="button" data-clear>清除筛选</button></p>
+  <div data-pages>
+    <output>模拟数据 · 共 10 项</output>
+    <button type="button" data-prev disabled>上一页</button>
+    <span>1 / 2</span>
+    <button type="button" data-next>下一页</button>
+  </div>
+</div>
