@@ -1,0 +1,52 @@
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --ui-bg: #f7f9fc;
+  --ui-surface: #ffffff;
+  --ui-text: #182134;
+  --ui-muted: #526078;
+  --ui-border: #dce2ec;
+  --ui-control-border: #828da1;
+  --ui-primary: #2654df;
+  --ui-on-primary: #ffffff;
+  --ui-tint: #edf3ff;
+  --ui-danger: #ba233d;
+  --ui-on-danger: #ffffff;
+  --ui-danger-bg: #ffedf0;
+  --ui-success: #087453;
+  --ui-success-bg: #dff7ee;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ui-bg: #0e1421;
+  --ui-surface: #182132;
+  --ui-text: #f4f7ff;
+  --ui-muted: #b2bfd6;
+  --ui-border: #354157;
+  --ui-control-border: #8293b1;
+  --ui-primary: #99b7ff;
+  --ui-on-primary: #0a204e;
+  --ui-tint: #1e3258;
+  --ui-danger: #ff9dac;
+  --ui-on-danger: #440b18;
+  --ui-danger-bg: #482130;
+  --ui-success: #71e0bc;
+  --ui-success-bg: #123d37;
+}
+:root {
+  --ui-font: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --ui-text-sm: .875rem;
+  --ui-text-base: 1rem;
+  --ui-text-lg: 1.25rem;
+  --ui-text-xl: 1.75rem;
+  --ui-radius-sm: 6px;
+  --ui-radius-md: 10px;
+  --ui-radius-lg: 16px;
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 20px;
+  --ui-space-6: 24px;
+  --ui-space-7: 28px;
+  --ui-space-8: 32px;
+}

@@ -1,0 +1,46 @@
+<svg viewBox="0 0 480 268" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="top" x2=".85" y2="1">
+      <stop stop-color="#89cdff"/><stop offset=".47" stop-color="#467dff"/><stop offset="1" stop-color="#143adf"/>
+    </linearGradient>
+    <linearGradient id="side">
+      <stop stop-color="#5389ff"/><stop offset=".48" stop-color="#2459fa"/>
+      <stop offset=".55" stop-color="#103bd6"/><stop offset="1" stop-color="#376bff"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".3" y2="1">
+      <stop stop-color="#afccff"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <filter id="blur" x="-60%" y="-100%" width="220%" height="320%"><feGaussianBlur stdDeviation="11"/></filter>
+    <path id="face" d="M-114 -9 -18 -57Q0 -66 18 -57L114 -9Q132 0 114 9L18 57Q0 66 -18 57L-114 9Q-132 0 -114 -9Z"/>
+    <path id="edge" d="M-123 0V9Q-123 14 -114 18L-18 66Q0 75 18 66L114 18Q123 14 123 9V0"/>
+    <g id="layer">
+      <use href="#edge" fill="#aeccff" stroke="#78a2ff"/>
+      <use href="#face" fill="url(#glass)" stroke="#74a0ff"/>
+      <use href="#face" transform="scale(.95)" stroke="#fff" stroke-width="2"/>
+    </g>
+    <path id="plus" d="M-5 0H5M0 -5V5" stroke="#709fff" stroke-width="1.5"/>
+  </defs>
+  <g stroke="#759fff" stroke-dasharray="4 5" opacity=".8">
+    <path d="m28 130 332 -166M68 254 458 59M23 48 424 248M54 -10 449 188"/>
+    <path d="M116 89V199M362 89V199M239 19V246"/>
+  </g>
+  <use href="#plus" x="70" y="109"/><use href="#plus" x="388" y="230"/><use href="#plus" x="396" y="91"/>
+  <g transform="translate(239 178)">
+    <use href="#face" fill="#3a64f8" opacity=".24" filter="url(#blur)" y="16"/>
+    <use href="#layer"/>
+    <use href="#face" fill="#5e91ff" opacity=".5" filter="url(#blur)" y="-17"/>
+    <use href="#layer" y="-47"/>
+    <use href="#face" fill="#1048fc" opacity=".58" filter="url(#blur)" y="-64"/>
+    <g transform="translate(0 -94)">
+      <use href="#edge" fill="url(#side)" stroke="#194fdf"/>
+      <use href="#face" fill="url(#top)" stroke="#2e74ff"/>
+      <use href="#face" transform="scale(.98)" stroke="#bae1ff" stroke-opacity=".65"/>
+      <g transform="matrix(.94 .47 -.94 .47 0 0)" fill="white">
+        <rect width="29" height="29" rx="6" x="-33" y="-33"/>
+        <rect width="29" height="29" rx="6" x="-33" y="4"/>
+        <rect width="29" height="29" rx="6" x="4" y="4"/>
+        <path d="M19 -42Q21 -23 40 -21Q21 -18 19 1Q16 -18 -3 -21Q16 -23 19 -42"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI UI Guidelines · 前端组件与视觉规范</title>
+  <link rel="icon" href="demo/layers.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="demo/catalog.css">
+  <script defer src="demo/catalog.js"></script>
+</head>
+<body>
+  <svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.4 1.4m13.2 13.2L20 20M4 20l1.4-1.4M18.6 5.4 20 4"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#library">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
+          <rect x="1" y="1" width="13" height="13" rx="3"/>
+          <rect x="1" y="18" width="13" height="13" rx="3"/>
+          <rect x="18" y="18" width="13" height="13" rx="3"/>
+          <path d="M24 0Q25 7 32 8Q25 9 24 16Q23 9 16 8Q23 7 24 0"/>
+        </svg>
+        AI UI Guidelines
+      </a>
+      <nav aria-label="文档">
+        <a href="#library" aria-current="page">组件库</a>
+        <a href="#variables">设计变量</a>
+        <a href="#rules">AI 规范</a>
+      </nav>
+      <button type="button" id="theme" class="icon-btn" aria-label="切换到深色主题" title="切换到深色主题">
+        <svg class="icon" aria-hidden="true"><use href="#moon"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <h1>前端视觉规范</h1>
+          <p>用统一的设计变量和组件，让 AI 生成的页面保持一致。</p>
+          <button class="ui-button" id="prompt" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>复制 AI 提示词
+          </button>
+        </div>
+        <img src="demo/layers.svg" width="480" height="268" alt="">
+      </div>
+    </div>
+
+    <section class="wrap" id="components" aria-labelledby="library-title">
+      <div class="toolbar">
+        <h2 id="library-title">基础组件</h2>
+        <label class="search">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg>
+          <input class="ui-input" type="search" placeholder="搜索组件…" aria-label="搜索组件">
+        </label>
+      </div>
+      <p hidden id="empty" role="status">未找到匹配的组件。<button type="button" class="link">清除搜索</button></p>
+      <div class="grid">
+        <article>
+          <h3>按钮 <small>Button</small></h3>
+          <div class="sample" id="buttons">
+            <div class="ui-row">
+              <button type="button" class="ui-button">保存更改</button>
+              <button type="button" class="ui-button ui-button--secondary">取消</button>
+              <button type="button" class="ui-button ui-button--danger">删除草稿</button>
+              <button type="button" class="ui-button" disabled>已禁用</button>
+            </div>
+          </div>
+          <p class="ui-hint">每组操作只突出一个主按钮。此处仅演示点击反馈。</p>
+        </article>
+        <article>
+          <h3>输入框 <small>Input</small></h3>
+          <div class="sample">
+            <div class="ui-field">
+              <label for="email">邮箱地址</label>
+              <input class="ui-input" id="email" name="email" type="email" placeholder="name@example.com" aria-describedby="email-note">
+              <p class="ui-hint" id="email-note" aria-live="polite">输入后移开焦点，检查邮箱格式。</p>
+            </div>
+          </div>
+        </article>
+        <article>
+          <h3>状态标签 <small>Badge</small></h3>
+          <div class="sample">
+            <div class="ui-row">
+              <span class="ui-badge">审核中</span>
+              <span class="ui-badge ui-badge--success">已通过</span>
+              <span class="ui-badge ui-badge--danger">未通过</span>
+            </div>
+          </div>
+          <p class="ui-hint">用简短文字说明状态，让颜色辅助识别。</p>
+        </article>
+        <article>
+          <h3>提示信息 <small>Notice</small></h3>
+          <div class="sample">
+            <p class="ui-notice">预览模式下的修改只在当前页面生效。</p>
+          </div>
+          <p class="ui-hint">在相关操作旁说明影响范围或下一步。</p>
+        </article>
+        <article>
+          <h3>内容卡片 <small>Card</small></h3>
+          <div class="sample">
+            <div class="ui-card ui-stack">
+              <div class="ui-row">
+                <strong>产品更新日志</strong>
+                <span class="ui-badge ui-badge--success">已发布</span>
+              </div>
+              <p class="ui-hint">新增深色主题，优化了移动端表单布局。</p>
+            </div>
+          </div>
+        </article>
+        <article>
+          <h3>组合布局 <small>Stack / Row</small></h3>
+          <div class="sample">
+            <div class="ui-stack">
+              <strong>项目成员</strong>
+              <div class="ui-row">
+                <span class="ui-badge">设计 · 2 人</span>
+                <span class="ui-badge">开发 · 5 人</span>
+              </div>
+            </div>
+          </div>
+          <p class="ui-hint">纵向分组，横向排列同类信息。空间不足时自动换行。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="tokens" aria-labelledby="tokens-title" hidden>
+      <h2 id="tokens-title">设计变量</h2>
+      <p>选择变量即可复制 CSS 用法。切换主题可查看对应色值。</p>
+      <div id="values"></div>
+    </section>
+    <section class="wrap" id="guide" aria-labelledby="guide-title" hidden>
+      <h2 id="guide-title">AI 页面生成规范</h2>
+      <div class="ui-stack">
+        <h3>在项目中使用</h3>
+        <p>把 AGENTS.md、DESIGN.md 和 styles 目录放入项目，在下方提示词末尾补上你的页面需求。已有同名文件时，先合并相关规则。</p>
+        <blockquote id="prompt-text" class="ui-notice">请先阅读 AGENTS.md 和 DESIGN.md，依次引入 styles/tokens.css 和 styles/components.css。用现有 .ui-* 组件和 --ui-* 变量实现页面，保留项目已有框架与交互。每个任务只突出一个主操作，表单使用可见标签，状态用文字说明。覆盖适用的加载、空数据、失败和成功状态。完成后检查深浅主题、键盘操作和 360、768、1440 px 布局，说明实际验证结果。页面需求如下：</blockquote>
+        <h3>交付前自检</h3>
+        <ul>
+          <li>标题、正文和辅助信息是否层次分明？</li>
+          <li>长文本和操作区在窄屏下能否换行？</li>
+          <li>仅使用键盘能否看到焦点并完成主要任务？</li>
+          <li>输入出错后是否保留内容并说明如何修正？</li>
+        </ul>
+        <div class="ui-row"><a href="DESIGN.md">查看 DESIGN.md</a><a href="AGENTS.md">查看 AGENTS.md</a></div>
+      </div>
+    </section>
+  </main>
+  <div role="status" id="toast"></div>
+  <dialog aria-labelledby="dialog-title">
+    <div class="ui-stack">
+      <h2 id="dialog-title">示例代码</h2>
+      <pre tabindex="0"><code></code></pre>
+      <form method="dialog" class="ui-row">
+        <button class="ui-button" type="button" id="copy-source">复制代码</button>
+        <button class="ui-button ui-button--secondary">关闭</button>
+        <span role="status"></span>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
