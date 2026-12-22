@@ -31,6 +31,8 @@
       </a>
       <nav aria-label="文档">
         <a href="#library" aria-current="page">组件库</a>
+        <a href="#web">Web 端</a>
+        <a href="#research">科研绘图</a>
         <a href="#variables">设计规范</a>
         <a href="#rules">AI 接入</a>
       </nav>
@@ -49,7 +51,7 @@
     <div class="hero">
       <div class="wrap">
         <h1>界面组件库</h1>
-        <p id="intro">以 Apple 设计原则为基础，提供 54 个可复用组件。</p>
+        <p id="intro">以 Apple 设计原则为基础，提供 78 个可复用组件。</p>
         <button class="ui-button" id="prompt" type="button"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>复制 AI 提示词</button>
       </div>
     </div>
@@ -154,6 +156,568 @@
     <tr><th scope="row">溪流制造</th><td>8,120.00</td><td data-change="0">持平</td></tr>
   </tbody>
 </table>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-workspace" data-web data-wide>
+<div class="sample">
+<!-- component {"id":"web-workspace","name":"后台工作区","category":"Web","label":"Workspace","usage":"在侧栏切换项目范围，按名称或负责人搜索。指标与列表同步更新，点击星标可调整收藏。","states":["全部项目","侧栏收起","我的项目","已收藏","搜索结果","无结果"]} -->
+<div class="ui-web-workspace">
+  <div class="ui-web-shell">
+    <aside aria-label="项目导航">
+      <strong>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--ui-primary)" stroke="none"/><path d="m7 17 9-9 9 9M7 23l9-9 9 9" stroke="var(--ui-on-primary)" stroke-width="2.5"/></svg>
+        栖木工作室
+      </strong>
+      <div role="group" aria-label="项目范围">
+        <button type="button" data-scope="all" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          全部项目
+        </button>
+        <button type="button" data-scope="mine" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
+          我的项目
+        </button>
+        <button type="button" data-scope="star" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.5 7 1-5 5 1.2 7L12 18l-6.3 3.5 1.2-7-5-5 7-1Z"/></svg>
+          已收藏
+        </button>
+      </div>
+      <div class="ui-web-user"><span>安</span><b>安然</b>设计负责人</div>
+    </aside>
+    <div class="ui-web-desk">
+      <div class="ui-web-topline">
+        <button type="button" aria-label="收起侧栏" aria-expanded="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16M5.5 9h.1m-.1 3h.1"/></svg>
+        </button>
+        <b>全部项目</b>
+        <label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" aria-label="搜索项目或负责人" placeholder="搜索项目或负责人">
+        </label>
+      </div>
+      <div class="ui-web-desk-body">
+        <dl aria-live="polite">
+          <div>
+            <dt>项目数量</dt><dd>4</dd>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></svg>
+          </div>
+          <div>
+            <dt>进行中</dt><dd>3</dd>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9M12 7v5l3 2M3.5 8.7l.3-.6M6 5.2l.5-.4M9 3.6l.5-.1"/></svg>
+          </div>
+          <div>
+            <dt>已完成</dt><dd>1</dd>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+          </div>
+        </dl>
+        <table aria-label="项目进展">
+          <thead><tr><th>项目名称</th><th>负责人</th><th>进度</th><th>截止日</th><th>收藏</th></tr></thead>
+          <tbody>
+            <tr data-mine>
+              <th scope="row"><i aria-hidden="true"></i>品牌官网改版</th><td>安然</td>
+              <td><progress value="75" max="100" aria-label="品牌官网改版"></progress>75%</td>
+              <td>06 / 18</td><td><button type="button" aria-label="收藏品牌官网改版" aria-pressed="true">★</button></td>
+            </tr>
+            <tr>
+              <th scope="row"><i aria-hidden="true"></i>夏季新品发布</th><td>许宁</td>
+              <td><progress value="42" max="100" aria-label="夏季新品发布"></progress>42%</td>
+              <td>06 / 24</td><td><button type="button" aria-label="收藏夏季新品发布" aria-pressed="false">☆</button></td>
+            </tr>
+            <tr data-mine>
+              <th scope="row"><i aria-hidden="true"></i>会员中心</th><td>安然</td>
+              <td><progress value="28" max="100" aria-label="会员中心"></progress>28%</td>
+              <td>07 / 05</td><td><button type="button" aria-label="收藏会员中心" aria-pressed="false">☆</button></td>
+            </tr>
+            <tr>
+              <th scope="row"><i aria-hidden="true"></i>图标设计规范</th><td>林可</td>
+              <td><progress value="100" max="100" aria-label="图标设计规范"></progress>100%</td>
+              <td>06 / 08</td><td><button type="button" aria-label="收藏图标设计规范" aria-pressed="true">★</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ui-web-no-match" hidden>没有匹配的项目。<button type="button">查看全部</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-table" data-web data-wide>
+<div class="sample">
+<!-- component {"id":"web-table","name":"数据表格","category":"Web","label":"Data Table","usage":"搜索项目或负责人，按状态筛选。点击进度或更新日期排序。可跨页选择并批量完成，修改筛选会取消选择，重置示例还原所有模拟记录。","states":["默认","筛选","升序","降序","部分选中","全选当前页","跨页选择","批量完成","空结果","翻页"]} -->
+<div class="ui-web-table">
+  <div data-controls>
+    <label>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" aria-label="搜索项目或负责人" placeholder="搜索项目或负责人">
+    </label>
+    <select aria-label="项目状态"><option value="">全部状态</option><option>进行中</option><option>待启动</option><option>已完成</option></select>
+    <button type="button" data-reset>重置示例</button>
+    <button type="button" data-batch disabled>批量完成</button>
+  </div>
+  <div data-scroll tabindex="0" role="region" aria-label="项目列表，可横向滚动">
+    <table aria-label="项目进度，模拟数据">
+      <thead><tr>
+        <th scope="col"><label><input type="checkbox" aria-label="全选当前页"></label></th>
+        <th scope="col">项目名称</th><th scope="col">负责人</th><th scope="col">状态</th>
+        <th scope="col"><button type="button" data-sort="progress">进度 <span aria-hidden="true">↕</span></button></th>
+        <th scope="col" aria-sort="descending"><button type="button" data-sort="date">更新日期 <span aria-hidden="true">↓</span></button></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择移动端首页改版"></label></td>
+          <th scope="row" style="--accent:var(--ui-blue)">移动端首页改版</th><td>林越</td>
+          <td><span data-state="进行中">进行中</span></td>
+          <td><progress max="100" value="72" aria-label="移动端首页改版进度"></progress><span>72%</span></td>
+          <td>2026-05-27</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择品牌插画手册"></label></td>
+          <th scope="row" style="--accent:var(--ui-purple)">品牌插画手册</th><td>宋雨宁</td>
+          <td><span data-state="已完成">已完成</span></td>
+          <td><progress max="100" value="100" aria-label="品牌插画手册进度"></progress><span>100%</span></td>
+          <td>2026-05-26</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择无障碍审查"></label></td>
+          <th scope="row" style="--accent:var(--ui-teal)">无障碍审查</th><td>陈乔</td>
+          <td><span data-state="待启动">待启动</span></td>
+          <td><progress max="100" value="0" aria-label="无障碍审查进度"></progress><span>0%</span></td>
+          <td>2026-05-25</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择组件文档更新"></label></td>
+          <th scope="row" style="--accent:var(--ui-orange)">组件文档更新</th><td>林越</td>
+          <td><span data-state="进行中">进行中</span></td>
+          <td><progress max="100" value="45" aria-label="组件文档更新进度"></progress><span>45%</span></td>
+          <td>2026-05-24</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择夏季活动专题"></label></td>
+          <th scope="row" style="--accent:var(--ui-purple)">夏季活动专题</th><td>徐然</td>
+          <td><span data-state="进行中">进行中</span></td>
+          <td><progress max="100" value="86" aria-label="夏季活动专题进度"></progress><span>86%</span></td>
+          <td>2026-05-23</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择多语言适配"></label></td>
+          <th scope="row" style="--accent:var(--ui-teal)">多语言适配</th><td>宋雨宁</td>
+          <td><span data-state="进行中">进行中</span></td>
+          <td><progress max="100" value="35" aria-label="多语言适配进度"></progress><span>35%</span></td>
+          <td>2026-05-22</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择账单流程优化"></label></td>
+          <th scope="row" style="--accent:var(--ui-blue)">账单流程优化</th><td>赵青</td>
+          <td><span data-state="已完成">已完成</span></td>
+          <td><progress max="100" value="100" aria-label="账单流程优化进度"></progress><span>100%</span></td>
+          <td>2026-05-21</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择支付体验调研"></label></td>
+          <th scope="row" style="--accent:var(--ui-orange)">支付体验调研</th><td>陈乔</td>
+          <td><span data-state="待启动">待启动</span></td>
+          <td><progress max="100" value="0" aria-label="支付体验调研进度"></progress><span>0%</span></td>
+          <td>2026-05-20</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择图标库整理"></label></td>
+          <th scope="row" style="--accent:var(--ui-blue)">图标库整理</th><td>徐然</td>
+          <td><span data-state="进行中">进行中</span></td>
+          <td><progress max="100" value="60" aria-label="图标库整理进度"></progress><span>60%</span></td>
+          <td>2026-05-19</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择深色模式测试"></label></td>
+          <th scope="row" style="--accent:var(--ui-teal)">深色模式测试</th><td>赵青</td>
+          <td><span data-state="进行中">进行中</span></td>
+          <td><progress max="100" value="25" aria-label="深色模式测试进度"></progress><span>25%</span></td>
+          <td>2026-05-18</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p hidden>未找到匹配的项目。<button type="button" data-clear>清除筛选</button></p>
+  <div data-pages>
+    <output>模拟数据 · 共 10 项</output>
+    <button type="button" data-prev disabled>上一页</button>
+    <span>1 / 2</span>
+    <button type="button" data-next>下一页</button>
+  </div>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-split" data-web data-wide>
+<div class="sample">
+<!-- component {"id":"web-split","name":"可调分栏","category":"Web","label":"Split view","usage":"选择邮件查看正文。点击调宽或调窄按钮，拖动分隔条，或聚焦后用左右方向键、Home、End 调整列宽。窄屏自动上下排列。","states":["选中","拖动","键盘调整","窄屏堆叠"]} -->
+<div class="ui-web-split">
+  <div class="ui-web-resize">
+    邮件列表宽度
+    <button type="button" data-width="-2" aria-label="调窄列表">−</button>
+    <output>34%</output>
+    <button type="button" data-width="2" aria-label="调宽列表">+</button>
+  </div>
+  <div class="ui-web-panes">
+    <div role="group" aria-label="收件箱">
+      <button type="button" aria-pressed="true"><b>许宁</b><time>10:35</time><span>官网改版评审安排</span></button>
+      <button type="button" aria-pressed="false"><b>林可</b><time>09:18</time><span>更新图标资源</span></button>
+      <button type="button" aria-pressed="false"><b>安然</b><time>08:46</time><span>周五分享会</span></button>
+    </div>
+    <div role="separator" tabindex="0" aria-label="邮件列表宽度" aria-orientation="vertical" aria-valuenow="34" aria-valuemin="30" aria-valuemax="60" aria-valuetext="34%" title="拖动或用左右方向键调整列宽"></div>
+    <div aria-live="polite">
+      <div><strong>官网改版评审安排</strong><span>许宁 · 10:35</span><p>下午三点在松林会议室看新版官网，预计用时 30 分钟。</p><p>这次重点确认首页信息层级和移动端导航。请大家提前试用原型，带上需要讨论的问题。</p></div>
+      <div hidden><strong>更新图标资源</strong><span>林可 · 09:18</span><p>图标库已补齐侧栏和工具栏的两套尺寸。</p><p>请从设计文件的「已发布」分组获取最新版，旧图标暂时保留供对照。</p></div>
+      <div hidden><strong>周五分享会</strong><span>安然 · 08:46</span><p>本周五下午四点，我们将用三个案例介绍无障碍设计。</p><p>欢迎带上你最近遇到的键盘导航或焦点管理问题，一起现场演练。</p></div>
+    </div>
+  </div>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-kanban" data-web data-wide>
+<div class="sample">
+<!-- component {"id":"web-kanban","name":"看板","category":"Web","label":"Kanban","usage":"按阶段组织任务，用左右箭头移动卡片，同时更新列计数和操作反馈。","states":["待处理","进行中","已完成","空列","移动反馈"]} -->
+<div class="ui-web-kanban">
+  <div class="ui-web-board">
+    <div>
+      <strong>待处理 <span>2</span></strong>
+      <ul>
+        <li><span>用户研究</span><b>整理新用户访谈记录</b><div>许宁 · 06 / 20<button type="button" data-step="-1" disabled>←</button><button type="button" data-step="1">→</button></div></li>
+        <li><span>产品</span><b>确认注册流程的异常状态</b><div>安然 · 06 / 22<button type="button" data-step="-1" disabled>←</button><button type="button" data-step="1">→</button></div></li>
+      </ul>
+    </div>
+    <div>
+      <strong>进行中 <span>2</span></strong>
+      <ul>
+        <li><span>设计</span><b>制作新手引导动效</b><div>林可 · 06 / 17<button type="button" data-step="-1">←</button><button type="button" data-step="1">→</button></div></li>
+        <li><span>开发</span><b>接入短信验证码</b><div>周青 · 06 / 18<button type="button" data-step="-1">←</button><button type="button" data-step="1">→</button></div></li>
+      </ul>
+    </div>
+    <div>
+      <strong>已完成 <span>1</span></strong>
+      <ul>
+        <li><span>设计</span><b>交付登录页视觉稿</b><div>林可 · 06 / 12<button type="button" data-step="-1">←</button><button type="button" data-step="1" disabled>→</button></div></li>
+      </ul>
+    </div>
+  </div>
+  <output>选择任务右下角的箭头可移动卡片。</output>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-tree" data-web data-wide>
+<div class="sample">
+<!-- component {"id":"web-tree","name":"文件树","category":"Web","label":"File Tree","usage":"层级浏览项目文件。上下键选择相邻节点，右键展开或进入，左键收起或返回上级。详情面板显示当前路径、文件类型和大小。","states":["展开","收起","选中文件","选中文件夹","键盘焦点"]} -->
+<div class="ui-web-tree">
+  <ul role="tree" aria-label="项目文件">
+    <li role="treeitem" aria-label="设计系统" aria-expanded="true" aria-selected="false" tabindex="-1">
+      <span>设计系统</span>
+      <ul role="group">
+        <li role="treeitem" aria-label="基础资源" aria-expanded="true" aria-selected="false" tabindex="-1">
+          <span>基础资源</span>
+          <ul role="group">
+            <li role="treeitem" aria-selected="true" tabindex="0" data-kind="矢量图" data-size="24 KB"><span>图标集.svg</span></li>
+            <li role="treeitem" aria-selected="false" tabindex="-1" data-kind="样式表" data-size="8 KB"><span>theme.css</span></li>
+          </ul>
+        </li>
+        <li role="treeitem" aria-label="规范文档" aria-expanded="false" aria-selected="false" tabindex="-1">
+          <span>规范文档</span>
+          <ul role="group" hidden>
+            <li role="treeitem" aria-selected="false" tabindex="-1" data-kind="文档" data-size="2.6 MB"><span>品牌手册.pdf</span></li>
+            <li role="treeitem" aria-selected="false" tabindex="-1" data-kind="文档" data-size="6 KB"><span>排版说明.md</span></li>
+          </ul>
+        </li>
+        <li role="treeitem" aria-selected="false" tabindex="-1" data-kind="文档" data-size="3 KB"><span>README.md</span></li>
+      </ul>
+    </li>
+  </ul>
+  <div aria-live="polite">
+    <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor"><path d="M10 3h18l12 12v26q0 4-4 4H12q-4 0-4-4V7q0-4 2-4Z" opacity=".16"/><path d="M28 3v9q0 3 3 3h9M15 23h18v3H15zM15 31h12v3H15z"/></svg>
+    <strong>图标集.svg</strong>
+    <p>矢量图 · 24 KB</p>
+    <small>设计系统 / 基础资源 / 图标集.svg</small>
+  </div>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-transfer" data-web data-wide>
+<div class="sample">
+<!-- component {"id":"web-transfer","name":"穿梭框","category":"Web","label":"Transfer","usage":"为报表配置显示字段。勾选一项或多项后移动，支持两侧全选与反向移回，移动后显示最新项数。","states":["待选","已选","部分勾选","全选","移动","空列表"]} -->
+<div class="ui-web-transfer" role="group" aria-label="报表字段">
+  <div role="group" aria-label="待选字段">
+    <label><input type="checkbox" aria-label="全选待选字段">待选字段<output>4 项</output></label>
+    <div data-fields>
+      <label><input type="checkbox" checked>负责人</label>
+      <label><input type="checkbox">所属部门</label>
+      <label><input type="checkbox">开始日期</label>
+      <label><input type="checkbox">截止日期</label>
+    </div>
+    <p hidden>暂无待选字段</p>
+  </div>
+  <div data-move>
+    <button type="button" data-add>添加<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+    <button type="button" data-remove disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>移回</button>
+  </div>
+  <div role="group" aria-label="已选字段">
+    <label><input type="checkbox" aria-label="全选已选字段">已选字段<output>2 项</output></label>
+    <div data-fields>
+      <label><input type="checkbox">项目名称</label>
+      <label><input type="checkbox">项目状态</label>
+    </div>
+    <p hidden>暂无已选字段</p>
+  </div>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-upload" data-web>
+<div class="sample">
+<!-- component {"id":"web-upload","name":"拖放上传","category":"Web","label":"File Upload","usage":"拖入文件或点击选择，可逐个移除。仅在本地展示名称与大小，不读取文件内容或上传。","states":["默认","拖入","已选择","移除","无可用文件"]} -->
+<div class="ui-web-upload">
+  <label>
+    <svg aria-hidden="true" width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 29a8 8 0 0 1-2-15.75 10 10 0 0 1 19.4 1.4A7.25 7.25 0 0 1 29 29h-1M20 33V16m-6 6 6-6 6 6"/>
+    </svg>
+    <span>将文件拖到这里，或<b>点击选择</b></span>
+    <small>支持多选 · 本地演示，不上传文件</small>
+    <input type="file" multiple aria-label="选择本地文件">
+  </label>
+  <ul aria-label="已选择的文件"></ul>
+  <output aria-live="polite"></output>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-drawer" data-web>
+<div class="sample">
+<!-- component {"id":"web-drawer","name":"侧边抽屉","category":"Web","label":"Drawer","usage":"点击编辑从右侧打开抽屉。保存仅更新本次页面，取消或按 Esc 放弃更改。","states":["默认","打开","校验错误","保存","取消"]} -->
+<div class="ui-web-drawer">
+  <div>
+    <svg aria-hidden="true" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M10 16a2 2 0 0 1 2-2h8l3 3h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2Z"/>
+      <path d="M10 20h24"/>
+    </svg>
+    <span><strong>产品设计工作区</strong><small>团队成员可见</small></span>
+    <button type="button" aria-haspopup="dialog">编辑</button>
+  </div>
+  <output aria-live="polite">编辑工作区信息 · 本地演示</output>
+  <dialog aria-label="编辑工作区">
+    <form method="dialog">
+      <div><strong>编辑工作区</strong><button type="button" aria-label="关闭抽屉">×</button></div>
+      <label>工作区名称<input required maxlength="30" autocomplete="off" autofocus></label>
+      <label>可见范围<select><option>团队成员可见</option><option>仅自己可见</option><option>所有人可见</option></select></label>
+      <small>本地演示，刷新页面后恢复原值。</small>
+      <div><button type="button">取消</button><button type="submit">保存更改</button></div>
+    </form>
+  </dialog>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-combobox" data-web>
+<div class="sample">
+<!-- component {"id":"web-combobox","name":"可搜索多选框","category":"Web","label":"Multi-select Combobox","usage":"输入关键词搜索，用上下方向键移动、回车切换选项、Esc 收起。点击标签移除，空输入时按退格移除末项。","states":["默认","展开","搜索","多选","移除","无结果"]} -->
+<div class="ui-web-combobox">
+  <strong>项目标签</strong>
+  <div>
+    <input role="combobox" aria-label="搜索项目标签" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="搜索标签">
+    <button type="button" aria-label="展开或收起选项" tabindex="-1"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <ul hidden role="listbox" aria-label="项目标签选项" aria-multiselectable="true">
+    <li role="option" aria-selected="true">设计</li>
+    <li role="option" aria-selected="true">前端</li>
+    <li role="option" aria-selected="false">后端</li>
+    <li role="option" aria-selected="false">测试</li>
+    <li role="option" aria-selected="false">用户研究</li>
+    <li role="option" aria-selected="false">数据分析</li>
+  </ul>
+  <output aria-live="polite"></output>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-range" data-web>
+<div class="sample">
+<!-- component {"id":"web-range","name":"日期区间筛选","category":"Web","label":"Date Range","usage":"选择起止日期，按自然日计算区间并统计符合条件的工单。结束日期不可早于开始日期。","states":["默认","筛选","错误","无匹配","重置"]} -->
+<form class="ui-web-range">
+  <div class="ui-row">
+    <label class="ui-field">开始日期<input class="ui-input" type="date" name="start" value="2025-06-01" required></label>
+    <label class="ui-field">结束日期<input class="ui-input" type="date" name="end" value="2025-06-30" required></label>
+  </div>
+  <div class="ui-row"><button type="submit">查询</button><button type="reset">重置</button></div>
+  <output>模拟数据 · 2025 年 6 月共 6 张工单</output>
+</form>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-command" data-web>
+<div class="sample">
+<!-- component {"id":"web-command","name":"命令面板","category":"Web","label":"Command Palette","usage":"打开面板后搜索命令。方向键移动，回车执行，Esc 退出。","states":["关闭","搜索","无匹配","执行"]} -->
+<div class="ui-web-command">
+  <button type="button" aria-haspopup="dialog">搜索命令… <kbd>↵</kbd></button>
+  <output>草稿 01 · 未收藏 · 编辑模式</output>
+  <dialog class="ui-dialog" aria-label="命令面板">
+    <label class="ui-field">查找命令<input class="ui-input" type="search" autofocus placeholder="输入收藏或模式"></label>
+    <p class="ui-caption">↑ ↓ 选择，回车执行，Esc 关闭</p>
+    <div>
+      <button type="button">切换收藏</button>
+      <button type="button">打开阅读模式</button>
+      <button type="button">打开编辑模式</button>
+    </div>
+    <p class="ui-hint" hidden>没有符合条件的命令</p>
+    <button type="button" data-close>关闭</button>
+  </dialog>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-menu" data-web>
+<div class="sample">
+<!-- component {"id":"web-menu","name":"操作菜单","category":"Web","label":"Action Menu","usage":"点击菜单按钮或右键文件，使用上下键、Home 和 End 在操作间移动，Esc 退出。","states":["收起","展开","收藏","已归档"]} -->
+<div class="ui-web-menu">
+  <div class="ui-between"><strong>设计文档.pdf</strong><button type="button" aria-haspopup="menu" aria-expanded="false">更多操作 ⌄</button></div>
+  <output>未收藏 · 未归档</output>
+  <div role="menu" aria-label="文档操作" hidden>
+    <button role="menuitem" type="button" tabindex="-1">收藏</button>
+    <button role="menuitem" type="button" tabindex="-1">归档</button>
+  </div>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="grouped-bar" data-research>
+<div class="sample">
+<!-- component {"id":"grouped-bar","name":"分组柱状图","category":"图表","label":"Grouped Bar","usage":"比较同一条件下不同方法的测量值。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="grouped-bar" data-series='{"title":"不同温度下的输出功率","note":"同一温度下比较两种材料","x":"温度 (°C)","y":"功率 (W)","labels":["20","40","60","80"],"series":["材料 A","材料 B"],"values":[[14,20],[26,32],[39,48],[42,56]]}'>
+  <figcaption>不同温度下的输出功率 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="multi-line" data-research>
+<div class="sample">
+<!-- component {"id":"multi-line","name":"多系列折线图","category":"图表","label":"Multi-line","usage":"比较同一时间轴上的多组变化，线型和标记形状区分系列。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="multi-line" data-series='{"title":"三种涂层的透光率","note":"相同光照条件下每 10 小时测量一次","x":"时间 (h)","y":"透光率 (%)","labels":[0,10,20,30,40,50,60],"series":["涂层 A","涂层 B","涂层 C"],"values":[[92,89,86],[91,77,73],[87,74,60],[84,61,61],[82,56,44],[74,48,29],[70,42,24]]}'>
+  <figcaption>三种涂层的透光率 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="pie" data-research>
+<div class="sample">
+<!-- component {"id":"pie","name":"饼图","category":"图表","label":"Pie","usage":"用互斥的类别表示整体构成，标明总数与分母。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="pie" data-series='{"title":"观测样本的来源构成","note":"扇区按样本数量占比绘制","labels":["站点 A","站点 B","站点 C","站点 D"],"series":["数量 (份)"],"values":[[46],[27],[18],[9]]}'>
+  <figcaption>观测样本的来源构成 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="error-bar" data-research>
+<div class="sample">
+<!-- component {"id":"error-bar","name":"误差棒柱状图","category":"图表","label":"Error Bar","usage":"用柱高表示算术均值，误差棒为正负一个样本标准差。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="error-bar" data-series='{"title":"材料的抗拉强度","note":"均值 ± 1 个样本标准差 · 每组 n = 5","x":"材料","y":"强度 (MPa)","labels":["A","B","C","D"],"values":[[27,35,32,30,36],[38,48,45,50,39],[49,61,55,66,54],[40,51,46,53,45]]}'>
+  <figcaption>材料的抗拉强度 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="interval-line" data-research>
+<div class="sample">
+<!-- component {"id":"interval-line","name":"区间折线图","category":"图表","label":"Range Band","usage":"实线表示均值，阴影带覆盖每个时间点的最小值到最大值。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="interval-line" data-series='{"title":"五次测量的平均位移","note":"阴影为实测范围 · 每个时间点 n = 5","x":"时间 (s)","y":"位移 (mm)","labels":[0,1,2,3,4,5,6],"values":[[5,4,6,5,5],[10,16,17,9,13],[22,20,32,25,26],[30,36,41,25,33],[38,42,53,34,43],[45,56,63,42,58],[58,63,76,57,70]]}'>
+  <figcaption>五次测量的平均位移 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="compare-pie" data-research>
+<div class="sample">
+<!-- component {"id":"compare-pie","name":"双饼图","category":"图表","label":"Paired Pie","usage":"对比两组的类别比例，各组独立归一化并显示样本量。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="compare-pie" data-series='{"title":"两地的地表覆盖构成","note":"两地独立计数 · 单位为观测点","labels":["林地","草地","水面"],"series":["区域 A","区域 B"],"values":[[60,24],[24,40],[16,16]]}'>
+  <figcaption>两地的地表覆盖构成 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="stacked-bar" data-research>
+<div class="sample">
+<!-- component {"id":"stacked-bar","name":"堆叠柱状图","category":"图表","label":"Stacked Bar","usage":"各部分采用同一计量单位，比较分量和总量。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="stacked-bar" data-series='{"title":"算法各阶段的耗时","note":"每个柱高为三个阶段耗时的合计","x":"方案","y":"耗时 (ms)","labels":["A","B","C","D","E"],"series":["读取","计算","写入"],"values":[[8,21,5],[15,22,12],[5,29,7],[12,23,8],[18,27,14]]}'>
+  <figcaption>算法各阶段的耗时 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="percent-bar" data-research>
+<div class="sample">
+<!-- component {"id":"percent-bar","name":"百分比堆叠柱状图","category":"图表","label":"100% Stacked","usage":"按各列总量归一化，比较组内各类别的比例。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="percent-bar" data-series='{"title":"四个地区的出行方式","note":"按各地受访者人数归一化 · 原始单位为人","x":"地区","y":"占比 (%)","labels":["东部","南部","西部","北部"],"series":["步行","公交","其他"],"values":[[40,50,10],[36,66,18],[30,30,20],[24,60,16]]}'>
+  <figcaption>四个地区的出行方式 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="histogram" data-research>
+<div class="sample">
+<!-- component {"id":"histogram","name":"频数直方图","category":"图表","label":"Histogram","usage":"将连续测量按等宽区间分箱。左闭右开，最后一箱含右端。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="histogram" data-series='{"title":"颗粒直径的频数分布","note":"组距 5 μm · 末组含右端点","x":"直径 (μm)","y":"频数 (个)","edges":[10,15,20,25,30,35,40,45],"samples":[11,14,15,17,17,18,20,20,21,22,22,23,24,25,25,26,26,26,27,27,27,28,28,29,29,29,30,30,31,31,32,33,34,34,35,36,38,38,40,45]}'>
+  <figcaption>颗粒直径的频数分布 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="line" data-research>
+<div class="sample">
+<!-- component {"id":"line","name":"单系列折线图","category":"图表","label":"Line","usage":"按实际横坐标间距连线。缺失值留空，不跨缺口连线。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="line" data-series='{"title":"冷却过程的温度变化","note":"横轴使用实际时间间隔","x":"时间 (min)","y":"温度 (°C)","labels":[0,2,5,8,12,16,20],"series":["温度"],"values":[[94],[81],[63],[52],[41],[35],[31]]}'>
+  <figcaption>冷却过程的温度变化 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="step-line" data-research>
+<div class="sample">
+<!-- component {"id":"step-line","name":"阶梯折线图","category":"图表","label":"Step Line","usage":"在下一次记录前保持上一观测值，适用于离散切换。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="step-line" data-series='{"title":"分时功率设定值","note":"设定值持续到下次切换","x":"时间 (min)","y":"功率 (W)","labels":[0,5,10,15,20,25,30],"series":["功率"],"values":[[15],[35],[55],[45],[25],[40],[40]]}'>
+  <figcaption>分时功率设定值 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="scatter" data-research>
+<div class="sample">
+<!-- component {"id":"scatter","name":"散点图","category":"图表","label":"Scatter","usage":"展示成对观测值的分布，避免把相关性解释为因果关系。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="scatter" data-series='{"title":"输入电压与输出电流","note":"每个点代表一次测量","x":"电压 (V)","y":"电流 (mA)","labels":[1,1.4,1.7,2,2.1,2.6,3.2,3.4,3.9,4,4.3,4.7,5,5.6,6,6.1,6.6,6.9,7.5,7.8,8.1,8.6,9,9.5],"series":["电流"],"values":[[10],[17],[12],[22],[13],[26],[20],[25],[23],[35],[39],[30],[42],[43],[33],[41],[47],[52],[50],[62],[54],[66],[59],[70]]}'>
+  <figcaption>输入电压与输出电流 · 模拟数据</figcaption>
+</figure>
 <!-- /component -->
 </div>
 </article>
@@ -662,12 +1226,20 @@
         <div><h2>响应式布局</h2><p>以 4 px 为间距单位。640 px 以下单列，960 px 起可分三列，操作目标至少 44 px。</p></div>
         <div><h2>信息可读</h2><p>金额标明币种与精度。使用正负号表达涨跌，图表同时提供数值或文字摘要。</p></div>
       </div>
+      <div class="guidelines">
+        <div><h2>桌面与分栏</h2><p>侧栏可收起，缩小窗口时保留选中对象。拖放、右键和悬停均提供可点击的替代入口。</p><a href="https://developer.apple.com/design/human-interface-guidelines/sidebars">Apple HIG ↗</a></div>
+        <div><h2>表格与批量操作</h2><p>先筛选，再排序，最后分页。明确选择范围，批量执行前显示数量，空结果保留搜索条件。</p><a href="https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines">IBM Carbon ↗</a></div>
+        <div><h2>科研图表</h2><p>图例对应系列，轴标题包含单位。解释误差定义并给出原始数值，导出后保留标题与标注。</p><a href="https://developer.apple.com/design/human-interface-guidelines/charting-data">Apple 图表指南 ↗</a></div>
+      </div>
       <div class="ui-row"><a href="https://github.com/qascw159/ai-ui-guidelines/blob/main/DESIGN.md">阅读完整视觉规范 ↗</a><span class="ui-hint">点击下方任一变量，复制 CSS 用法。</span></div>
       <div id="values"></div>
     </section>
     <section class="wrap panel" id="guide" aria-label="AI 接入" hidden>
       <div class="ui-stack">
         <h2>1. 获取规范与组件</h2>
+        <p>也可以通过 npm 从 GitHub 安装。安装后在项目中读取 ai-ui-guidelines/ui.json。</p>
+        <pre class="ui-code" id="install-command">npm install https://codeload.github.com/qascw159/ai-ui-guidelines/tar.gz/main --ignore-scripts</pre>
+        <div><button type="button" class="ui-button ui-button--secondary" id="install">复制安装命令</button></div>
         <p>把 JSON 文件交给 AI，或解压组件库并让编程助手读取 AGENTS.md 与 DESIGN.md。文件包含示例行为，接入时替换为你的实际数据和业务逻辑。</p>
         <div class="ui-row">
           <a class="ui-button" href="https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/ui.json" download>下载 ui.json</a>
@@ -680,7 +1252,7 @@
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>AI UI Guidelines · 1.0.0</span><a href="#top">返回顶部 ↑</a></footer>
+  <footer class="wrap"><span>AI UI Guidelines · 1.1.0</span><a href="#top">返回顶部 ↑</a></footer>
   <div role="status" id="toast"></div>
   <dialog aria-labelledby="dialog-title" class="ui-dialog" id="source-dialog">
     <div class="ui-stack">

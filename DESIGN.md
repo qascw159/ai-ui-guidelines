@@ -85,6 +85,29 @@
 
 图旁显示包含指标、区间、单位和关键变化的文字摘要。重要数值可以从表格或可聚焦的明细中读取，避免只能悬停查看。多序列同时使用文字标签、标记或线型区分。切换周期、筛选或系列后，标题、摘要、坐标轴和提示内容读取同一份数据。
 
+### 科研绘图
+
+先确定研究问题、观测单位与分组，再从下表选择组件。打开本地 `index.html#research` 或 `preview.html#research` 查看模拟数据、对应数据表与可单独下载的 SVG。复用时保留统计定义，换成实际数据后按真实样本量重新计算。
+
+| 组件 ID | 适合的比较 | 编码与验收要点 |
+| --- | --- | --- |
+| `grouped-bar` | 分组柱状图，比较同一类别下的多个组 | 同组柱相邻，顺序固定，共享零基线与尺度。 |
+| `stacked-bar` | 堆叠柱状图，比较总量及组成 | 各分段单位一致、可以相加。柱高等于分段之和。 |
+| `percent-bar` | 百分比堆叠柱状图，比较相对构成 | 以每根柱的组内总量为分母，非零组归一至 100%。总量为零时说明无可用比例。 |
+| `error-bar` | 误差棒柱状图，比较组间均值和离散程度 | 每组展示 5 个原始观测值、均值与均值 ± 1 个样本标准差。误差棒端点和原始点均需完整可见。 |
+| `line` | 单系列折线图，观察连续趋势 | 横轴按数值或时间间隔定位，缺测时断线。 |
+| `multi-line` | 多系列折线图，比较趋势 | 共用横纵轴与单位，用点形或线型辅助区分系列。 |
+| `interval-line` | 区间折线图，查看各时点的波动范围 | 每个时间点有 5 个观测值。折线连接各点均值，范围带上下界分别为最大值与最小值。 |
+| `step-line` | 阶梯折线图，表达在事件时刻跳变的数值 | 标明变化生效的时间。平台长度对应保持时长。 |
+| `pie` | 饼图，表达单个整体内的构成 | 使用互斥、非负类别，标出分母与各项份额。 |
+| `compare-pie` | 双饼图，比较两组构成 | 两图保留相同的类别顺序与配色，分别交代分母。精确比较小差值时优先使用分组柱状图。 |
+| `scatter` | 散点图，观察两个数值变量之间的关系 | 一对观测值对应一个点，两轴均标单位。仅凭点云相关性无法判断因果。 |
+| `histogram` | 直方图，观察单个变量的分布 | 等宽分箱，相邻柱无间隙。区间左闭右开，最后一箱含右端点。各箱频数之和等于有效观测数。 |
+
+**统计口径**。误差棒示例的样本标准差为 `s = √[Σ(xᵢ − x̄)² / (n − 1)]`。当 n 小于 2 时，注明样本标准差不可计算。范围带按每个时点的实测极值绘制。图例分别写明「均值 ± 1 个样本标准差」和「最小值至最大值」，两者均不能解读为置信区间。缺失值应与真实的零区分，保留计算精度，最后再格式化显示。
+
+**可复核性**。图形、文字摘要与表格使用同一数据源。记录数据来源、单位、样本量、分组、排除条件和统计口径。未知信息需要向用户确认。只有用户明确需要示例时才采用标注清楚的模拟数据。独立打开下载的 SVG，检查图例、标记、线条、单位与标签在脱离页面样式后仍可辨认。
+
 ### 金融显示约定
 
 - **先说口径**。写明币种、时间、时区和比较基准。实际行情注明来源与延迟情况。演示显著标注「模拟数据」，不使用「实时」等容易误解的字样。
@@ -94,6 +117,42 @@
 
 > 模拟数据 · 6 月 12 日收盘（北京时间）
 > 收盘价 CNY 105.00，较前一交易日收盘价 CNY 100.00 上涨 CNY +5.00（+5.00%）。
+
+## 桌面 Web
+
+宽屏以当前任务和可用空间组织界面。左侧定位对象，中间阅读、比较和处理数据，右侧按需展开属性。一个工作区可复用多个组件，页面内不需要预览目录的卡片外框。打开 `preview.html#web` 试用以下方案。
+
+| 场景 | 组件 ID | 实现与验收 |
+| --- | --- | --- |
+| 后台项目管理 | `web-workspace`、`web-command` | 侧栏切换范围时，标题、列表与统计同步变化。侧栏可收起，当前范围仍然可见。命令面板支持检索、上下键、回车和 Esc。 |
+| 数据检索 | `web-table`、`web-range` | 先筛选，再排序，最后分页。日期标清是否含起止日，非法区间指出错误。标题行仅当前排序列设置 aria-sort。无结果时保留条件并提供重置。 |
+| 批量修改 | `web-table`、`web-transfer` | 明示「本页」与「所有结果」的区别，显示已选数量。示例跨页保留选择，搜索或切换筛选时清空选择。服务端分页应用稳定 ID 保存选择，不能用数组下标。 |
+| 列表与详情 | `web-split`、`web-tree` | 分隔条可拖动、点击调节或用方向键、Home、End 控制。窄容器纵向排列。树使用上下键浏览，右方向键展开或进入子级，左方向键收起或回到父级。 |
+| 轻量编辑 | `web-drawer`、`web-combobox` | 抽屉保留列表上下文，取消不提交。多选框支持搜索、键盘选取、移除标签和无匹配提示。模态层关闭后恢复焦点。 |
+| 内容操作 | `web-upload`、`web-menu`、`web-kanban` | 拖放上传保留点选入口。右键菜单可从可见按钮打开。看板提供任务移动按钮，操作后焦点随任务移动并报告结果。 |
+
+### 从宽屏到窄屏
+
+- 优先根据组件容器的可用宽度决定布局。桌面主视图可并排放置导航和明细，收窄时先隐藏次要说明、折叠侧栏或将详情移至列表下方。保持当前对象、已输入值和可用操作。桌面页面可在两侧留白，表格和工作区可利用完整内容宽度。
+- 为指针和键盘提供清晰的悬停、焦点和选中态，不能让关键动作仅在悬停时出现。正文沿用 17 px，表格和工具栏默认 14 px，金额和数量使用等宽数字并右对齐。一般触控区按 44 px 设计，密集操作可采用 32–40 px 控件并留出间距。WCAG 2.2 AA 的 24 × 24 CSS px 最小目标存在间距等例外，不能直接等同于本库常用尺寸。
+- 宽表保留表头和行列语义，在带名称、可聚焦的局部区域内横向滚动。普通正文应自动换行。长表单提交失败时保留输入，页顶错误摘要链接到对应控件，字段旁给出一致的纠正建议。
+- 桌面多面板建议依次验证 1440、1024、768、360 px 和浏览器 200% 缩放。验证纯键盘可完成选择、筛选、取消、重试和关闭，指针用户无需依赖拖动完成同一操作。
+
+## 官方资料与采用范围
+
+下表区分平台建议、参考实现和可访问性标准。项目配色、字号、断点、示例数据及业务流程是本库自己的选择。遇到冲突时，先满足可访问性和任务约束，再按 Apple 的层级、对齐与渐进披露原则统一视觉。
+
+| 官方资料 | 在本库的用法 |
+| --- | --- |
+| Apple HIG [macOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos)、[布局](https://developer.apple.com/design/human-interface-guidelines/layout)、[侧边栏](https://developer.apple.com/design/human-interface-guidelines/sidebars) | 按实际窗口空间重新排布，支持键盘和指针。导航使用简短标签，层级过深时改用列表与详情分栏。 |
+| Google [典型自适应布局](https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts)、[Web 输入方式](https://web.dev/learn/design/interaction) | 借鉴列表与详情的单栏和并排切换。用 pointer 与 hover 能力区分输入方式，避免按屏幕宽度推断有没有鼠标。 |
+| Microsoft [Fluent 2 Drawer](https://fluent2.microsoft.design/components/web/react/core/drawer/usage) | 需要对照主内容时使用并列面板。编辑短任务可使用覆盖抽屉，确认操作使用对话框，避免多层阻塞。 |
+| IBM Carbon [数据表格](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines)、GitHub [Primer DataTable](https://primer.style/product/components/data-table/) | 搜索与表级设置归到工具栏，列标题负责排序，行选择触发批量操作，默认排序列和方向可辨识。 |
+| [Ant Design Table](https://ant.design/components/table/)、[Semi Design Table](https://semi.design/en-US/show/table) | 拆分筛选、排序、分页、选择的状态。明确跨页选择规则，宽表按需要在局部滚动。 |
+| W3C WAI-ARIA APG [树](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/)、[菜单按钮](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/)、[组合框](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)、[模态框](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) | 复核方向键、Enter、Esc、展开状态、焦点进入和恢复。多选标签和退格移除为本库扩展。 |
+| [WCAG 2.2](https://www.w3.org/TR/WCAG22/) 与 GOV.UK [错误摘要](https://design-system.service.gov.uk/components/error-summary/) | 对照 1.4.3、1.4.10、2.4.7、2.5.7、2.5.8 核对对比度、重排、焦点、拖动替代操作和点击目标。长表单提供可定位的错误说明。 |
+| Apple [图表](https://developer.apple.com/design/human-interface-guidelines/charting-data)、Carbon [图表结构](https://www.carbondesignsystem.com/building-blocks/data-visualization/chart-anatomy)和[常见图形](https://www.carbondesignsystem.com/building-blocks/data-visualization/simple-charts) | 按分析目的选图。标题、坐标轴和图例交代变量及单位，按需展开细节，同一系列跨图保持一致。 |
+| [ECharts 无障碍](https://echarts.apache.org/handbook/en/best-practices/aria/)、英国政府分析部门[图表清单](https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/) | 附文字描述和数据表，系列辅以线型或点形，刻度文字水平排布，提供可缩放的矢量导出。 |
 
 ## 操作与反馈
 
@@ -111,4 +170,6 @@
 - [ ] 只用键盘走通主要流程，检查焦点顺序、控件名称、触控区域和对话框焦点恢复。减少动效时仍能判断结果。
 - [ ] 覆盖适用的加载、空数据、成功、错误、重试、禁用状态。连续点击不会重复提交，出错后仍保留输入。
 - [ ] 图表的文字摘要、单位与图形对应，切换区间后数值一致。验证长标签、单个数据点、缺值、空数据和不可用的比较基准。
+- [ ] 科研图按表中原始值复算统计量，核对样本量、误差棒定义、范围带上下界和分箱边界。比例图核对各组分母，检查取整误差。
+- [ ] 在窄屏和灰度下检查图例、标记与数据表。逐图下载 SVG 并独立打开，放大后确认文字与轴标签完整且无遮挡。
 - [ ] 金融界面检查上涨、下跌和持平。切换两种市场配色，验证涨跌方向、符号和小数位保持正确。确认演示标注、币种及比较区间清晰。

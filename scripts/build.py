@@ -127,7 +127,7 @@ def build():
     html = read("index.html")
     files = {path: read(path) for path in STYLES + SCRIPTS}
     kit = {
-        "version": "1.0.0",
+        "version": json.loads(read("package.json"))["version"],
         "guidelines": {path: read(path) for path in ("AGENTS.md", "DESIGN.md")},
         "tokens": parse_tokens(files["styles/tokens.css"]),
         "components": parse_components(html, files["styles/components.css"]),

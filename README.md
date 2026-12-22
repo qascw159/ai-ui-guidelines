@@ -1,6 +1,6 @@
 # AI UI Guidelines
 
-一套面向 AI 编程助手和前端开发者的中文 Web 视觉规范。**8 类、54 个组件**，包含可复制的 HTML、深浅主题、交互示例和机器可读的设计变量。以 [Apple 人机界面指南](https://developer.apple.com/design/human-interface-guidelines/) 为主要参考，针对网页独立实现。
+一套面向 AI 编程助手和前端开发者的中文 Web 视觉规范。**9 类、78 个组件**，包含可复制的 HTML、深浅主题、交互示例和机器可读的设计变量。以 [Apple 人机界面指南](https://developer.apple.com/design/human-interface-guidelines/) 为主要参考，针对网页独立实现。
 
 [下载离线预览](https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/preview.html) · [下载 AI 组件包](https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/ui.json) · [下载完整 ZIP](https://github.com/qascw159/ai-ui-guidelines/archive/refs/heads/main.zip)
 
@@ -12,16 +12,75 @@
 
 | 分类 | 数量 | 示例 |
 | --- | ---: | --- |
+| 桌面 Web | 12 | 工作区、数据表格、可调分栏、看板、文件树、穿梭框、上传、抽屉、多选、日期区间、命令面板、操作菜单 |
 | 基础 | 6 | 按钮、状态标签、头像组、分段控制器 |
 | 表单 | 12 | 开关、输入框、滑块、步进器、日期选择、星级评分 |
 | 排版 | 6 | 文字层级、数字排版、文章摘要、文本省略、代码块 |
-| 图表 | 6 | 趋势、分类对比、占比和进度展示 |
+| 图表 | 18 | 环形图、柱状图、进度环、条形图、热力图、面积图及 [12 个科研绘图示例](#科研绘图) |
 | 金融 | 6 | K 线图、持仓明细、盘口深度 |
 | 布局 | 6 | 瀑布流、动态列表、快捷网格、分组设置、轮播 |
 | 导航 | 6 | 标签栏、面包屑、分页、导航栏、步骤条 |
 | 反馈 | 6 | 提示信息、失败重试、骨架屏、对话框 |
 
 完整清单见 [ui.json](ui.json)。[DESIGN.md](DESIGN.md) 解释如何组合页面、组织文字和图表、处理行情涨跌色及验证可访问性。文中也列出了 Material 3、Ant Design、Semi Design、ECharts 和 TradingView Lightweight Charts 的参考范围。
+
+## 桌面 Web
+
+打开 `preview.html#web`。试试收起工作区侧栏、跨页勾选并批量处理项目，或用方向键调整邮件列表的宽度。上传只显示本地文件名与大小，不会发往服务器。设计取舍与来源见 [桌面 Web](DESIGN.md#桌面-web) 和 [官方资料](DESIGN.md#官方资料与采用范围)。
+
+![桌面 Web 组件](demo/web.png)
+
+## 科研绘图
+
+![科研绘图](demo/research.png)
+
+在浏览器中打开本地 `index.html#research` 或 `preview.html#research`，可直达图表分类下的 12 个科研示例。每张图都使用模拟数据，提供数据表和独立 SVG 下载。导出前请核对单位、样本量与统计定义。
+
+| 要解决的问题 | 适用图形 |
+| --- | --- |
+| 比较各组数值、总量或构成 | 分组柱状图、堆叠柱状图、百分比堆叠柱状图 |
+| 展示重复测量的结果 | 误差棒柱状图展示原始值与均值 ± 1 个样本标准差。区间折线图展示均值及最小值到最大值的范围。两例均为每组或每个时间点 5 次观测。 |
+| 观察变化过程 | 单系列折线图、多系列折线图、阶梯折线图 |
+| 比较整体中的份额 | 饼图、双饼图 |
+| 探索变量关系或单变量分布 | 散点图、直方图 |
+
+让 AI 绘图时，给出原始数据、观测单位、分组和比较目的。下面的提示词使用 [科研绘图规范](DESIGN.md#科研绘图) 中的组件 ID。
+
+```text
+使用 ui.json 中的 error-bar 展示我提供的分组观测值，保留原始点和数据表。
+逐组计算均值与样本标准差，标明各组实际 n 和单位，并导出独立 SVG。
+缺失值不补零，样本不足时说明无法计算。没有原始数据时请先向我索取。
+```
+
+## 通过 npm 安装
+
+直接从 GitHub 安装，包名为 `ai-ui-guidelines`。下方命令获取当前主分支，可将 `main` 换成你要固定的提交 SHA。无需运行安装脚本。
+
+```sh
+npm install https://codeload.github.com/qascw159/ai-ui-guidelines/tar.gz/main --ignore-scripts
+```
+
+在 Node.js 中按 ID 读取示例。包入口无需 DOM，可同时供生成工具、服务端与构建脚本使用。
+
+```js
+import { getComponent, components, tokens, styles } from "ai-ui-guidelines";
+
+console.log(components.map(({ id, name }) => [id, name]));
+console.log(getComponent("button")?.html);
+console.log(tokens.light["--ui-primary"], styles["tokens.css"]);
+```
+
+未知 ID 返回 `undefined`。CommonJS 同样支持 `const { getComponent } = require("ai-ui-guidelines")`。完整规范在 `ai-ui-guidelines/ui.json`，离线示例在 `node_modules/ai-ui-guidelines/preview.html`。
+
+客户端项目可由支持 CSS 导入的构建工具按顺序加载样式。需要演示交互时，在组件已经挂载到 DOM 后执行最后一行且只执行一次。动态渲染的项目可以直接移植对应的事件处理逻辑。
+
+```js
+import "ai-ui-guidelines/styles/tokens.css";
+import "ai-ui-guidelines/styles/components.css";
+
+// 只在浏览器中、示例节点就绪后运行
+await import("ai-ui-guidelines/styles/behaviors.js");
+```
 
 ## 交给 AI 使用
 
@@ -72,7 +131,7 @@ print(positions["html"])
 
 ## 维护与验证
 
-修改 `index.html` 的组件片段、元数据或配套样式和脚本后，重新生成 `ui.json` 和 `preview.html`。以下命令在仓库根目录执行，仅需 Python 3 标准库。
+修改 `index.html` 的组件片段、元数据、配套样式、脚本或规范文档后，重新生成 `ui.json` 和 `preview.html`。以下命令在仓库根目录执行，仅需 Python 3 标准库。
 
 ```sh
 python3 scripts/build.py

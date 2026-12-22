@@ -9,6 +9,17 @@
 - [AI 执行步骤](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/AGENTS.md) 从任务拆分到验收。
 - [页面视觉规范](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/DESIGN.md) 页面布局、交互反馈与检查清单。
 - [文字、图表与金融数据](https://github.com/qascw159/ai-ui-guidelines/blob/main/DESIGN.md#文字图表与金融数据) 图表标注摘要和单位，金融数据标明币种和比较基准。默认 data-market="cn" 红涨绿跌，data-market="global" 绿涨红跌。演示标明「模拟数据」。
+- [科研绘图](https://github.com/qascw159/ai-ui-guidelines/blob/main/DESIGN.md#科研绘图) 共 9 类 78 个组件。18 个图表中有 12 个科研绘图示例，打开本地 index.html#research 可查看模拟数据表、下载独立 SVG。
+
+- [桌面 Web](https://github.com/qascw159/ai-ui-guidelines/blob/main/DESIGN.md#桌面-web) 使用 web- 前缀的 12 个宽屏组件，打开本地 preview.html#web。设计依据与键盘规则在 DESIGN.md。
+- 通过 npm 安装可执行 `npm install https://codeload.github.com/qascw159/ai-ui-guidelines/tar.gz/main --ignore-scripts`。按 ID 访问 `require("ai-ui-guidelines").getComponent("web-table").html`。可将 main 替换为提交 SHA。
+
+## 科研图形选择
+
+- 组间数值用 grouped-bar，总量分解用 stacked-bar，构成比例用 percent-bar。error-bar 示例保留每组 5 个观测值，展示均值 ± 1 个样本标准差。
+- 时间趋势用 line 或 multi-line，离散跳变用 step-line。interval-line 示例每个时点有 5 个观测值，折线表示均值，范围带连接最小值和最大值。
+- 单组与双组构成用 pie 和 compare-pie。配对观测用 scatter。单变量分布用 histogram，等宽分箱左闭右开，最后一箱含右端点。
+- 使用真实数据时核对单位、样本量、缺失值和比较基准。按表格复算统计量，独立打开 SVG 验证图例、标注与图形一致。
 
 ## 单文件接入
 

@@ -653,6 +653,444 @@
   box-sizing: border-box;
 }
 .ui-navbar span, .ui-navbar > button svg { color: var(--ui-muted); }
+
+/* Scientific figures. SVGs contain their own colors and captions for export. */
+.ui-figure {
+  margin: 0; min-width: 0; width: 100%; color: var(--ui-text);
+  font: 400 var(--ui-text-sm)/1.5 var(--ui-font); font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+.ui-figure svg { display: block; width: 100%; max-width: 680px; margin-inline: auto; height: auto; }
+.ui-figure details { border-top: 1px solid var(--ui-border); margin-top: 8px; }
+.ui-figure summary, .ui-figure button {
+  border: 0; cursor: pointer; min-height: var(--ui-target); color: var(--ui-primary);
+  font: 500 var(--ui-text-sm)/1.5 var(--ui-font); background: transparent; box-sizing: border-box;
+}
+.ui-figure summary { padding: 12px 0; }
+.ui-figure button { float: right; padding: 12px 0; }
+.ui-figure summary:focus-visible, .ui-figure button:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 1px; }
+.ui-figure table { width: 100%; border-collapse: collapse; font-size: .8125rem; }
+.ui-figure caption { color: var(--ui-muted); text-align: left; padding: 6px 0; }
+.ui-figure :is(th,td) { text-align: right; border-bottom: 1px solid var(--ui-border); padding: 6px 3px; font-weight: 400; }
+.ui-figure th { color: var(--ui-muted); }
+.ui-figure tr > :first-child { text-align: left; }
+.ui-figure [role=region] { overflow: auto; max-height: 19rem; clear: both; }
+.ui-figure [role=region]:focus-visible { outline: 2px solid var(--ui-primary); }
+.ui-figure [role=region] p { font-size: var(--ui-text-sm); margin: 8px 0; }
+
+/* 桌面工作区 */
+.ui-web-workspace, .ui-web-kanban, .ui-web-split {
+  container-type: inline-size;
+  width: min(100%, 1100px);
+  min-width: 0;
+  margin-inline: auto;
+  font: 400 var(--ui-text-sm)/1.5 var(--ui-font);
+  color: var(--ui-text);
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+:is(.ui-web-workspace, .ui-web-kanban, .ui-web-split) * { box-sizing: border-box; }
+:is(.ui-web-workspace, .ui-web-kanban, .ui-web-split) [hidden] { display: none; }
+:is(.ui-web-workspace, .ui-web-kanban, .ui-web-split) button {
+  color: inherit; font: inherit; background: transparent; border: 0; text-align: inherit;
+  border-radius: var(--ui-radius-sm); cursor: pointer; padding: 0;
+  min-width: var(--ui-target); min-height: var(--ui-target);
+}
+:is(.ui-web-workspace, .ui-web-kanban, .ui-web-split) button:enabled:hover { background-color: var(--ui-fill); }
+:is(.ui-web-workspace, .ui-web-kanban, .ui-web-split) :focus-visible {
+  outline: 2px solid var(--ui-primary); outline-offset: -2px;
+}
+.ui-web-shell, .ui-web-panes {
+  display: flex; background: var(--ui-surface); border-radius: var(--ui-radius-md);
+  border: 1px solid var(--ui-border); overflow: hidden;
+}
+.ui-web-shell svg {
+  flex: none; width: 18px; height: 18px; stroke-width: 1.7; stroke: currentColor;
+  fill: none; stroke-linecap: round; stroke-linejoin: round;
+}
+.ui-web-shell aside {
+  display: flex; flex-direction: column; width: 20%; min-width: 166px;
+  padding: var(--ui-space-4) var(--ui-space-3); border-right: 1px solid var(--ui-border);
+  background: var(--ui-bg);
+}
+.ui-web-shell aside strong, .ui-web-shell aside button {
+  display: flex; align-items: center; gap: var(--ui-space-2); padding-inline: var(--ui-space-3);
+}
+.ui-web-shell aside strong { font-size: var(--ui-text-base); margin: 0 0 var(--ui-space-6); }
+.ui-web-shell aside strong svg { width: 28px; height: 28px; }
+.ui-web-shell aside button { width: 100%; color: var(--ui-muted); }
+.ui-web-shell aside button[aria-pressed="true"] {
+  color: var(--ui-primary); background: var(--ui-surface); box-shadow: var(--ui-shadow); font-weight: 600;
+}
+.ui-web-user {
+  display: grid; grid-template-columns: auto 1fr; column-gap: var(--ui-space-2); align-items: center;
+  margin-top: auto; padding: var(--ui-space-4) var(--ui-space-3) 0;
+  border-top: 1px solid var(--ui-border); color: var(--ui-muted); font-size: .8125rem;
+}
+.ui-web-user span {
+  width: 34px; height: 34px; grid-row: span 2; display: grid; place-items: center;
+  background: linear-gradient(135deg,var(--ui-text), var(--ui-muted)); color: var(--ui-surface);
+  border-radius: 50%; font-weight: 600;
+}
+.ui-web-user b { color: var(--ui-text); font-size: var(--ui-text-sm); }
+.ui-web-desk { flex: 1; min-width: 0; container-type: inline-size; }
+.ui-web-topline {
+  display: flex; align-items: center; flex-wrap: wrap; padding: var(--ui-space-2) var(--ui-space-5) var(--ui-space-2) var(--ui-space-2);
+  gap: var(--ui-space-2); border-bottom: 1px solid var(--ui-border);
+}
+.ui-web-topline button { display: grid; place-items: center; color: var(--ui-muted); }
+.ui-web-topline label { position: relative; width: min(100%,236px); margin-left: auto; }
+.ui-web-topline label svg { position: absolute; left: 12px; top: 13px; color: var(--ui-muted); }
+.ui-web-topline input {
+  display: block; width: 100%; min-height: var(--ui-target); padding-inline: 38px var(--ui-space-3);
+  color: var(--ui-text); font: inherit; background: var(--ui-bg);
+  border: 1px solid var(--ui-border); border-radius: var(--ui-radius-md);
+}
+.ui-web-topline input::placeholder { color: var(--ui-muted); }
+.ui-web-desk-body { padding: var(--ui-space-5) var(--ui-space-6) var(--ui-space-3); }
+.ui-web-desk-body dl {
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--ui-space-3);
+  margin: 0 0 var(--ui-space-5);
+}
+.ui-web-desk-body dl > div {
+  position: relative; padding: var(--ui-space-4); border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-md); --tone: var(--ui-primary);
+}
+.ui-web-desk-body dl > div:nth-child(2) { --tone: var(--ui-purple); }
+.ui-web-desk-body dl > div:last-child { --tone: var(--ui-success); }
+.ui-web-desk-body dt { color: var(--ui-muted); }
+.ui-web-desk-body dd { margin: var(--ui-space-1) 0 0; font-size: 1.75rem; line-height: 1.2; font-weight: 650; }
+.ui-web-desk-body dl svg {
+  position: absolute; right: var(--ui-space-4); top: var(--ui-space-4); width: 36px; height: 36px; padding: var(--ui-space-2);
+  color: var(--tone); background: color-mix(in srgb, var(--tone) 11%, transparent); border-radius: var(--ui-radius-md);
+}
+.ui-web-desk-body table { width: 100%; border-collapse: collapse; text-align: start; }
+.ui-web-desk-body :is(td,th) { padding: var(--ui-space-1) var(--ui-space-2); text-align: start; }
+.ui-web-desk-body thead th {
+  font-weight: 500; background: var(--ui-bg); color: var(--ui-muted); height: 34px; font-size: .8125rem;
+}
+.ui-web-desk-body tr > :last-child { width: 56px; text-align: center; }
+.ui-web-desk-body tbody tr { --tone: var(--ui-blue); }
+.ui-web-desk-body tbody tr:nth-child(2) { --tone: var(--ui-orange); }
+.ui-web-desk-body tbody tr:nth-child(3) { --tone: var(--ui-purple); }
+.ui-web-desk-body tbody tr:nth-child(4) { --tone: var(--ui-teal); }
+.ui-web-desk-body tbody tr + tr { border-top: 1px solid var(--ui-border); }
+.ui-web-desk-body tbody th { font-weight: 550; }
+.ui-web-desk-body th i {
+  display: inline-block; width: 12px; height: 12px; border-radius: 4px;
+  background: var(--tone); margin-right: var(--ui-space-2);
+}
+.ui-web-desk-body progress {
+  width: clamp(54px,12cqi,114px); height: 6px; border-radius: 999px;
+  margin-right: var(--ui-space-2); vertical-align: middle; accent-color: var(--tone);
+  appearance: none; background: var(--ui-fill); border: none;
+}
+.ui-web-desk-body progress::-webkit-progress-bar { background: var(--ui-fill); border-radius: 999px; }
+.ui-web-desk-body progress::-webkit-progress-value { background: var(--tone); border-radius: 999px; }
+.ui-web-desk-body progress::-moz-progress-bar { background: var(--tone); border-radius: 999px; }
+.ui-web-desk-body td button { color: var(--ui-muted); font-size: var(--ui-text-lg); }
+.ui-web-desk-body td button[aria-pressed=true] { color: var(--ui-orange); }
+.ui-web-no-match { padding-block: var(--ui-space-5); color: var(--ui-muted); text-align: center; }
+.ui-web-no-match button { color: var(--ui-primary); }
+@container (max-width: 555px) {
+  .ui-web-shell { flex-direction: column; }
+  .ui-web-shell aside { width: 100%; min-width: 0; border-right: 0; border-bottom: 1px solid var(--ui-border); padding: var(--ui-space-2); }
+  .ui-web-shell aside strong { margin: var(--ui-space-2) 0 var(--ui-space-3); }
+  .ui-web-shell aside [role="group"] { display: flex; flex-wrap: wrap; }
+  .ui-web-shell aside button { width: auto; padding-inline: var(--ui-space-2); }
+  .ui-web-user, .ui-web-shell aside button svg { display: none; }
+  .ui-web-topline { padding: var(--ui-space-2); gap: var(--ui-space-1); }
+  .ui-web-topline label { flex: 1 1 196px; }
+  .ui-web-desk-body { padding-inline: var(--ui-space-3); }
+  .ui-web-desk-body dl { gap: var(--ui-space-1); margin-bottom: var(--ui-space-2); }
+  .ui-web-desk-body dl > div { padding: var(--ui-space-2) var(--ui-space-1); text-align: center; font-size: .8125rem; }
+  .ui-web-desk-body dd { font-size: var(--ui-text-lg); }
+  .ui-web-desk-body dl svg { display: none; }
+  .ui-web-desk-body table, .ui-web-desk-body tbody { display: block; }
+  .ui-web-desk-body thead { display: none; }
+  .ui-web-desk-body tbody tr {
+    display: grid; grid-template-columns: 1fr auto 44px; align-items: center;
+    column-gap: var(--ui-space-1); padding-block: var(--ui-space-2);
+  }
+  .ui-web-desk-body tbody :is(td,th) { padding: 0; font-size: .8125rem; }
+  .ui-web-desk-body tbody td:nth-child(2) { grid-area: 2 / 1; color: var(--ui-muted); }
+  .ui-web-desk-body tbody td:nth-child(3) { text-align: right; }
+  .ui-web-desk-body tbody td:nth-child(4) { color: var(--ui-muted); }
+  .ui-web-desk-body tr td:last-child { grid-area: 1 / 3 / 3 / 4; width: 44px; }
+  .ui-web-desk-body progress { width: 38px; margin-right: 4px; }
+  .ui-web-desk-body th i { display: none; }
+}
+
+/* 任务看板 */
+.ui-web-board { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--ui-space-4); }
+.ui-web-board > div { background: var(--ui-bg); border-radius: var(--ui-radius-md); padding: var(--ui-space-3); }
+.ui-web-board strong { display: flex; align-items: center; gap: var(--ui-space-2); margin: 0 var(--ui-space-1) var(--ui-space-3); }
+.ui-web-board strong::before { content: ""; width: 10px; height: 10px; background: var(--ui-control-border); border-radius: 50%; }
+.ui-web-board > div:nth-child(2) strong::before { background: var(--ui-blue); }
+.ui-web-board > div:last-child strong::before { background: var(--ui-success); }
+.ui-web-board strong span { color: var(--ui-muted); font-weight: 500; }
+.ui-web-board ul { padding: 0; margin: 0; list-style: none; display: grid; gap: var(--ui-space-3); }
+.ui-web-board ul:empty::before { content: "暂无任务"; text-align: center; color: var(--ui-muted); padding: var(--ui-space-5); }
+.ui-web-board li {
+  padding: var(--ui-space-4) var(--ui-space-4) var(--ui-space-1); background: var(--ui-surface);
+  box-shadow: var(--ui-shadow); border-radius: var(--ui-radius-md);
+}
+.ui-web-board li span {
+  display: inline-block; padding: 2px var(--ui-space-2); border-radius: var(--ui-radius-sm);
+  color: var(--ui-primary); background: var(--ui-tint); font-size: .8125rem;
+}
+.ui-web-board li:nth-child(even) span { color: var(--ui-success); background: var(--ui-success-bg); }
+.ui-web-board li b { display: block; margin: var(--ui-space-2) 0; font-size: var(--ui-text-base); }
+.ui-web-board li div { display: flex; align-items: center; color: var(--ui-muted); font-size: .8125rem; }
+.ui-web-board li button { color: var(--ui-primary); font-size: var(--ui-text-lg); text-align: center; }
+.ui-web-board li button:first-child { margin-left: auto; }
+.ui-web-board li button:disabled { color: var(--ui-muted); opacity: .4; cursor: not-allowed; }
+.ui-web-kanban output { display: block; margin-top: var(--ui-space-3); color: var(--ui-muted); }
+@container (max-width: 715px) { .ui-web-board { grid-template-columns: minmax(0,1fr); } }
+
+/* 伸缩阅读分栏 */
+.ui-web-panes { display: grid; grid-template-columns: var(--list-width,34%) 16px minmax(0,1fr); }
+.ui-web-panes [role="group"] { display: grid; gap: var(--ui-space-2); align-content: start; padding: var(--ui-space-3); }
+.ui-web-panes button {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: var(--ui-space-1);
+  padding: var(--ui-space-3); align-items: center;
+}
+.ui-web-panes button[aria-pressed=true] { background-color: var(--ui-tint); color: var(--ui-primary); }
+.ui-web-panes button span { grid-column: 1/-1; }
+.ui-web-panes time { font-size: .8125rem; color: var(--ui-muted); }
+.ui-web-panes [role="separator"] {
+  display: grid; place-items: center; position: relative; cursor: col-resize; touch-action: none; user-select: none;
+  background: linear-gradient(to right, transparent calc(50% - 1px), var(--ui-border) 0 50%, transparent 50%);
+}
+.ui-web-panes [role="separator"]::before { content: ""; position: absolute; width: 44px; height: 100%; }
+.ui-web-panes [role="separator"]::after {
+  content: ""; width: 4px; height: 32px; border-radius: 4px; background-color: var(--ui-control-border);
+}
+.ui-web-panes [role="separator"]:is(:hover,:focus-visible,:active)::after { background-color: var(--ui-primary); }
+.ui-web-panes [aria-live] { padding: var(--ui-space-6); }
+.ui-web-panes [aria-live] strong { display: block; font-size: var(--ui-text-lg); }
+.ui-web-panes [aria-live] span { display: block; margin-top: var(--ui-space-2); color: var(--ui-muted); }
+.ui-web-panes [aria-live] p { margin: var(--ui-space-4) 0 0; line-height: 1.7; }
+@container (max-width: 600px) {
+  .ui-web-panes { grid-template-columns: minmax(0,1fr); }
+  .ui-web-panes [role="separator"] { display: none; }
+  .ui-web-panes [aria-live] { border-top: 1px solid var(--ui-border); padding: var(--ui-space-4); }
+}
+
+/* 桌面数据操作。断点以组件容器宽度为准。 */
+:is(.ui-web-table, .ui-web-tree, .ui-web-transfer) {
+  container-type: inline-size;
+  width: min(100%, 1100px);
+  min-width: 0;
+  margin: auto;
+  font: 400 var(--ui-text-sm)/1.5 var(--ui-font);
+  color: var(--ui-text);
+  background: var(--ui-surface);
+  text-align: start;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+:is(.ui-web-table, .ui-web-tree, .ui-web-transfer),
+:is(.ui-web-table, .ui-web-tree, .ui-web-transfer) * { box-sizing: border-box; }
+:is(.ui-web-table, .ui-web-tree, .ui-web-transfer) [hidden] { display: none !important; }
+:is(.ui-web-table, .ui-web-tree, .ui-web-transfer) :focus-visible {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: -2px;
+}
+:is(.ui-web-table, .ui-web-transfer) :where(button, select, input[type=search]) {
+  color: var(--ui-text);
+  background: var(--ui-fill);
+  font: inherit;
+  border: 0;
+  border-radius: var(--ui-radius-md);
+  min-height: var(--ui-target);
+  max-width: 100%;
+  padding: 0 var(--ui-space-4);
+  cursor: pointer;
+}
+:is(.ui-web-table, .ui-web-transfer) button { font-weight: 550; }
+:is(.ui-web-table [data-batch], .ui-web-transfer [data-add]) { color: var(--ui-on-primary); background: var(--ui-primary); }
+:is(.ui-web-table, .ui-web-transfer) button:enabled:hover { filter: brightness(.93); }
+:is(.ui-web-table, .ui-web-transfer) :disabled { opacity: .5; cursor: not-allowed; }
+:is(.ui-web-table, .ui-web-transfer) label { min-height: var(--ui-target); display: flex; align-items: center; cursor: pointer; }
+:is(.ui-web-table, .ui-web-transfer) input[type=checkbox] { width: 17px; height: 17px; margin: 0; accent-color: var(--ui-primary); cursor: pointer; }
+:is(.ui-web-table, .ui-web-transfer) input[type=checkbox]:focus-visible { outline-offset: 3px; }
+
+.ui-web-table :is([data-controls], [data-pages]) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-2); }
+.ui-web-table [data-controls] label { position: relative; flex: 1 1 200px; min-width: 0; max-width: 100%; }
+.ui-web-table [data-controls] svg { position: absolute; width: 18px; left: 14px; color: var(--ui-muted); pointer-events: none; }
+.ui-web-table input[type=search] { width: 100%; padding-left: 42px; cursor: text; }
+.ui-web-table input::placeholder { color: var(--ui-muted); opacity: 1; }
+.ui-web-table [data-scroll] { overflow-x: auto; margin-block: var(--ui-space-4); border: 1px solid var(--ui-border); border-radius: var(--ui-radius-md); }
+.ui-web-table table { border-collapse: collapse; width: 100%; min-width: 680px; white-space: nowrap; }
+.ui-web-table :is(td, th) { padding: 4px 12px; text-align: start; }
+.ui-web-table th { font-weight: 550; }
+.ui-web-table thead { color: var(--ui-muted); background: var(--ui-bg); }
+.ui-web-table thead button { color: inherit; background: transparent; padding: 0; }
+.ui-web-table thead [aria-sort] button { color: var(--ui-primary); }
+.ui-web-table tr > :first-child { padding-inline: 0; width: var(--ui-target); }
+.ui-web-table table label { justify-content: center; min-width: var(--ui-target); }
+.ui-web-table tbody tr { border-top: 1px solid var(--ui-border); }
+.ui-web-table tbody tr:hover { background: var(--ui-bg); }
+.ui-web-table tbody tr:has(input:checked) { background: var(--ui-tint); }
+.ui-web-table th[scope=row]::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: var(--accent); margin-right: 9px; }
+.ui-web-table [data-state] { display: inline-block; font-size: .8125rem; padding: 3px 10px; border-radius: 100px; color: var(--ui-primary); background: var(--ui-tint); }
+.ui-web-table [data-state="已完成"] { background: var(--ui-success-bg); color: var(--ui-success); }
+.ui-web-table [data-state="待启动"] { background: var(--ui-fill); color: var(--ui-text); }
+.ui-web-table progress { accent-color: var(--ui-primary); width: clamp(78px, 12cqi, 150px); height: 10px; margin-right: 10px; }
+.ui-web-table p { text-align: center; margin: 24px 0; }
+.ui-web-table [data-clear] { color: var(--ui-primary); background: transparent; }
+.ui-web-table output { flex: 1 1 200px; min-width: 0; color: var(--ui-muted); }
+.ui-web-table [data-pages] button { padding-inline: 10px; }
+
+.ui-web-tree, .ui-web-transfer { display: flex; flex-wrap: wrap; align-items: stretch; }
+.ui-web-tree { border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg); overflow: hidden; }
+.ui-web-tree ul { list-style: none; padding: 0; margin: 0; }
+.ui-web-tree [role=tree] { flex: 1 1 260px; min-width: 0; padding: 12px; background: var(--ui-bg); }
+.ui-web-tree [role=group] { padding-inline-start: 16px; }
+.ui-web-tree li:focus-visible { outline: none; }
+.ui-web-tree li:focus-visible > span { outline: 2px solid var(--ui-primary); outline-offset: -2px; }
+.ui-web-tree li > span { display: flex; align-items: center; min-height: var(--ui-target); gap: 8px; padding: 4px 10px; cursor: pointer; border-radius: var(--ui-radius-sm); }
+.ui-web-tree li > span:hover { background: var(--ui-fill); }
+.ui-web-tree [aria-selected=true] > span { background: var(--ui-primary); color: var(--ui-on-primary); font-weight: 600; }
+.ui-web-tree li > span::before { content: ""; flex: 0 0 11px; height: 14px; border-radius: 3px; border: 1.5px solid currentColor; }
+.ui-web-tree [aria-expanded] > span::before { flex-basis: 7px; height: 7px; border-width: 1.5px 1.5px 0 0; border-radius: 0; transform: rotate(45deg); margin-right: 4px; }
+.ui-web-tree [aria-expanded=true] > span::before { transform: rotate(135deg); }
+.ui-web-tree [aria-expanded=false] > [role=group] { display: none; }
+.ui-web-tree > div { flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+.ui-web-tree svg { width: 64px; height: 64px; color: var(--ui-primary); }
+.ui-web-tree strong { font-size: var(--ui-text-lg); }
+.ui-web-tree :is(p, small) { color: var(--ui-muted); margin: 0; }
+
+.ui-web-transfer { gap: var(--ui-space-4); }
+.ui-web-transfer > [role=group] { flex: 1 1 0; min-width: 0; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-md); overflow: hidden; }
+.ui-web-transfer [role=group] > label { font-weight: 600; background: var(--ui-bg); border-bottom: 1px solid var(--ui-border); }
+.ui-web-transfer label { gap: 12px; padding: 4px 16px; }
+.ui-web-transfer output { font-weight: 400; color: var(--ui-muted); margin-left: auto; }
+.ui-web-transfer [data-fields] label:hover { background: var(--ui-bg); }
+.ui-web-transfer [data-fields] label:has(input:checked) { background: var(--ui-tint); color: var(--ui-primary); }
+.ui-web-transfer p { margin: 24px; text-align: center; color: var(--ui-muted); }
+.ui-web-transfer [data-move] { display: flex; flex-direction: column; gap: 8px; align-self: center; }
+.ui-web-transfer button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.ui-web-transfer svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.75; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+@container (max-width: 560px) {
+  .ui-web-transfer > [role=group] { flex-basis: 100%; }
+  .ui-web-transfer [data-move] { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .ui-web-transfer svg { transform: rotate(90deg); }
+  .ui-web-table [data-pages] output { flex-basis: 100%; }
+}
+
+/* Desktop forms */
+.ui-web-upload, .ui-web-drawer, .ui-web-combobox {
+  min-width: 0; color: var(--ui-text); font: 400 var(--ui-text-sm)/1.5 var(--ui-font); text-align: left;
+}
+:is(.ui-web-upload,.ui-web-drawer,.ui-web-combobox) * { box-sizing: border-box; }
+:is(.ui-web-upload,.ui-web-drawer,.ui-web-combobox) button {
+  min-height: var(--ui-target); min-width: var(--ui-target); border: 0; border-radius: var(--ui-radius-sm);
+  font: 500 var(--ui-text-sm)/1.5 var(--ui-font); cursor: pointer; color: var(--ui-primary); background: transparent;
+}
+:is(.ui-web-upload,.ui-web-drawer,.ui-web-combobox) :is(small,output) {
+  font: 400 .8125rem/1.5 var(--ui-font); color: var(--ui-muted); display: block;
+}
+:is(.ui-web-upload,.ui-web-drawer,.ui-web-combobox) output:not(:empty) { margin-top: var(--ui-space-2); }
+:is(.ui-web-upload,.ui-web-drawer,.ui-web-combobox) :focus-visible {
+  outline: 2px solid var(--ui-primary); outline-offset: 2px;
+}
+.ui-web-upload label {
+  display: grid; justify-items: center; gap: 6px; position: relative; border: 1px dashed var(--ui-control-border);
+  background: var(--ui-bg); border-radius: var(--ui-radius-md); padding: 24px 10px; text-align: center; cursor: pointer;
+}
+.ui-web-upload :is(svg,b) { color: var(--ui-primary); }
+.ui-web-upload label:is(:hover,:focus-within,[data-over]) { border-color: var(--ui-primary); background: var(--ui-tint); }
+.ui-web-upload label:focus-within { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+.ui-web-upload label[data-over] { border-style: solid; }
+.ui-web-upload input { position: absolute; inset: 0; opacity: 0; height: 100%; width: 100%; cursor: pointer; }
+.ui-web-upload ul { margin: 0; padding: 0; max-height: 210px; overflow-y: auto; }
+.ui-web-upload li { display: flex; align-items: center; gap: var(--ui-space-2); border-bottom: 1px solid var(--ui-border); }
+.ui-web-upload li span { flex: 1; overflow-wrap: anywhere; }
+.ui-web-upload li button { color: var(--ui-danger); }
+.ui-web-upload li button:hover { background: var(--ui-danger-bg); }
+.ui-web-drawer > div, .ui-web-drawer form > div { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.ui-web-drawer > div { padding: 16px; border-radius: var(--ui-radius-md); background: var(--ui-bg); }
+.ui-web-drawer > div svg { background: var(--ui-surface); color: var(--ui-primary); border-radius: var(--ui-radius-md); box-shadow: var(--ui-shadow); }
+.ui-web-drawer > div span { flex: 1 1 100px; overflow-wrap: anywhere; }
+.ui-web-drawer > div button { background: var(--ui-surface); padding-inline: 14px; box-shadow: var(--ui-shadow); margin-left: auto; }
+.ui-web-drawer button:hover { background: var(--ui-tint); }
+.ui-web-drawer dialog {
+  position: fixed; inset: 0 0 0 auto; padding: 0; border: none; border-radius: 0; box-shadow: var(--ui-shadow);
+  width: min(380px, 100%); max-width: 100%; margin: 0; height: 100%; max-height: 100%;
+  color: var(--ui-text); background: var(--ui-surface); overflow-y: auto; overscroll-behavior: contain;
+}
+.ui-web-drawer dialog::backdrop { background: #0a13264d; }
+@media (prefers-reduced-motion: no-preference) {
+  .ui-web-drawer dialog[open] { animation: ui-web-enter .2s ease-out; }
+  @keyframes ui-web-enter { from { transform: translateX(100%); } to { transform: translateX(0); } }
+}
+.ui-web-drawer form { padding: 24px; display: flex; flex-direction: column; gap: 20px; min-height: 100%; margin: 0; }
+.ui-web-drawer form > div:first-child { justify-content: space-between; font-size: var(--ui-text-lg); }
+.ui-web-drawer form > div:first-child button { font-size: 24px; color: var(--ui-muted); }
+.ui-web-drawer form > div:last-child { justify-content: flex-end; margin-top: auto; border-top: 1px solid var(--ui-border); padding-top: 16px; }
+.ui-web-drawer form label { display: grid; gap: var(--ui-space-2); font-weight: 600; }
+.ui-web-drawer form :is(input,select) {
+  background: var(--ui-surface); border: 1px solid var(--ui-control-border); color: var(--ui-text);
+  border-radius: var(--ui-radius-sm); min-height: var(--ui-target); min-width: 0; width: 100%; padding-inline: 10px; font: 400 1rem var(--ui-font);
+}
+.ui-web-drawer button[type=submit] { color: var(--ui-on-primary); background: var(--ui-primary); padding-inline: 16px; }
+.ui-web-combobox > div {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: 8px; padding: 4px;
+  border: 1px solid var(--ui-control-border); border-radius: var(--ui-radius-md);
+}
+.ui-web-combobox > div:focus-within { border-color: var(--ui-primary); outline: 2px solid var(--ui-primary); outline-offset: 1px; }
+.ui-web-combobox input {
+  padding: 0 6px; font: 400 1rem var(--ui-font); color: var(--ui-text); min-width: 90px;
+  height: var(--ui-target); flex: 1 1 90px; border: 0; background: transparent; outline: none;
+}
+.ui-web-combobox input::placeholder { color: var(--ui-muted); opacity: 1; }
+.ui-web-combobox button[data-tag] { background: var(--ui-tint); padding: 0 10px; }
+.ui-web-combobox button:hover { box-shadow: inset 0 0 0 1px var(--ui-primary); }
+.ui-web-combobox button:last-child { display: grid; place-items: center; color: var(--ui-muted); }
+.ui-web-combobox input[aria-expanded=true] + button svg { transform: rotate(180deg); }
+.ui-web-combobox ul { list-style: none; margin: 6px 0 0; box-shadow: var(--ui-shadow); border-radius: var(--ui-radius-md); padding: 4px; max-height: 184px; overflow-y: auto; background: var(--ui-surface); }
+.ui-web-combobox li { min-height: var(--ui-target); cursor: pointer; border-radius: var(--ui-radius-sm); padding: 11px 12px; }
+.ui-web-combobox li:is(:hover,[data-active]) { background: var(--ui-fill); }
+.ui-web-combobox li[aria-selected=true] { color: var(--ui-primary); font-weight: 600; }
+.ui-web-combobox li[aria-selected=true]::after { content: '✓'; float: right; }
+
+:where(.ui-web-range,.ui-web-menu,.ui-web-command) {
+  position: relative; font: 400 var(--ui-text-sm)/1.5 var(--ui-font); color: var(--ui-text);
+}
+:where(.ui-web-range,.ui-web-menu,.ui-web-command) button {
+  cursor: pointer; padding: 6px 14px; min-height: 38px; color: var(--ui-text);
+  border-radius: var(--ui-radius-sm); border: 1px solid var(--ui-border); font: inherit; background: var(--ui-surface);
+}
+:where(.ui-web-range,.ui-web-menu,.ui-web-command) button:hover { background: var(--ui-fill); }
+:where(.ui-web-range,.ui-web-menu,.ui-web-command) button:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+:where(.ui-web-range,.ui-web-menu,.ui-web-command) output { display: block; margin-top: 14px; color: var(--ui-muted); }
+.ui-web-command > button { display: flex; justify-content: space-between; width: 100%; color: var(--ui-muted); align-items: center; }
+.ui-web-command dialog { width: min(90%,480px); }
+.ui-web-command dialog p { margin-block: 12px; }
+.ui-web-command dialog > button { margin-top: 12px; }
+.ui-web-menu [role=menu] {
+  position: absolute; top: 44px; right: 0; z-index: 1; border: 1px solid var(--ui-border);
+  background: var(--ui-surface); box-shadow: var(--ui-shadow); padding: 6px; border-radius: 12px;
+  width: min(90%,160px);
+}
+.ui-web-menu [role=menu] button, .ui-web-command dialog div button {
+  display: block; width: 100%; text-align: start; border: none; font: 500 var(--ui-text-sm)/1.4 var(--ui-font);
+}
+.ui-web-menu [role=menu] button:focus, .ui-web-command dialog div button:focus { background: var(--ui-tint); color: var(--ui-primary); }
+.ui-web-range label { flex: 1 1 140px; }
+.ui-web-range .ui-input { font-size: var(--ui-text-sm); border-radius: var(--ui-radius-sm); }
+.ui-web-range button[type=submit] { color: var(--ui-on-primary); background: var(--ui-primary); border: none; }
+.ui-web-range .ui-row + .ui-row { margin-top: 12px; }
+
+.ui-web-resize { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: var(--ui-muted); }
+.ui-web-resize button { text-align: center; background: var(--ui-bg); font-size: 18px; }
+@container (max-width: 600px) { .ui-web-resize { display: none; } }
+@media (pointer: coarse) {
+  :where(.ui-web-command,.ui-web-menu,.ui-web-range) button { min-height: var(--ui-target); }
+}
 </style>
   <style>
 * { box-sizing: border-box; }
@@ -758,6 +1196,36 @@ footer { padding-block: 24px; font-size: var(--ui-text-sm); border-top: 1px soli
   .sample { min-height: 110px; }
   .search input { font-size: 1rem; }
 }
+.grid > [data-research] .sample { align-content: start; }
+.grid > [data-research] { gap: 10px; padding-bottom: 10px; }
+@media (max-width: 760px) { .bar nav { gap: 12px; } .bar nav a { font-size: .875rem; } }
+@media (max-width: 710px) { .bar { flex-wrap: wrap; padding-top: 8px; } .bar nav { order: 3; width: 100%; gap: 18px; } }
+[data-view=research] .catalog-bar, [data-view=web] .catalog-bar { justify-content: end; }
+:is([data-view=research], [data-view=web]) #components { padding-top: 20px; }
+:is([data-view=research], [data-view=web]) .results { margin-top: -36px; margin-bottom: 20px; width: fit-content; }
+:is([data-view=research], [data-view=web]) #count { font-size: 1.125rem; font-weight: 600; color: var(--ui-text); }
+[data-view=web] .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.grid > [data-wide] { grid-column: 1/-1; }
+.grid > [data-web] .sample { align-content: start; }
+[data-view=web] .hero .wrap { padding-block: 22px; }
+[data-view=web] .hero h1 { font-size: 2.125rem; }
+[data-view=web] .hero p { margin-bottom: 0; }
+[data-view=web] #prompt { display:none; }
+@media (min-width: 960px) and (max-width: 1120px) { #filters button { padding-inline: 10px; } }
+@media (max-width: 960px) {
+  :is([data-view=research], [data-view=web]) .search { width: 60%; }
+  .bar nav { gap: 12px; }
+}
+@media (max-width: 850px) {
+  .bar { flex-wrap: wrap; padding-top: 8px; }
+  .bar nav { order: 3; width: 100%; gap: 20px; }
+  [data-view=web] .grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 510px) {
+  .bar nav { justify-content:space-between; gap:4px; }
+  .bar nav a { font-size:.8125rem; }
+}
+.guidelines a { display: inline-block; margin-top: 12px; font-size: var(--ui-text-sm); }
 </style>
 </head>
 <body>
@@ -780,6 +1248,8 @@ footer { padding-block: 24px; font-size: var(--ui-text-sm); border-top: 1px soli
       </a>
       <nav aria-label="文档">
         <a href="#library" aria-current="page">组件库</a>
+        <a href="#web">Web 端</a>
+        <a href="#research">科研绘图</a>
         <a href="#variables">设计规范</a>
         <a href="#rules">AI 接入</a>
       </nav>
@@ -798,7 +1268,7 @@ footer { padding-block: 24px; font-size: var(--ui-text-sm); border-top: 1px soli
     <div class="hero">
       <div class="wrap">
         <h1>界面组件库</h1>
-        <p id="intro">以 Apple 设计原则为基础，提供 54 个可复用组件。</p>
+        <p id="intro">以 Apple 设计原则为基础，提供 78 个可复用组件。</p>
         <button class="ui-button" id="prompt" type="button"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>复制 AI 提示词</button>
       </div>
     </div>
@@ -903,6 +1373,568 @@ footer { padding-block: 24px; font-size: var(--ui-text-sm); border-top: 1px soli
     <tr><th scope="row">溪流制造</th><td>8,120.00</td><td data-change="0">持平</td></tr>
   </tbody>
 </table>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-workspace" data-web data-wide>
+<div class="sample">
+<!-- component {"id":"web-workspace","name":"后台工作区","category":"Web","label":"Workspace","usage":"在侧栏切换项目范围，按名称或负责人搜索。指标与列表同步更新，点击星标可调整收藏。","states":["全部项目","侧栏收起","我的项目","已收藏","搜索结果","无结果"]} -->
+<div class="ui-web-workspace">
+  <div class="ui-web-shell">
+    <aside aria-label="项目导航">
+      <strong>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--ui-primary)" stroke="none"/><path d="m7 17 9-9 9 9M7 23l9-9 9 9" stroke="var(--ui-on-primary)" stroke-width="2.5"/></svg>
+        栖木工作室
+      </strong>
+      <div role="group" aria-label="项目范围">
+        <button type="button" data-scope="all" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          全部项目
+        </button>
+        <button type="button" data-scope="mine" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
+          我的项目
+        </button>
+        <button type="button" data-scope="star" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.5 7 1-5 5 1.2 7L12 18l-6.3 3.5 1.2-7-5-5 7-1Z"/></svg>
+          已收藏
+        </button>
+      </div>
+      <div class="ui-web-user"><span>安</span><b>安然</b>设计负责人</div>
+    </aside>
+    <div class="ui-web-desk">
+      <div class="ui-web-topline">
+        <button type="button" aria-label="收起侧栏" aria-expanded="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16M5.5 9h.1m-.1 3h.1"/></svg>
+        </button>
+        <b>全部项目</b>
+        <label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" aria-label="搜索项目或负责人" placeholder="搜索项目或负责人">
+        </label>
+      </div>
+      <div class="ui-web-desk-body">
+        <dl aria-live="polite">
+          <div>
+            <dt>项目数量</dt><dd>4</dd>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></svg>
+          </div>
+          <div>
+            <dt>进行中</dt><dd>3</dd>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9M12 7v5l3 2M3.5 8.7l.3-.6M6 5.2l.5-.4M9 3.6l.5-.1"/></svg>
+          </div>
+          <div>
+            <dt>已完成</dt><dd>1</dd>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+          </div>
+        </dl>
+        <table aria-label="项目进展">
+          <thead><tr><th>项目名称</th><th>负责人</th><th>进度</th><th>截止日</th><th>收藏</th></tr></thead>
+          <tbody>
+            <tr data-mine>
+              <th scope="row"><i aria-hidden="true"></i>品牌官网改版</th><td>安然</td>
+              <td><progress value="75" max="100" aria-label="品牌官网改版"></progress>75%</td>
+              <td>06 / 18</td><td><button type="button" aria-label="收藏品牌官网改版" aria-pressed="true">★</button></td>
+            </tr>
+            <tr>
+              <th scope="row"><i aria-hidden="true"></i>夏季新品发布</th><td>许宁</td>
+              <td><progress value="42" max="100" aria-label="夏季新品发布"></progress>42%</td>
+              <td>06 / 24</td><td><button type="button" aria-label="收藏夏季新品发布" aria-pressed="false">☆</button></td>
+            </tr>
+            <tr data-mine>
+              <th scope="row"><i aria-hidden="true"></i>会员中心</th><td>安然</td>
+              <td><progress value="28" max="100" aria-label="会员中心"></progress>28%</td>
+              <td>07 / 05</td><td><button type="button" aria-label="收藏会员中心" aria-pressed="false">☆</button></td>
+            </tr>
+            <tr>
+              <th scope="row"><i aria-hidden="true"></i>图标设计规范</th><td>林可</td>
+              <td><progress value="100" max="100" aria-label="图标设计规范"></progress>100%</td>
+              <td>06 / 08</td><td><button type="button" aria-label="收藏图标设计规范" aria-pressed="true">★</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ui-web-no-match" hidden>没有匹配的项目。<button type="button">查看全部</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-table" data-web data-wide>
+<div class="sample">
+<!-- component {"id":"web-table","name":"数据表格","category":"Web","label":"Data Table","usage":"搜索项目或负责人，按状态筛选。点击进度或更新日期排序。可跨页选择并批量完成，修改筛选会取消选择，重置示例还原所有模拟记录。","states":["默认","筛选","升序","降序","部分选中","全选当前页","跨页选择","批量完成","空结果","翻页"]} -->
+<div class="ui-web-table">
+  <div data-controls>
+    <label>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" aria-label="搜索项目或负责人" placeholder="搜索项目或负责人">
+    </label>
+    <select aria-label="项目状态"><option value="">全部状态</option><option>进行中</option><option>待启动</option><option>已完成</option></select>
+    <button type="button" data-reset>重置示例</button>
+    <button type="button" data-batch disabled>批量完成</button>
+  </div>
+  <div data-scroll tabindex="0" role="region" aria-label="项目列表，可横向滚动">
+    <table aria-label="项目进度，模拟数据">
+      <thead><tr>
+        <th scope="col"><label><input type="checkbox" aria-label="全选当前页"></label></th>
+        <th scope="col">项目名称</th><th scope="col">负责人</th><th scope="col">状态</th>
+        <th scope="col"><button type="button" data-sort="progress">进度 <span aria-hidden="true">↕</span></button></th>
+        <th scope="col" aria-sort="descending"><button type="button" data-sort="date">更新日期 <span aria-hidden="true">↓</span></button></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择移动端首页改版"></label></td>
+          <th scope="row" style="--accent:var(--ui-blue)">移动端首页改版</th><td>林越</td>
+          <td><span data-state="进行中">进行中</span></td>
+          <td><progress max="100" value="72" aria-label="移动端首页改版进度"></progress><span>72%</span></td>
+          <td>2026-05-27</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择品牌插画手册"></label></td>
+          <th scope="row" style="--accent:var(--ui-purple)">品牌插画手册</th><td>宋雨宁</td>
+          <td><span data-state="已完成">已完成</span></td>
+          <td><progress max="100" value="100" aria-label="品牌插画手册进度"></progress><span>100%</span></td>
+          <td>2026-05-26</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择无障碍审查"></label></td>
+          <th scope="row" style="--accent:var(--ui-teal)">无障碍审查</th><td>陈乔</td>
+          <td><span data-state="待启动">待启动</span></td>
+          <td><progress max="100" value="0" aria-label="无障碍审查进度"></progress><span>0%</span></td>
+          <td>2026-05-25</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择组件文档更新"></label></td>
+          <th scope="row" style="--accent:var(--ui-orange)">组件文档更新</th><td>林越</td>
+          <td><span data-state="进行中">进行中</span></td>
+          <td><progress max="100" value="45" aria-label="组件文档更新进度"></progress><span>45%</span></td>
+          <td>2026-05-24</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择夏季活动专题"></label></td>
+          <th scope="row" style="--accent:var(--ui-purple)">夏季活动专题</th><td>徐然</td>
+          <td><span data-state="进行中">进行中</span></td>
+          <td><progress max="100" value="86" aria-label="夏季活动专题进度"></progress><span>86%</span></td>
+          <td>2026-05-23</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择多语言适配"></label></td>
+          <th scope="row" style="--accent:var(--ui-teal)">多语言适配</th><td>宋雨宁</td>
+          <td><span data-state="进行中">进行中</span></td>
+          <td><progress max="100" value="35" aria-label="多语言适配进度"></progress><span>35%</span></td>
+          <td>2026-05-22</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择账单流程优化"></label></td>
+          <th scope="row" style="--accent:var(--ui-blue)">账单流程优化</th><td>赵青</td>
+          <td><span data-state="已完成">已完成</span></td>
+          <td><progress max="100" value="100" aria-label="账单流程优化进度"></progress><span>100%</span></td>
+          <td>2026-05-21</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择支付体验调研"></label></td>
+          <th scope="row" style="--accent:var(--ui-orange)">支付体验调研</th><td>陈乔</td>
+          <td><span data-state="待启动">待启动</span></td>
+          <td><progress max="100" value="0" aria-label="支付体验调研进度"></progress><span>0%</span></td>
+          <td>2026-05-20</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择图标库整理"></label></td>
+          <th scope="row" style="--accent:var(--ui-blue)">图标库整理</th><td>徐然</td>
+          <td><span data-state="进行中">进行中</span></td>
+          <td><progress max="100" value="60" aria-label="图标库整理进度"></progress><span>60%</span></td>
+          <td>2026-05-19</td>
+        </tr>
+        <tr>
+          <td><label><input type="checkbox" aria-label="选择深色模式测试"></label></td>
+          <th scope="row" style="--accent:var(--ui-teal)">深色模式测试</th><td>赵青</td>
+          <td><span data-state="进行中">进行中</span></td>
+          <td><progress max="100" value="25" aria-label="深色模式测试进度"></progress><span>25%</span></td>
+          <td>2026-05-18</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p hidden>未找到匹配的项目。<button type="button" data-clear>清除筛选</button></p>
+  <div data-pages>
+    <output>模拟数据 · 共 10 项</output>
+    <button type="button" data-prev disabled>上一页</button>
+    <span>1 / 2</span>
+    <button type="button" data-next>下一页</button>
+  </div>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-split" data-web data-wide>
+<div class="sample">
+<!-- component {"id":"web-split","name":"可调分栏","category":"Web","label":"Split view","usage":"选择邮件查看正文。点击调宽或调窄按钮，拖动分隔条，或聚焦后用左右方向键、Home、End 调整列宽。窄屏自动上下排列。","states":["选中","拖动","键盘调整","窄屏堆叠"]} -->
+<div class="ui-web-split">
+  <div class="ui-web-resize">
+    邮件列表宽度
+    <button type="button" data-width="-2" aria-label="调窄列表">−</button>
+    <output>34%</output>
+    <button type="button" data-width="2" aria-label="调宽列表">+</button>
+  </div>
+  <div class="ui-web-panes">
+    <div role="group" aria-label="收件箱">
+      <button type="button" aria-pressed="true"><b>许宁</b><time>10:35</time><span>官网改版评审安排</span></button>
+      <button type="button" aria-pressed="false"><b>林可</b><time>09:18</time><span>更新图标资源</span></button>
+      <button type="button" aria-pressed="false"><b>安然</b><time>08:46</time><span>周五分享会</span></button>
+    </div>
+    <div role="separator" tabindex="0" aria-label="邮件列表宽度" aria-orientation="vertical" aria-valuenow="34" aria-valuemin="30" aria-valuemax="60" aria-valuetext="34%" title="拖动或用左右方向键调整列宽"></div>
+    <div aria-live="polite">
+      <div><strong>官网改版评审安排</strong><span>许宁 · 10:35</span><p>下午三点在松林会议室看新版官网，预计用时 30 分钟。</p><p>这次重点确认首页信息层级和移动端导航。请大家提前试用原型，带上需要讨论的问题。</p></div>
+      <div hidden><strong>更新图标资源</strong><span>林可 · 09:18</span><p>图标库已补齐侧栏和工具栏的两套尺寸。</p><p>请从设计文件的「已发布」分组获取最新版，旧图标暂时保留供对照。</p></div>
+      <div hidden><strong>周五分享会</strong><span>安然 · 08:46</span><p>本周五下午四点，我们将用三个案例介绍无障碍设计。</p><p>欢迎带上你最近遇到的键盘导航或焦点管理问题，一起现场演练。</p></div>
+    </div>
+  </div>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-kanban" data-web data-wide>
+<div class="sample">
+<!-- component {"id":"web-kanban","name":"看板","category":"Web","label":"Kanban","usage":"按阶段组织任务，用左右箭头移动卡片，同时更新列计数和操作反馈。","states":["待处理","进行中","已完成","空列","移动反馈"]} -->
+<div class="ui-web-kanban">
+  <div class="ui-web-board">
+    <div>
+      <strong>待处理 <span>2</span></strong>
+      <ul>
+        <li><span>用户研究</span><b>整理新用户访谈记录</b><div>许宁 · 06 / 20<button type="button" data-step="-1" disabled>←</button><button type="button" data-step="1">→</button></div></li>
+        <li><span>产品</span><b>确认注册流程的异常状态</b><div>安然 · 06 / 22<button type="button" data-step="-1" disabled>←</button><button type="button" data-step="1">→</button></div></li>
+      </ul>
+    </div>
+    <div>
+      <strong>进行中 <span>2</span></strong>
+      <ul>
+        <li><span>设计</span><b>制作新手引导动效</b><div>林可 · 06 / 17<button type="button" data-step="-1">←</button><button type="button" data-step="1">→</button></div></li>
+        <li><span>开发</span><b>接入短信验证码</b><div>周青 · 06 / 18<button type="button" data-step="-1">←</button><button type="button" data-step="1">→</button></div></li>
+      </ul>
+    </div>
+    <div>
+      <strong>已完成 <span>1</span></strong>
+      <ul>
+        <li><span>设计</span><b>交付登录页视觉稿</b><div>林可 · 06 / 12<button type="button" data-step="-1">←</button><button type="button" data-step="1" disabled>→</button></div></li>
+      </ul>
+    </div>
+  </div>
+  <output>选择任务右下角的箭头可移动卡片。</output>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-tree" data-web data-wide>
+<div class="sample">
+<!-- component {"id":"web-tree","name":"文件树","category":"Web","label":"File Tree","usage":"层级浏览项目文件。上下键选择相邻节点，右键展开或进入，左键收起或返回上级。详情面板显示当前路径、文件类型和大小。","states":["展开","收起","选中文件","选中文件夹","键盘焦点"]} -->
+<div class="ui-web-tree">
+  <ul role="tree" aria-label="项目文件">
+    <li role="treeitem" aria-label="设计系统" aria-expanded="true" aria-selected="false" tabindex="-1">
+      <span>设计系统</span>
+      <ul role="group">
+        <li role="treeitem" aria-label="基础资源" aria-expanded="true" aria-selected="false" tabindex="-1">
+          <span>基础资源</span>
+          <ul role="group">
+            <li role="treeitem" aria-selected="true" tabindex="0" data-kind="矢量图" data-size="24 KB"><span>图标集.svg</span></li>
+            <li role="treeitem" aria-selected="false" tabindex="-1" data-kind="样式表" data-size="8 KB"><span>theme.css</span></li>
+          </ul>
+        </li>
+        <li role="treeitem" aria-label="规范文档" aria-expanded="false" aria-selected="false" tabindex="-1">
+          <span>规范文档</span>
+          <ul role="group" hidden>
+            <li role="treeitem" aria-selected="false" tabindex="-1" data-kind="文档" data-size="2.6 MB"><span>品牌手册.pdf</span></li>
+            <li role="treeitem" aria-selected="false" tabindex="-1" data-kind="文档" data-size="6 KB"><span>排版说明.md</span></li>
+          </ul>
+        </li>
+        <li role="treeitem" aria-selected="false" tabindex="-1" data-kind="文档" data-size="3 KB"><span>README.md</span></li>
+      </ul>
+    </li>
+  </ul>
+  <div aria-live="polite">
+    <svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor"><path d="M10 3h18l12 12v26q0 4-4 4H12q-4 0-4-4V7q0-4 2-4Z" opacity=".16"/><path d="M28 3v9q0 3 3 3h9M15 23h18v3H15zM15 31h12v3H15z"/></svg>
+    <strong>图标集.svg</strong>
+    <p>矢量图 · 24 KB</p>
+    <small>设计系统 / 基础资源 / 图标集.svg</small>
+  </div>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-transfer" data-web data-wide>
+<div class="sample">
+<!-- component {"id":"web-transfer","name":"穿梭框","category":"Web","label":"Transfer","usage":"为报表配置显示字段。勾选一项或多项后移动，支持两侧全选与反向移回，移动后显示最新项数。","states":["待选","已选","部分勾选","全选","移动","空列表"]} -->
+<div class="ui-web-transfer" role="group" aria-label="报表字段">
+  <div role="group" aria-label="待选字段">
+    <label><input type="checkbox" aria-label="全选待选字段">待选字段<output>4 项</output></label>
+    <div data-fields>
+      <label><input type="checkbox" checked>负责人</label>
+      <label><input type="checkbox">所属部门</label>
+      <label><input type="checkbox">开始日期</label>
+      <label><input type="checkbox">截止日期</label>
+    </div>
+    <p hidden>暂无待选字段</p>
+  </div>
+  <div data-move>
+    <button type="button" data-add>添加<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+    <button type="button" data-remove disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>移回</button>
+  </div>
+  <div role="group" aria-label="已选字段">
+    <label><input type="checkbox" aria-label="全选已选字段">已选字段<output>2 项</output></label>
+    <div data-fields>
+      <label><input type="checkbox">项目名称</label>
+      <label><input type="checkbox">项目状态</label>
+    </div>
+    <p hidden>暂无已选字段</p>
+  </div>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-upload" data-web>
+<div class="sample">
+<!-- component {"id":"web-upload","name":"拖放上传","category":"Web","label":"File Upload","usage":"拖入文件或点击选择，可逐个移除。仅在本地展示名称与大小，不读取文件内容或上传。","states":["默认","拖入","已选择","移除","无可用文件"]} -->
+<div class="ui-web-upload">
+  <label>
+    <svg aria-hidden="true" width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 29a8 8 0 0 1-2-15.75 10 10 0 0 1 19.4 1.4A7.25 7.25 0 0 1 29 29h-1M20 33V16m-6 6 6-6 6 6"/>
+    </svg>
+    <span>将文件拖到这里，或<b>点击选择</b></span>
+    <small>支持多选 · 本地演示，不上传文件</small>
+    <input type="file" multiple aria-label="选择本地文件">
+  </label>
+  <ul aria-label="已选择的文件"></ul>
+  <output aria-live="polite"></output>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-drawer" data-web>
+<div class="sample">
+<!-- component {"id":"web-drawer","name":"侧边抽屉","category":"Web","label":"Drawer","usage":"点击编辑从右侧打开抽屉。保存仅更新本次页面，取消或按 Esc 放弃更改。","states":["默认","打开","校验错误","保存","取消"]} -->
+<div class="ui-web-drawer">
+  <div>
+    <svg aria-hidden="true" viewBox="0 0 44 44" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M10 16a2 2 0 0 1 2-2h8l3 3h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2Z"/>
+      <path d="M10 20h24"/>
+    </svg>
+    <span><strong>产品设计工作区</strong><small>团队成员可见</small></span>
+    <button type="button" aria-haspopup="dialog">编辑</button>
+  </div>
+  <output aria-live="polite">编辑工作区信息 · 本地演示</output>
+  <dialog aria-label="编辑工作区">
+    <form method="dialog">
+      <div><strong>编辑工作区</strong><button type="button" aria-label="关闭抽屉">×</button></div>
+      <label>工作区名称<input required maxlength="30" autocomplete="off" autofocus></label>
+      <label>可见范围<select><option>团队成员可见</option><option>仅自己可见</option><option>所有人可见</option></select></label>
+      <small>本地演示，刷新页面后恢复原值。</small>
+      <div><button type="button">取消</button><button type="submit">保存更改</button></div>
+    </form>
+  </dialog>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-combobox" data-web>
+<div class="sample">
+<!-- component {"id":"web-combobox","name":"可搜索多选框","category":"Web","label":"Multi-select Combobox","usage":"输入关键词搜索，用上下方向键移动、回车切换选项、Esc 收起。点击标签移除，空输入时按退格移除末项。","states":["默认","展开","搜索","多选","移除","无结果"]} -->
+<div class="ui-web-combobox">
+  <strong>项目标签</strong>
+  <div>
+    <input role="combobox" aria-label="搜索项目标签" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="搜索标签">
+    <button type="button" aria-label="展开或收起选项" tabindex="-1"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <ul hidden role="listbox" aria-label="项目标签选项" aria-multiselectable="true">
+    <li role="option" aria-selected="true">设计</li>
+    <li role="option" aria-selected="true">前端</li>
+    <li role="option" aria-selected="false">后端</li>
+    <li role="option" aria-selected="false">测试</li>
+    <li role="option" aria-selected="false">用户研究</li>
+    <li role="option" aria-selected="false">数据分析</li>
+  </ul>
+  <output aria-live="polite"></output>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-range" data-web>
+<div class="sample">
+<!-- component {"id":"web-range","name":"日期区间筛选","category":"Web","label":"Date Range","usage":"选择起止日期，按自然日计算区间并统计符合条件的工单。结束日期不可早于开始日期。","states":["默认","筛选","错误","无匹配","重置"]} -->
+<form class="ui-web-range">
+  <div class="ui-row">
+    <label class="ui-field">开始日期<input class="ui-input" type="date" name="start" value="2025-06-01" required></label>
+    <label class="ui-field">结束日期<input class="ui-input" type="date" name="end" value="2025-06-30" required></label>
+  </div>
+  <div class="ui-row"><button type="submit">查询</button><button type="reset">重置</button></div>
+  <output>模拟数据 · 2025 年 6 月共 6 张工单</output>
+</form>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-command" data-web>
+<div class="sample">
+<!-- component {"id":"web-command","name":"命令面板","category":"Web","label":"Command Palette","usage":"打开面板后搜索命令。方向键移动，回车执行，Esc 退出。","states":["关闭","搜索","无匹配","执行"]} -->
+<div class="ui-web-command">
+  <button type="button" aria-haspopup="dialog">搜索命令… <kbd>↵</kbd></button>
+  <output>草稿 01 · 未收藏 · 编辑模式</output>
+  <dialog class="ui-dialog" aria-label="命令面板">
+    <label class="ui-field">查找命令<input class="ui-input" type="search" autofocus placeholder="输入收藏或模式"></label>
+    <p class="ui-caption">↑ ↓ 选择，回车执行，Esc 关闭</p>
+    <div>
+      <button type="button">切换收藏</button>
+      <button type="button">打开阅读模式</button>
+      <button type="button">打开编辑模式</button>
+    </div>
+    <p class="ui-hint" hidden>没有符合条件的命令</p>
+    <button type="button" data-close>关闭</button>
+  </dialog>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="web-menu" data-web>
+<div class="sample">
+<!-- component {"id":"web-menu","name":"操作菜单","category":"Web","label":"Action Menu","usage":"点击菜单按钮或右键文件，使用上下键、Home 和 End 在操作间移动，Esc 退出。","states":["收起","展开","收藏","已归档"]} -->
+<div class="ui-web-menu">
+  <div class="ui-between"><strong>设计文档.pdf</strong><button type="button" aria-haspopup="menu" aria-expanded="false">更多操作 ⌄</button></div>
+  <output>未收藏 · 未归档</output>
+  <div role="menu" aria-label="文档操作" hidden>
+    <button role="menuitem" type="button" tabindex="-1">收藏</button>
+    <button role="menuitem" type="button" tabindex="-1">归档</button>
+  </div>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="grouped-bar" data-research>
+<div class="sample">
+<!-- component {"id":"grouped-bar","name":"分组柱状图","category":"图表","label":"Grouped Bar","usage":"比较同一条件下不同方法的测量值。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="grouped-bar" data-series='{"title":"不同温度下的输出功率","note":"同一温度下比较两种材料","x":"温度 (°C)","y":"功率 (W)","labels":["20","40","60","80"],"series":["材料 A","材料 B"],"values":[[14,20],[26,32],[39,48],[42,56]]}'>
+  <figcaption>不同温度下的输出功率 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="multi-line" data-research>
+<div class="sample">
+<!-- component {"id":"multi-line","name":"多系列折线图","category":"图表","label":"Multi-line","usage":"比较同一时间轴上的多组变化，线型和标记形状区分系列。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="multi-line" data-series='{"title":"三种涂层的透光率","note":"相同光照条件下每 10 小时测量一次","x":"时间 (h)","y":"透光率 (%)","labels":[0,10,20,30,40,50,60],"series":["涂层 A","涂层 B","涂层 C"],"values":[[92,89,86],[91,77,73],[87,74,60],[84,61,61],[82,56,44],[74,48,29],[70,42,24]]}'>
+  <figcaption>三种涂层的透光率 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="pie" data-research>
+<div class="sample">
+<!-- component {"id":"pie","name":"饼图","category":"图表","label":"Pie","usage":"用互斥的类别表示整体构成，标明总数与分母。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="pie" data-series='{"title":"观测样本的来源构成","note":"扇区按样本数量占比绘制","labels":["站点 A","站点 B","站点 C","站点 D"],"series":["数量 (份)"],"values":[[46],[27],[18],[9]]}'>
+  <figcaption>观测样本的来源构成 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="error-bar" data-research>
+<div class="sample">
+<!-- component {"id":"error-bar","name":"误差棒柱状图","category":"图表","label":"Error Bar","usage":"用柱高表示算术均值，误差棒为正负一个样本标准差。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="error-bar" data-series='{"title":"材料的抗拉强度","note":"均值 ± 1 个样本标准差 · 每组 n = 5","x":"材料","y":"强度 (MPa)","labels":["A","B","C","D"],"values":[[27,35,32,30,36],[38,48,45,50,39],[49,61,55,66,54],[40,51,46,53,45]]}'>
+  <figcaption>材料的抗拉强度 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="interval-line" data-research>
+<div class="sample">
+<!-- component {"id":"interval-line","name":"区间折线图","category":"图表","label":"Range Band","usage":"实线表示均值，阴影带覆盖每个时间点的最小值到最大值。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="interval-line" data-series='{"title":"五次测量的平均位移","note":"阴影为实测范围 · 每个时间点 n = 5","x":"时间 (s)","y":"位移 (mm)","labels":[0,1,2,3,4,5,6],"values":[[5,4,6,5,5],[10,16,17,9,13],[22,20,32,25,26],[30,36,41,25,33],[38,42,53,34,43],[45,56,63,42,58],[58,63,76,57,70]]}'>
+  <figcaption>五次测量的平均位移 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="compare-pie" data-research>
+<div class="sample">
+<!-- component {"id":"compare-pie","name":"双饼图","category":"图表","label":"Paired Pie","usage":"对比两组的类别比例，各组独立归一化并显示样本量。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="compare-pie" data-series='{"title":"两地的地表覆盖构成","note":"两地独立计数 · 单位为观测点","labels":["林地","草地","水面"],"series":["区域 A","区域 B"],"values":[[60,24],[24,40],[16,16]]}'>
+  <figcaption>两地的地表覆盖构成 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="stacked-bar" data-research>
+<div class="sample">
+<!-- component {"id":"stacked-bar","name":"堆叠柱状图","category":"图表","label":"Stacked Bar","usage":"各部分采用同一计量单位，比较分量和总量。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="stacked-bar" data-series='{"title":"算法各阶段的耗时","note":"每个柱高为三个阶段耗时的合计","x":"方案","y":"耗时 (ms)","labels":["A","B","C","D","E"],"series":["读取","计算","写入"],"values":[[8,21,5],[15,22,12],[5,29,7],[12,23,8],[18,27,14]]}'>
+  <figcaption>算法各阶段的耗时 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="percent-bar" data-research>
+<div class="sample">
+<!-- component {"id":"percent-bar","name":"百分比堆叠柱状图","category":"图表","label":"100% Stacked","usage":"按各列总量归一化，比较组内各类别的比例。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="percent-bar" data-series='{"title":"四个地区的出行方式","note":"按各地受访者人数归一化 · 原始单位为人","x":"地区","y":"占比 (%)","labels":["东部","南部","西部","北部"],"series":["步行","公交","其他"],"values":[[40,50,10],[36,66,18],[30,30,20],[24,60,16]]}'>
+  <figcaption>四个地区的出行方式 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="histogram" data-research>
+<div class="sample">
+<!-- component {"id":"histogram","name":"频数直方图","category":"图表","label":"Histogram","usage":"将连续测量按等宽区间分箱。左闭右开，最后一箱含右端。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="histogram" data-series='{"title":"颗粒直径的频数分布","note":"组距 5 μm · 末组含右端点","x":"直径 (μm)","y":"频数 (个)","edges":[10,15,20,25,30,35,40,45],"samples":[11,14,15,17,17,18,20,20,21,22,22,23,24,25,25,26,26,26,27,27,27,28,28,29,29,29,30,30,31,31,32,33,34,34,35,36,38,38,40,45]}'>
+  <figcaption>颗粒直径的频数分布 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="line" data-research>
+<div class="sample">
+<!-- component {"id":"line","name":"单系列折线图","category":"图表","label":"Line","usage":"按实际横坐标间距连线。缺失值留空，不跨缺口连线。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="line" data-series='{"title":"冷却过程的温度变化","note":"横轴使用实际时间间隔","x":"时间 (min)","y":"温度 (°C)","labels":[0,2,5,8,12,16,20],"series":["温度"],"values":[[94],[81],[63],[52],[41],[35],[31]]}'>
+  <figcaption>冷却过程的温度变化 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="step-line" data-research>
+<div class="sample">
+<!-- component {"id":"step-line","name":"阶梯折线图","category":"图表","label":"Step Line","usage":"在下一次记录前保持上一观测值，适用于离散切换。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="step-line" data-series='{"title":"分时功率设定值","note":"设定值持续到下次切换","x":"时间 (min)","y":"功率 (W)","labels":[0,5,10,15,20,25,30],"series":["功率"],"values":[[15],[35],[55],[45],[25],[40],[40]]}'>
+  <figcaption>分时功率设定值 · 模拟数据</figcaption>
+</figure>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="scatter" data-research>
+<div class="sample">
+<!-- component {"id":"scatter","name":"散点图","category":"图表","label":"Scatter","usage":"展示成对观测值的分布，避免把相关性解释为因果关系。","states":["默认","数据表","导出 SVG"]} -->
+<figure class="ui-figure" data-chart="scatter" data-series='{"title":"输入电压与输出电流","note":"每个点代表一次测量","x":"电压 (V)","y":"电流 (mA)","labels":[1,1.4,1.7,2,2.1,2.6,3.2,3.4,3.9,4,4.3,4.7,5,5.6,6,6.1,6.6,6.9,7.5,7.8,8.1,8.6,9,9.5],"series":["电流"],"values":[[10],[17],[12],[22],[13],[26],[20],[25],[23],[35],[39],[30],[42],[43],[33],[41],[47],[52],[50],[62],[54],[66],[59],[70]]}'>
+  <figcaption>输入电压与输出电流 · 模拟数据</figcaption>
+</figure>
 <!-- /component -->
 </div>
 </article>
@@ -1411,12 +2443,20 @@ footer { padding-block: 24px; font-size: var(--ui-text-sm); border-top: 1px soli
         <div><h2>响应式布局</h2><p>以 4 px 为间距单位。640 px 以下单列，960 px 起可分三列，操作目标至少 44 px。</p></div>
         <div><h2>信息可读</h2><p>金额标明币种与精度。使用正负号表达涨跌，图表同时提供数值或文字摘要。</p></div>
       </div>
+      <div class="guidelines">
+        <div><h2>桌面与分栏</h2><p>侧栏可收起，缩小窗口时保留选中对象。拖放、右键和悬停均提供可点击的替代入口。</p><a href="https://developer.apple.com/design/human-interface-guidelines/sidebars">Apple HIG ↗</a></div>
+        <div><h2>表格与批量操作</h2><p>先筛选，再排序，最后分页。明确选择范围，批量执行前显示数量，空结果保留搜索条件。</p><a href="https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines">IBM Carbon ↗</a></div>
+        <div><h2>科研图表</h2><p>图例对应系列，轴标题包含单位。解释误差定义并给出原始数值，导出后保留标题与标注。</p><a href="https://developer.apple.com/design/human-interface-guidelines/charting-data">Apple 图表指南 ↗</a></div>
+      </div>
       <div class="ui-row"><a href="https://github.com/qascw159/ai-ui-guidelines/blob/main/DESIGN.md">阅读完整视觉规范 ↗</a><span class="ui-hint">点击下方任一变量，复制 CSS 用法。</span></div>
       <div id="values"></div>
     </section>
     <section class="wrap panel" id="guide" aria-label="AI 接入" hidden>
       <div class="ui-stack">
         <h2>1. 获取规范与组件</h2>
+        <p>也可以通过 npm 从 GitHub 安装。安装后在项目中读取 ai-ui-guidelines/ui.json。</p>
+        <pre class="ui-code" id="install-command">npm install https://codeload.github.com/qascw159/ai-ui-guidelines/tar.gz/main --ignore-scripts</pre>
+        <div><button type="button" class="ui-button ui-button--secondary" id="install">复制安装命令</button></div>
         <p>把 JSON 文件交给 AI，或解压组件库并让编程助手读取 AGENTS.md 与 DESIGN.md。文件包含示例行为，接入时替换为你的实际数据和业务逻辑。</p>
         <div class="ui-row">
           <a class="ui-button" href="https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/ui.json" download>下载 ui.json</a>
@@ -1429,7 +2469,7 @@ footer { padding-block: 24px; font-size: var(--ui-text-sm); border-top: 1px soli
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>AI UI Guidelines · 1.0.0</span><a href="#top">返回顶部 ↑</a></footer>
+  <footer class="wrap"><span>AI UI Guidelines · 1.1.0</span><a href="#top">返回顶部 ↑</a></footer>
   <div role="status" id="toast"></div>
   <dialog aria-labelledby="dialog-title" class="ui-dialog" id="source-dialog">
     <div class="ui-stack">
@@ -1483,10 +2523,11 @@ async function copy(text) {
   }
 }
 $("#copy-source").onclick = () => copy($("#source-dialog code").textContent);
+$("#install").onclick = () => copy($("#install-command").textContent);
 $("#prompt").onclick = () => copy($("#prompt-text").textContent.trim());
 
 const labels = { type: "Typography", market: "Market", segment: "Segmented Control", bars: "Bar Chart", allocation: "Donut Chart", numeric: "Numbers", code: "Code Block", rank: "Bar Ranking", trend: "Area Chart", modal: "Dialog", sheet: "Action Sheet", heatmap: "Heatmap", candlestick: "Candlestick", avatars: "Avatar Group" };
-const categories = ["全部", "基础", "表单", "排版", "图表", "金融", "布局", "导航", "反馈"];
+const categories = ["全部", "Web", "基础", "表单", "排版", "图表", "金融", "布局", "导航", "反馈"];
 const search = $("#search");
 let currentCategory = "全部";
 
@@ -1498,7 +2539,7 @@ for (const article of articles) {
   const heading = document.createElement("h2");
   heading.textContent = info.name;
   const label = document.createElement("small");
-  label.textContent = labels[info.id] || info.id[0].toUpperCase() + info.id.slice(1);
+  label.textContent = info.label || labels[info.id] || info.id[0].toUpperCase() + info.id.slice(1);
   const button = document.createElement("button");
   button.className = "icon-btn source";
   button.type = "button";
@@ -1507,7 +2548,7 @@ for (const article of articles) {
   button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#code"/></svg>';
   button.onclick = () => showCode(info.name + " · " + info.id, html, info.usage + "  状态 · " + info.states.join(" / "));
   article.dataset.category = info.category;
-  article.dataset.search = [info.name, info.category, info.id, label.textContent].join(" ").toLowerCase();
+  article.dataset.search = [info.name, info.category, info.id, article.hasAttribute("data-research") ? "科研绘图" : "", label.textContent].join(" ").toLowerCase();
   heading.append(label, button);
   article.prepend(heading);
 }
@@ -1515,7 +2556,9 @@ for (const article of articles) {
 function filter() {
   const query = search.value.toLowerCase().replace(/\s/g, "");
   for (const article of articles) {
-    const match = currentCategory === "全部" || currentCategory === article.dataset.category;
+    const match = (currentCategory === "全部" || currentCategory === article.dataset.category)
+      && (location.hash !== "#research" || article.hasAttribute("data-research"))
+      && (location.hash !== "#web" || article.dataset.category === "Web");
     article.hidden = !(match && article.dataset.search.replace(/\s/g, "").includes(query));
   }
   const count = articles.filter(article => !article.hidden).length;
@@ -1604,8 +2647,16 @@ theme.onclick = () => {
 function navigate() {
   const panels = new Map([["#library", "components"], ["#variables", "tokens"], ["#rules", "guide"]]);
   if (location.hash === "#top") { window.scrollTo(0,0); return; }
-  const route = panels.has(location.hash) ? location.hash : "#library";
+  const section = ["#web", "#research"].includes(location.hash);
+  const route = section || panels.has(location.hash) ? location.hash : "#library";
+  root.dataset.view = route.slice(1);
+  $("#filters").hidden = section;
+  search.value = "";
+  currentCategory = "全部";
+  filter();
   const titles = {
+    "#research": ["科研绘图", "12 种统计图表，可查看原始数据并下载矢量图。"],
+    "#web": ["桌面 Web 组件", "体验工作区、数据表格与键盘操作。"],
     "#library": ["界面组件库", "以 Apple 设计原则为基础，提供 " + articles.length + " 个可复用组件。"],
     "#variables": ["设计规范", "统一配色、文字层级、间距和交互反馈。"],
     "#rules": ["AI 接入", "把视觉规范、组件代码和验收要求交给 AI。"]
@@ -1617,7 +2668,7 @@ function navigate() {
     if (link.hash === route) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  for (const [key, id] of panels) document.getElementById(id).hidden = route !== key;
+  for (const [key, id] of panels) document.getElementById(id).hidden = (section ? "#library" : route) !== key;
 }
 $("footer a").onclick = event => {event.preventDefault(); window.scrollTo(0,0); $(".brand").focus();};
 window.addEventListener("hashchange", navigate);
@@ -1960,6 +3011,863 @@ navigate();
     back.addEventListener("click", () => navigate(false));
     open.addEventListener("click", () => navigate(true));
   });
+})();
+
+// 科研图。原始数据只写在 data-series 中，图形、数值表和导出文件共享同一来源。
+(() => {
+  const sum = values => values.reduce((a,b) => a + b, 0);
+  const fmt = value => value == null ? "缺测" : String(Number(value.toFixed(2)));
+  const ns = "http://www.w3.org/2000/svg";
+  function svgElement(parent, name, attrs, text) {
+    const el = document.createElementNS(ns, name);
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+    if (text !== undefined) el.textContent = text;
+    if (parent) parent.append(el);
+    return el;
+  }
+  function htmlElement(parent, tag, text) {
+    const el = document.createElement(tag);
+    if (text !== undefined) el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  function stats(values) {
+    const mean = sum(values) / values.length;
+    const sd = Math.sqrt(sum(values.map(x => (x - mean) ** 2)) / (values.length - 1));
+    return { mean, sd, min: Math.min(...values), max: Math.max(...values) };
+  }
+  function histogram({edges, samples}) {
+    const bins = edges.slice(1).map(() => []);
+    const width = edges[1] - edges[0];
+    if (!bins.length || width <= 0 || edges.some((e,i) => Math.abs(e - edges[0] - i * width) > 1e-9)) {
+      throw new Error("请提供等宽递增的分箱边界");
+    }
+    for (const x of samples) {
+      if (!Number.isFinite(x) || x < edges[0] || x > edges.at(-1)) throw new Error("请检查分箱边界与观测值");
+      const index = edges.findIndex(edge => edge > x);
+      bins[index === -1 ? bins.length - 1 : index - 1].push(x);
+    }
+    return bins;
+  }
+  function chartData(kind, data) {
+    const hist = kind === "histogram";
+    const bins = hist ? histogram(data) : null;
+    const values = hist ? bins.map(bin => [bin.length]) : data.values;
+    const labels = hist ? bins.map((_, i) => "[" + data.edges[i] + ", " + data.edges[i+1] + (i === bins.length-1 ? "]" : ")")) : data.labels;
+    const repeated = ["interval-line", "error-bar"].includes(kind);
+    const lines = ["multi-line","line","step-line"].includes(kind);
+    const pie = ["pie", "compare-pie"].includes(kind);
+    const series = data.series || [data.y];
+    if (!values?.length || !values.flat().some(Number.isFinite) || (hist && !data.samples.length)) throw new Error("暂无观测数据");
+    if (labels.length !== values.length || values.some(row => (repeated ? row.length < 2 : row.length !== series.length)
+        || row.some(x => !(lines && x === null) && (!Number.isFinite(x) || x < 0)))) {
+      throw new Error("请检查数据长度与取值。本示例的纵轴适用于非负值。");
+    }
+    if ((lines || kind === "interval-line") && labels.some((x,i) => !Number.isFinite(x) || (i && x <= labels[i-1]))) {
+      throw new Error("请按横轴数值递增排列");
+    }
+    const totals = series.map((_,j) => sum(values.map(row => row[j])));
+    if (pie && totals.some(total => total <= 0)) throw new Error("暂无可用占比");
+    const records = repeated ? values.map(stats) : [];
+    const columns = [data.x || "来源", ...series];
+    let rows = labels.map((label,i) => [label, ...values[i].map(fmt)]);
+    if (repeated) {
+      columns.splice(1,1,"观测值 (" + data.y + ")", "均值", ...(kind === "error-bar" ? ["样本 SD"] : ["最小", "最大"]));
+      rows = records.map(({mean,sd,min,max},i) => [labels[i],values[i].join("、"),fmt(mean),
+        ...(kind === "error-bar" ? [fmt(sd)] : [fmt(min),fmt(max)])]);
+    } else if (hist) {
+      columns.push("原始值");
+      rows.forEach((row,i) => row.push(bins[i].join("、") || "—"));
+    } else if (pie) {
+      rows = labels.map((label,i) => [label, ...values[i].map((v,j) => v + " (" + fmt(v/totals[j]*100) + "%)")]);
+    } else if (kind === "percent-bar") {
+      rows = labels.map((label,i) => [label,...values[i].map(v => v + (sum(values[i]) ? " ("+fmt(100*v/sum(values[i]))+"%)" : " (无比例)"))]);
+    }
+    return { ...data, kind, labels, values, series, records, totals, columns, rows, hist, pie, lines };
+  }
+
+  function render(figure, d) {
+    const {title, note, kind, values, series, labels, records, totals} = d;
+    const css = getComputedStyle(figure);
+    const color = name => css.getPropertyValue("--ui-" + name).trim();
+    const ink = color("text"), muted = color("muted"), paper = color("surface");
+    const palette = ["blue","teal","orange","purple"].map(color);
+    const svg = svgElement(null,"svg",{
+      viewBox:"0 0 360 264", width:720, height:528, role:"img",
+      "aria-label": title + "。模拟数据。" + note + "。详细数据见表格。",
+      "font-family":"-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+    });
+    const draw = (tag, attrs, text) => svgElement(svg,tag,attrs,text);
+    const text = (x,y,value,size=13,anchor="middle",fill=muted,weight=400) =>
+      draw("text",{x,y,fill,"font-size":size,"text-anchor":anchor,"font-weight":weight},value);
+    const rect = (x,y,width,height,fill,rx=0) => draw("rect",{x,y,width,height,fill,rx});
+    const line = (x1,y1,x2,y2,stroke,width=1) => draw("line",{x1,y1,x2,y2,stroke,"stroke-width":width});
+    const marker = (x,y,i,r=3.4) => {
+      if (i === 1) return rect(x-r,y-r,2*r,2*r,palette[i],.7);
+      if (i === 2) return draw("polygon",{points:[x,y-r-1,x-r-1,y+r,x+r+1,y+r].join(" "),fill:palette[i]});
+      return draw("circle",{cx:x,cy:y,r,fill:palette[i]});
+    };
+    rect(0,0,360,264,paper);
+    text(2,18,title,17,"start",ink,600);
+    text(358,18,"模拟数据",13,"end");
+    text(180,256,note,13);
+
+    if (d.pie) {
+      const paired = kind === "compare-pie";
+      totals.forEach((total,j) => {
+        const cx = paired ? 91+178*j : 90, cy = paired ? 105 : 130, r = paired ? 65 : 78;
+        let start = -Math.PI/2;
+        const at = angle => [cx+r*Math.cos(angle),cy+r*Math.sin(angle)];
+        values.forEach((row,i) => {
+          const fraction = row[j] / total;
+          if (!fraction) return;
+          const end = start + fraction * 2*Math.PI;
+          if (fraction === 1) draw("circle",{cx,cy,r,fill:palette[i]});
+          else draw("path",{d:["M",cx,cy,"L",...at(start),"A",r,r,0,+(fraction>.5),1,...at(end),"Z"].join(" "),
+            fill:palette[i],stroke:paper,"stroke-width":2});
+          start=end;
+        });
+        text(cx,paired?194:232,(paired ? series[j]+" · " : "")+"n = "+total,14,"middle",ink,500);
+      });
+      labels.forEach((label,i) => {
+        const x = paired ? 5+120*i : 200;
+        const y = paired ? 226 : 78+36*i;
+        rect(x,y-11,12,12,palette[i],3);
+        text(x+18,y,label,14,"start",ink);
+        if (!paired) text(350,y,fmt(values[i][0]*100/totals[0])+"%",15,"end",ink,600);
+      });
+      return svg;
+    }
+
+    const left=38, right=345, top=60, base=198, span=right-left;
+    const grouped = kind === "grouped-bar", percent = kind === "percent-bar";
+    const stacked = percent || kind === "stacked-bar";
+    const points = kind === "scatter" || d.lines || kind === "interval-line";
+    const maximum = percent ? 100 : Math.max(...values.flat().filter(Number.isFinite),
+      ...records.map(s => s.mean+s.sd), ...(stacked ? values.map(sum) : []));
+    const step = Math.max(1, Math.ceil(maximum / 20) * 5);
+    const upper = step*4;
+    const y = n => base - (base-top)*n/upper;
+    const first = kind === "scatter" ? 0 : labels[0];
+    const last = kind === "scatter" ? Math.ceil(Math.max(...labels)/5)*5 : labels.at(-1);
+    const x = value => last === first ? (left+right)/2 : left + (value-first)*span/(last-first);
+    text(2,44,d.y,13,"start");
+    if (series.length > 1) series.forEach((name,i) => {
+      const origin = right-70*(series.length-i)+6;
+      if (d.lines) marker(origin,39,i,4);
+      else rect(origin-5,34,11,11,palette[i],2);
+      text(origin+10,44,name,13,"start",ink);
+    });
+    for (let j=0;j<=4;j++) {
+      const v=step*j;
+      line(left,y(v),right,y(v),j ? color("border") : muted);
+      text(left-7,y(v)+4,fmt(v),13,"end");
+    }
+    text(188,236,d.x,13);
+    if (points) {
+      const ticks = kind === "scatter" ? Array.from({length:6},(_,i)=>last*i/5) : labels;
+      ticks.forEach(v => text(x(v),216,v));
+      const coords = labels.map(x);
+      if (kind === "interval-line") {
+        const edge = key => records.map((s,i)=>[coords[i],y(s[key])]);
+        draw("polygon",{points:[...edge("max"), ...edge("min").reverse()].flat().join(" "),fill:palette[0],opacity:.21});
+      }
+      series.forEach((_,j) => {
+        const path = [], marks = [];
+        let connected = false;
+        coords.forEach((cx,i) => {
+          const v = records[i] ? records[i].mean : values[i][j];
+          if (v === null) { connected=false; return; }
+          const cy=y(v);
+          if (!connected) path.push("M",cx,cy);
+          else if (kind==="step-line") path.push("H",cx,"V",cy);
+          else path.push("L",cx,cy);
+          connected=true;
+          marks.push([cx,cy]);
+        });
+        if (kind !== "scatter") draw("path",{d:path.join(" "),fill:"none",stroke:palette[j],
+          "stroke-width":2.5,"stroke-linejoin":"round","stroke-dasharray":["none","7 4","3 3"][j]});
+        marks.forEach(([cx,cy]) => marker(cx,cy,j,kind==="scatter"?4.2:3.5));
+      });
+    } else {
+      const slot = span/labels.length;
+      if (d.hist) d.edges.forEach((v,i) => text(left+i*slot,216,v));
+      values.forEach((row,i) => {
+        const mid=left+(i+.5)*slot;
+        if (!d.hist) text(mid,216,labels[i]);
+        if (grouped) {
+          const width=slot*.72/row.length;
+          row.forEach((v,j)=>rect(mid-slot*.36+j*width+1,y(v),width-2,base-y(v),palette[j],2));
+        } else if (stacked) {
+          const divisor = percent ? sum(row)/100 : 1;
+          if (!divisor) { text(mid,140,"无比例"); return; }
+          let start=0;
+          row.forEach((v,j) => {
+            const end=start+v/divisor;
+            rect(mid-slot*.3,y(end),slot*.6,y(start)-y(end),palette[j]);
+            start=end;
+          });
+        } else if (kind === "error-bar") {
+          const {mean,sd}=records[i];
+          rect(mid-slot*.29,y(mean),slot*.58,base-y(mean),palette[0],2).setAttribute("opacity",".55");
+          line(mid,y(mean+sd),mid,y(mean-sd),ink,1.6);
+          for (const v of [mean+sd,mean-sd]) line(mid-8,y(v),mid+8,y(v),ink,1.6);
+          row.forEach((v,j)=>draw("circle",{cx:mid+slot*.4*(j/(row.length-1)-.5),cy:y(v),r:3.2,fill:ink,stroke:paper,"stroke-width":1}));
+        } else if (d.hist) {
+          rect(left+i*slot,y(row[0]),slot,base-y(row[0]),palette[0]).setAttribute("stroke",paper);
+        }
+      });
+    }
+    return svg;
+  }
+
+  const figures = new Map();
+  for (const figure of document.querySelectorAll(".ui-figure[data-series]")) {
+    try {
+      const d = chartData(figure.dataset.chart, JSON.parse(figure.dataset.series));
+      const graphic = render(figure,d);
+      figure.replaceChildren(graphic);
+      figures.set(figure,d);
+      const save = htmlElement(figure,"button","下载 SVG ↓");
+      save.type="button";
+      save.dataset.export="";
+      save.onclick = () => {
+        const source = new XMLSerializer().serializeToString(figure.querySelector("svg"));
+        const url = URL.createObjectURL(new Blob([source],{type:"image/svg+xml;charset=utf-8"}));
+        const anchor = document.createElement("a");
+        anchor.href=url;
+        anchor.download=d.kind+".svg";
+        anchor.click();
+        setTimeout(()=>URL.revokeObjectURL(url),2000);
+      };
+      const details = htmlElement(figure,"details");
+      htmlElement(details,"summary","查看数据");
+      const region = htmlElement(details,"div");
+      region.setAttribute("role","region");
+      region.setAttribute("aria-label",d.title+"的数据表");
+      region.tabIndex=0;
+      const table = htmlElement(region,"table");
+      htmlElement(table,"caption",d.title+" · 模拟数据");
+      const header = table.createTHead().insertRow();
+      d.columns.forEach(name=>htmlElement(header,"th",name).scope="col");
+      const body = table.createTBody();
+      d.rows.forEach(row=>{
+        const tr = body.insertRow();
+        row.forEach((v,i)=>htmlElement(tr,i===0?"th":"td",v));
+      });
+    } catch (error) {
+      htmlElement(figure,"p",error.message);
+    }
+  }
+  if (figures.size) {
+    new MutationObserver(() => {
+      for (const [figure,d] of figures) figure.querySelector("svg").replaceWith(render(figure,d));
+    }).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  }
+})();
+
+(() => {
+  document.querySelectorAll(".ui-web-workspace").forEach(root => {
+    const sidebar = root.querySelector("aside");
+    const toggle = root.querySelector("[aria-expanded]");
+    const scopes = root.querySelectorAll("[data-scope]");
+    const title = root.querySelector(".ui-web-topline b");
+    const search = root.querySelector("input");
+    const metrics = root.querySelectorAll("dd");
+    const rows = root.querySelectorAll("tbody tr");
+    const empty = root.querySelector(".ui-web-no-match");
+    function filter() {
+      const selected = sidebar.querySelector("[aria-pressed=true]");
+      const query = search.value.trim().toLowerCase();
+      title.textContent = selected.textContent.trim();
+      let total = 0, done = 0;
+      for (const row of rows) {
+        const match = selected.dataset.scope === "mine" ? row.hasAttribute("data-mine")
+          : selected.dataset.scope === "star" ? row.querySelector("[aria-pressed=true]") : true;
+        const text = [row.cells[0], row.cells[1]].map(cell => cell.textContent.trim()).join(" ");
+        row.hidden = !match || !text.toLowerCase().includes(query);
+        if (!row.hidden) {
+          total++;
+          if (row.querySelector("progress").position === 1) done++;
+        }
+      }
+      [total, total - done, done].forEach((value, i) => { metrics[i].textContent = value; });
+      empty.hidden = total > 0;
+    }
+    toggle.addEventListener("click", () => {
+      sidebar.hidden = !sidebar.hidden;
+      toggle.setAttribute("aria-expanded", String(!sidebar.hidden));
+      toggle.setAttribute("aria-label", sidebar.hidden ? "展开侧栏" : "收起侧栏");
+    });
+    for (const scope of scopes) {
+      scope.addEventListener("click", () => {
+        scopes.forEach(item => item.setAttribute("aria-pressed", String(item === scope)));
+        filter();
+      });
+    }
+    for (const row of rows) {
+      const star = row.querySelector("button");
+      star.addEventListener("click", () => {
+        const active = star.getAttribute("aria-pressed") === "false";
+        star.setAttribute("aria-pressed", String(active));
+        star.textContent = active ? "★" : "☆";
+        filter();
+        if (row.hidden) search.focus();
+      });
+    }
+    search.addEventListener("input", filter);
+    empty.querySelector("button").addEventListener("click", () => {
+      search.value = "";
+      scopes[0].click();
+      search.focus();
+    });
+    filter();
+  });
+
+  document.querySelectorAll(".ui-web-kanban").forEach(board => {
+    const lanes = [...board.querySelectorAll("ul")];
+    const names = lanes.map(lane => lane.previousElementSibling.firstChild.textContent.trim());
+    const status = board.querySelector("output");
+    function update() {
+      lanes.forEach((lane, index) => {
+        lane.previousElementSibling.querySelector("span").textContent = lane.children.length;
+        lane.setAttribute("aria-label", names[index]);
+        for (const button of lane.querySelectorAll("[data-step]")) {
+          const to = index + Number(button.dataset.step);
+          button.disabled = !lanes[to];
+          const label = button.closest("li").querySelector("b").textContent;
+          button.title = names[to] ? "将「" + label + "」移至" + names[to] : "已到边界";
+          button.setAttribute("aria-label", button.title);
+        }
+      });
+    }
+    board.addEventListener("click", event => {
+      const button = event.target.closest("[data-step]");
+      if (!button || button.disabled) return;
+      const card = button.closest("li");
+      const to = lanes.indexOf(card.parentElement) + Number(button.dataset.step);
+      lanes[to].append(card);
+      update();
+      status.textContent = "「" + card.querySelector("b").textContent + "」已移至「" + names[to] + "」。";
+      (button.disabled ? card.querySelector("button:enabled") : button).focus();
+    });
+    update();
+  });
+
+  document.querySelectorAll(".ui-web-split").forEach(root => {
+    const panes = root.querySelector(".ui-web-panes");
+    const handle = root.querySelector("[role=separator]");
+    const messages = panes.querySelectorAll("button");
+    const bodies = root.querySelector("[aria-live]").children;
+    messages.forEach((message, i) => {
+      message.addEventListener("click", () => {
+        messages.forEach((item, j) => {
+          item.setAttribute("aria-pressed", String(i === j));
+          bodies[j].hidden = i !== j;
+        });
+      });
+    });
+    const min = Number(handle.getAttribute("aria-valuemin"));
+    const max = Number(handle.getAttribute("aria-valuemax"));
+    const current = () => Number(handle.getAttribute("aria-valuenow"));
+    function resize(value) {
+      const width = Math.max(min, Math.min(max, Math.round(value)));
+      panes.style.setProperty("--list-width", width + "%");
+      handle.setAttribute("aria-valuenow", String(width));
+      handle.setAttribute("aria-valuetext", width + "%");
+      root.querySelector(".ui-web-resize output").textContent = width + "%";
+    }
+    root.querySelectorAll("[data-width]").forEach(button => {
+      button.onclick = () => resize(current() + Number(button.dataset.width));
+    });
+    handle.addEventListener("keydown", event => {
+      const keys = { ArrowLeft: current() - 2, ArrowRight: current() + 2, Home: min, End: max };
+      if (!Object.hasOwn(keys, event.key)) return;
+      event.preventDefault();
+      resize(keys[event.key]);
+    });
+    let startX, startWidth;
+    handle.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      startX = event.clientX;
+      startWidth = current();
+      handle.setPointerCapture(event.pointerId);
+    });
+    handle.addEventListener("pointermove", event => {
+      if (handle.hasPointerCapture(event.pointerId)) {
+        resize(startWidth + (event.clientX - startX) * 100 / panes.clientWidth);
+      }
+    });
+  });
+})();
+
+// Web 数据组件。示例数据与操作均保留在当前组件中。
+;(() => {
+  document.querySelectorAll(".ui-web-table").forEach(view => {
+    const body = view.querySelector("tbody");
+    const rows = [...body.rows];
+    const initial = rows.map(row => row.cloneNode(true));
+    const search = view.querySelector("[type=search]");
+    const filter = view.querySelector("select");
+    const all = view.querySelector("thead input");
+    const batch = view.querySelector("[data-batch]");
+    const previous = view.querySelector("[data-prev]");
+    const next = view.querySelector("[data-next]");
+    const by = view.querySelectorAll("[data-sort]");
+    const size = 5;
+    let page = 1;
+    let sort = "date";
+    let ascending = false;
+    let visible = [];
+
+    function selectPage() {
+      const count = visible.filter(row => row.querySelector("input").checked).length;
+      all.indeterminate = count > 0 && count < visible.length;
+      all.checked = count > 0 && count === visible.length;
+      all.disabled = !visible.length;
+      const selected = body.querySelectorAll("input:checked").length;
+      batch.disabled = !selected;
+      batch.textContent = selected ? "批量完成 (" + selected + ")" : "批量完成";
+    }
+
+    function render(message = "") {
+      const term = search.value.trim().toLowerCase();
+      const matches = rows.filter(row => {
+        const text = row.cells[1].textContent + " " + row.cells[2].textContent;
+        return text.toLowerCase().includes(term) && (!filter.value || row.cells[3].textContent === filter.value);
+      });
+      const pages = Math.ceil(matches.length / size);
+      page = Math.min(page, Math.max(1, pages));
+      const value = row => sort === "date" ? row.cells[5].textContent : row.querySelector("progress").value;
+      matches.sort((a, b) => {
+        const x = value(a), y = value(b);
+        return (ascending ? 1 : -1) * (x === y ? 0 : x < y ? -1 : 1);
+      });
+      visible = matches.slice((page - 1) * size, page * size);
+      rows.forEach(row => { row.hidden = !visible.includes(row); });
+      body.append(...visible);
+      by.forEach(button => {
+        const active = sort === button.dataset.sort;
+        if (active) button.parentElement.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+        else button.parentElement.removeAttribute("aria-sort");
+        button.querySelector("span").textContent = active ? (ascending ? "↑" : "↓") : "↕";
+      });
+      previous.disabled = page <= 1;
+      next.disabled = page >= pages;
+      view.querySelector("[data-pages] span").textContent = (pages ? page : 0) + " / " + pages;
+      view.querySelector("p").hidden = !!pages;
+      view.querySelector("output").textContent = "模拟数据 · 共 " + matches.length + " 项" + message;
+      selectPage();
+    }
+
+    function refilter() {
+      rows.forEach(row => { row.querySelector("input").checked = false; });
+      page = 1;
+      render();
+    }
+    search.oninput = filter.onchange = refilter;
+    by.forEach(button => button.onclick = () => {
+      ascending = sort === button.dataset.sort ? !ascending : true;
+      sort = button.dataset.sort;
+      page = 1;
+      render();
+    });
+    previous.onclick = () => { page--; render(); };
+    next.onclick = () => { page++; render(); };
+    body.onchange = selectPage;
+    all.onchange = () => {
+      visible.forEach(row => { row.querySelector("input").checked = all.checked; });
+      selectPage();
+    };
+    batch.onclick = () => {
+      const selected = body.querySelectorAll("input:checked");
+      selected.forEach(box => {
+        const row = box.closest("tr");
+        const state = row.querySelector("[data-state]");
+        state.textContent = state.dataset.state = "已完成";
+        const progress = row.querySelector("progress");
+        progress.value = 100;
+        progress.nextElementSibling.textContent = "100%";
+        box.checked = false;
+      });
+      render(" · 已处理 " + selected.length + " 项");
+    };
+    view.querySelector("[data-clear]").onclick = () => {
+      search.value = filter.value = "";
+      refilter();
+      search.focus();
+    };
+    view.querySelector("[data-reset]").onclick = () => {
+      sort = "date";
+      ascending = false;
+      search.value = filter.value = "";
+      rows.forEach((row, i) => row.replaceChildren(...initial[i].cloneNode(true).childNodes));
+      refilter();
+    };
+    render();
+  });
+
+  document.querySelectorAll(".ui-web-tree").forEach(view => {
+    const tree = view.querySelector("[role=tree]");
+    const items = [...tree.querySelectorAll("[role=treeitem]")];
+    const parent = item => item.parentElement.closest("[role=treeitem]");
+    function select(item) {
+      if (!item) return;
+      items.forEach(node => {
+        node.setAttribute("aria-selected", String(node === item));
+        node.tabIndex = node === item ? 0 : -1;
+      });
+      const path = [];
+      for (let current = item; current; current = parent(current)) path.unshift(current.firstElementChild.textContent);
+      view.querySelector("strong").textContent = item.firstElementChild.textContent;
+      view.querySelector("small").textContent = path.join(" / ");
+      const group = item.querySelector(":scope > [role=group]");
+      view.querySelector("p").textContent = group ? "文件夹 · " + group.children.length + " 项" :
+        item.dataset.kind + " · " + item.dataset.size;
+      item.focus({preventScroll: true});
+      item.firstElementChild.scrollIntoView({block: "nearest"});
+    }
+    function toggle(item) {
+      const group = item.querySelector(":scope > [role=group]");
+      if (!group) return;
+      group.hidden = !group.hidden;
+      item.setAttribute("aria-expanded", String(!group.hidden));
+    }
+    tree.onclick = event => {
+      const item = event.target.closest("[role=treeitem]");
+      if (!item) return;
+      select(item);
+      toggle(item);
+    };
+    tree.onkeydown = event => {
+      const item = event.target.closest("[role=treeitem]");
+      if (!item) return;
+      const shown = items.filter(node => !node.closest("[hidden]"));
+      const index = shown.indexOf(item);
+      const open = item.getAttribute("aria-expanded") === "true";
+      switch (event.key) {
+        case "ArrowDown": select(shown[index + 1]); break;
+        case "ArrowUp": select(shown[index - 1]); break;
+        case "Home": select(shown[0]); break;
+        case "End": select(shown[shown.length - 1]); break;
+        case "ArrowRight": open ? select(shown[index + 1]) : toggle(item); break;
+        case "ArrowLeft": open ? toggle(item) : select(parent(item)); break;
+        case "Enter": case " ": toggle(item); break;
+        default: return;
+      }
+      event.preventDefault();
+    };
+  });
+
+  document.querySelectorAll(".ui-web-transfer").forEach(view => {
+    const panes = [...view.querySelectorAll(":scope > [role=group]")];
+    const moves = view.querySelectorAll("[data-move] button");
+    const chosen = pane => pane.querySelectorAll("[data-fields] input:checked");
+    function update() {
+      panes.forEach((pane, i) => {
+        const count = pane.querySelectorAll("[data-fields] input").length;
+        const selected = chosen(pane).length;
+        const all = pane.querySelector("label input");
+        all.disabled = !count;
+        all.checked = !!count && selected === count;
+        all.indeterminate = !!selected && selected < count;
+        pane.querySelector("output").textContent = count + " 项";
+        pane.querySelector("p").hidden = !!count;
+        moves[i].disabled = !selected;
+      });
+    }
+    panes.forEach((pane, i) => {
+      const all = pane.querySelector("label input");
+      pane.onchange = event => {
+        if (event.target === all) {
+          pane.querySelectorAll("[data-fields] input").forEach(item => { item.checked = all.checked; });
+        }
+        update();
+      };
+      moves[i].onclick = () => {
+        const target = panes[1 - i].querySelector("[data-fields]");
+        const items = chosen(pane);
+        items.forEach(item => {
+          item.checked = false;
+          target.append(item.closest("label"));
+        });
+        update();
+        items[0]?.focus();
+      };
+    });
+    update();
+  });
+})();
+
+;(() => {
+  for (const upload of document.querySelectorAll('.ui-web-upload')) {
+    const drop = upload.querySelector('label');
+    const picker = upload.querySelector('input');
+    const list = upload.querySelector('ul');
+    const report = upload.querySelector('output');
+    function updateCount() {
+      report.textContent = '已选择 ' + list.children.length + ' 个文件 · 仅本地';
+    }
+    function add(files) {
+      if (!files.length) {
+        report.textContent = '没有可添加的文件，请重新选择。';
+        return;
+      }
+      for (const file of files) {
+        const row = document.createElement('li');
+        const name = document.createElement('span');
+        const size = document.createElement('small');
+        const remove = document.createElement('button');
+        name.textContent = file.name;
+        size.textContent = file.size < 1024 ? file.size + ' B' : file.size < 1048576 ?
+          (file.size / 1024).toFixed(1) + ' KB' : (file.size / 1048576).toFixed(1) + ' MB';
+        remove.type = 'button';
+        remove.textContent = '移除';
+        remove.setAttribute('aria-label', '移除 ' + name.textContent);
+        remove.addEventListener('click', () => {
+          const next = row.nextElementSibling || row.previousElementSibling;
+          row.remove();
+          (next ? next.querySelector('button') : picker).focus();
+          updateCount();
+        });
+        row.append(name, size, remove);
+        list.append(row);
+      }
+      updateCount();
+    }
+    picker.addEventListener('change', () => {
+      add(picker.files);
+      picker.value = '';
+    });
+    drop.addEventListener('dragover', event => {
+      event.preventDefault();
+      drop.toggleAttribute('data-over', true);
+    });
+    drop.addEventListener('dragleave', () => drop.removeAttribute('data-over'));
+    drop.addEventListener('drop', event => {
+      event.preventDefault();
+      drop.removeAttribute('data-over');
+      add(event.dataTransfer.files);
+    });
+  }
+
+  for (const widget of document.querySelectorAll('.ui-web-drawer')) {
+    const trigger = widget.querySelector('button');
+    const dialog = widget.querySelector('dialog');
+    const name = widget.querySelector('span strong');
+    const scope = widget.querySelector('span small');
+    const input = dialog.querySelector('input');
+    const select = dialog.querySelector('select');
+    trigger.addEventListener('click', () => {
+      input.value = name.textContent;
+      input.setCustomValidity('');
+      select.value = scope.textContent;
+      dialog.showModal();
+    });
+    input.addEventListener('input', () => input.setCustomValidity(''));
+    dialog.querySelector('form').addEventListener('submit', event => {
+      event.preventDefault();
+      if (!input.value.trim()) {
+        input.setCustomValidity('请输入工作区名称。');
+        input.reportValidity();
+        return;
+      }
+      name.textContent = input.value.trim();
+      scope.textContent = select.value;
+      widget.querySelector('output').textContent = '已保存 · 仅本次页面生效';
+      dialog.close();
+    });
+    for (const button of dialog.querySelectorAll('button[type=button]')) {
+      button.addEventListener('click', () => dialog.close());
+    }
+    dialog.addEventListener('close', () => trigger.focus());
+  }
+
+  document.querySelectorAll('.ui-web-combobox').forEach((widget, index) => {
+    const field = widget.querySelector('div');
+    const input = widget.querySelector('input');
+    const toggle = widget.querySelector('button');
+    const list = widget.querySelector('ul');
+    const status = widget.querySelector('output');
+    const items = [...list.children];
+    list.id = 'ui-web-options-' + index;
+    input.setAttribute('aria-controls', list.id);
+    let active = null;
+    let selected = items.filter(item => item.getAttribute('aria-selected') === 'true');
+    function highlight(item) {
+      if (active) active.removeAttribute('data-active');
+      active = item || null;
+      if (active) {
+        active.setAttribute('data-active', '');
+        input.setAttribute('aria-activedescendant', active.id);
+        list.scrollTop = Math.max(0, active.offsetTop - visible()[0].offsetTop - 44);
+      } else input.removeAttribute('aria-activedescendant');
+    }
+    function visible() { return items.filter(item => !item.hidden); }
+    function filter() {
+      const query = input.value.trim().toLowerCase();
+      for (const item of items) item.hidden = !item.textContent.toLowerCase().includes(query);
+      const matches = visible();
+      list.hidden = !matches.length;
+      input.setAttribute('aria-expanded', String(!list.hidden));
+      highlight(query ? matches[0] : null);
+      status.textContent = matches.length ? matches.length + ' 个选项 · 按方向键选择，回车确认' : '没有匹配的标签，请更换关键词。';
+    }
+    function close() {
+      list.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      input.value = '';
+      highlight(null);
+      status.textContent = '已选 ' + selected.length + ' 项 · 点击标签移除';
+    }
+    function tags() {
+      for (const tag of field.querySelectorAll('button[data-tag]')) tag.remove();
+      for (const item of selected) {
+        const tag = document.createElement('button');
+        tag.type = 'button';
+        tag.dataset.tag = '';
+        tag.textContent = item.textContent + '  ×';
+        tag.setAttribute('aria-label', '移除' + item.textContent);
+        tag.addEventListener("mousedown", event => event.preventDefault());
+        tag.addEventListener('click', () => choose(item));
+        input.before(tag);
+      }
+    }
+    function choose(item) {
+      if (selected.includes(item)) selected = selected.filter(node => node !== item);
+      else selected.push(item);
+      item.setAttribute('aria-selected', String(selected.includes(item)));
+      input.focus();
+      tags();
+      close();
+    }
+    items.forEach((item, i) => {
+      item.id = list.id + '-' + i;
+      item.addEventListener('mousedown', event => event.preventDefault());
+      item.addEventListener('click', () => choose(item));
+    });
+    input.addEventListener('click', filter);
+    input.addEventListener('input', filter);
+    input.addEventListener('keydown', event => {
+      if (event.isComposing) return;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (list.hidden) filter();
+        const matches = visible();
+        if (!matches.length) return;
+        const step = event.key === 'ArrowDown' ? 1 : -1;
+        const i = active ? matches.indexOf(active) : step > 0 ? -1 : 0;
+        highlight(matches[(i + step + matches.length) % matches.length]);
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (active) choose(active);
+        else if (list.hidden) filter();
+      } else if (event.key === 'Escape') {
+        if (!list.hidden || input.value) event.stopPropagation();
+        close();
+      } else if (event.key === 'Backspace' && !input.value && selected.length) {
+        event.preventDefault();
+        choose(selected[selected.length - 1]);
+      }
+    });
+    toggle.addEventListener("mousedown", event => event.preventDefault());
+    toggle.addEventListener('click', () => {
+      input.focus();
+      if (list.hidden) filter();
+      else close();
+    });
+    widget.addEventListener('focusout', event => {
+      if (!widget.contains(event.relatedTarget)) close();
+    });
+    tags();
+    close();
+  });
+})();
+
+(() => {
+  for (const panel of document.querySelectorAll(".ui-web-command")) {
+    const dialog = panel.querySelector("dialog");
+    const input = dialog.querySelector("input");
+    const actions = [...dialog.querySelectorAll("div button")];
+    let favorite = false, mode = "编辑模式";
+    const available = () => actions.filter(b=>!b.hidden);
+    input.oninput = () => {
+      actions.forEach(b=>b.hidden=!b.textContent.includes(input.value.trim()));
+      dialog.querySelector(".ui-hint").hidden=available().length>0;
+    };
+    panel.querySelector("button").onclick=()=>{
+      input.value="";
+      input.oninput();
+      dialog.showModal();
+    };
+    dialog.querySelector("[data-close]").onclick=()=>dialog.close();
+    dialog.onkeydown = event => {
+      const choices = available();
+      if (!choices.length || event.target.hasAttribute("data-close")) return;
+      if (event.key==="Enter" && event.target===input) {
+        event.preventDefault();
+        choices[0].click();
+      } else if (["ArrowDown","ArrowUp"].includes(event.key)) {
+        event.preventDefault();
+        const current=choices.indexOf(event.target);
+        const next=current+(event.key==="ArrowDown"?1:-1);
+        (next<0 || next>=choices.length ? input : choices[next]).focus();
+      }
+    };
+    actions.forEach((action,i)=>action.onclick=()=>{
+      if (!i) favorite=!favorite;
+      else mode=i===1?"阅读模式":"编辑模式";
+      panel.querySelector("output").textContent="草稿 01 · "+(favorite?"已收藏":"未收藏")+" · "+mode;
+      dialog.close();
+    });
+  }
+  for (const wrap of document.querySelectorAll(".ui-web-menu")) {
+    const trigger=wrap.querySelector("button"), menu=wrap.querySelector("[role=menu]");
+    const items=[...menu.children], state=[false,false];
+    function show(on, index=0) {
+      menu.hidden=!on;
+      trigger.setAttribute("aria-expanded",String(on));
+      if (on) items[index].focus();
+    }
+    trigger.onclick=()=>show(menu.hidden);
+    wrap.oncontextmenu=e=>{e.preventDefault();show(true);};
+    trigger.onkeydown=e=>{
+      if (!["ArrowDown","ArrowUp"].includes(e.key)) return;
+      e.preventDefault(); show(true,e.key==="ArrowDown"?0:items.length-1);
+    };
+    wrap.onfocusout=e=>{if(!wrap.contains(e.relatedTarget)) show(false);};
+    menu.onkeydown=e=>{
+      const i=items.indexOf(e.target);
+      const keys={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:items.length-1};
+      if (e.key==="Escape") { show(false); trigger.focus(); }
+      if (!(e.key in keys)) return;
+      e.preventDefault();
+      items[(keys[e.key]+items.length)%items.length].focus();
+    };
+    items.forEach((item,i)=>item.onclick=()=>{
+      state[i]=!state[i];
+      item.textContent=(state[i]?"取消":"")+(i?"归档":"收藏");
+      wrap.querySelector("output").textContent=(state[0]?"已收藏":"未收藏")+" · "+(state[1]?"已归档":"未归档");
+      show(false);
+      trigger.focus();
+    });
+  }
+  for (const form of document.querySelectorAll(".ui-web-range")) {
+    const {start,end}=form.elements;
+    const days=[1,4,11,16,19,28].map(day=>Date.UTC(2025,5,day));
+    start.oninput=end.oninput=form.onreset=()=>end.setCustomValidity("");
+    form.onsubmit=event=>{
+      event.preventDefault();
+      const from=start.valueAsNumber,to=end.valueAsNumber;
+      if (to<from) {
+        end.setCustomValidity("结束日期不能早于开始日期");
+        end.reportValidity();
+        return;
+      }
+      const count=days.filter(t=>t>=from && t<=to).length;
+      form.querySelector("output").textContent="模拟数据 · "+((to-from)/86400000+1)+" 天内共 "+count+" 张工单";
+    };
+  }
 })();
 </script>
 </body>

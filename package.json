@@ -1,0 +1,36 @@
+{
+  "name": "ai-ui-guidelines",
+  "version": "1.1.0",
+  "description": "面向 AI 的 Web 视觉规范、HTML 组件及设计变量，包含深浅主题与交互示例。",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qascw159/ai-ui-guidelines.git"
+  },
+  "main": "./index.cjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.cjs"
+    },
+    "./styles/*": "./styles/*",
+    "./ui.json": "./ui.json",
+    "./preview.html": "./preview.html",
+    "./AGENTS.md": "./AGENTS.md",
+    "./DESIGN.md": "./DESIGN.md",
+    "./llms.txt": "./llms.txt",
+    "./README.md": "./README.md",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.cjs",
+    "index.d.ts",
+    "ui.json",
+    "styles/",
+    "preview.html",
+    "AGENTS.md",
+    "DESIGN.md",
+    "llms.txt",
+    "README.md"
+  ]
+}

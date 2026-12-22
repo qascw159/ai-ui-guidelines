@@ -36,10 +36,11 @@ async function copy(text) {
   }
 }
 $("#copy-source").onclick = () => copy($("#source-dialog code").textContent);
+$("#install").onclick = () => copy($("#install-command").textContent);
 $("#prompt").onclick = () => copy($("#prompt-text").textContent.trim());
 
 const labels = { type: "Typography", market: "Market", segment: "Segmented Control", bars: "Bar Chart", allocation: "Donut Chart", numeric: "Numbers", code: "Code Block", rank: "Bar Ranking", trend: "Area Chart", modal: "Dialog", sheet: "Action Sheet", heatmap: "Heatmap", candlestick: "Candlestick", avatars: "Avatar Group" };
-const categories = ["全部", "基础", "表单", "排版", "图表", "金融", "布局", "导航", "反馈"];
+const categories = ["全部", "Web", "基础", "表单", "排版", "图表", "金融", "布局", "导航", "反馈"];
 const search = $("#search");
 let currentCategory = "全部";
 
@@ -51,7 +52,7 @@ for (const article of articles) {
   const heading = document.createElement("h2");
   heading.textContent = info.name;
   const label = document.createElement("small");
-  label.textContent = labels[info.id] || info.id[0].toUpperCase() + info.id.slice(1);
+  label.textContent = info.label || labels[info.id] || info.id[0].toUpperCase() + info.id.slice(1);
   const button = document.createElement("button");
   button.className = "icon-btn source";
   button.type = "button";
@@ -60,7 +61,7 @@ for (const article of articles) {
   button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#code"/></svg>';
   button.onclick = () => showCode(info.name + " · " + info.id, html, info.usage + "  状态 · " + info.states.join(" / "));
   article.dataset.category = info.category;
-  article.dataset.search = [info.name, info.category, info.id, label.textContent].join(" ").toLowerCase();
+  article.dataset.search = [info.name, info.category, info.id, article.hasAttribute("data-research") ? "科研绘图" : "", label.textContent].join(" ").toLowerCase();
   heading.append(label, button);
   article.prepend(heading);
 }
@@ -68,7 +69,9 @@ for (const article of articles) {
 function filter() {
   const query = search.value.toLowerCase().replace(/\s/g, "");
   for (const article of articles) {
-    const match = currentCategory === "全部" || currentCategory === article.dataset.category;
+    const match = (currentCategory === "全部" || currentCategory === article.dataset.category)
+      && (location.hash !== "#research" || article.hasAttribute("data-research"))
+      && (location.hash !== "#web" || article.dataset.category === "Web");
     article.hidden = !(match && article.dataset.search.replace(/\s/g, "").includes(query));
   }
   const count = articles.filter(article => !article.hidden).length;
@@ -157,8 +160,16 @@ theme.onclick = () => {
 function navigate() {
   const panels = new Map([["#library", "components"], ["#variables", "tokens"], ["#rules", "guide"]]);
   if (location.hash === "#top") { window.scrollTo(0,0); return; }
-  const route = panels.has(location.hash) ? location.hash : "#library";
+  const section = ["#web", "#research"].includes(location.hash);
+  const route = section || panels.has(location.hash) ? location.hash : "#library";
+  root.dataset.view = route.slice(1);
+  $("#filters").hidden = section;
+  search.value = "";
+  currentCategory = "全部";
+  filter();
   const titles = {
+    "#research": ["科研绘图", "12 种统计图表，可查看原始数据并下载矢量图。"],
+    "#web": ["桌面 Web 组件", "体验工作区、数据表格与键盘操作。"],
     "#library": ["界面组件库", "以 Apple 设计原则为基础，提供 " + articles.length + " 个可复用组件。"],
     "#variables": ["设计规范", "统一配色、文字层级、间距和交互反馈。"],
     "#rules": ["AI 接入", "把视觉规范、组件代码和验收要求交给 AI。"]
@@ -170,7 +181,7 @@ function navigate() {
     if (link.hash === route) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  for (const [key, id] of panels) document.getElementById(id).hidden = route !== key;
+  for (const [key, id] of panels) document.getElementById(id).hidden = (section ? "#library" : route) !== key;
 }
 $("footer a").onclick = event => {event.preventDefault(); window.scrollTo(0,0); $(".brand").focus();};
 window.addEventListener("hashchange", navigate);

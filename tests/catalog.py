@@ -1,5 +1,6 @@
 """用 Chromium 同时验证源码预览和离线单文件预览。可从任意目录运行。"""
 import json
+import xml.etree.ElementTree as ET
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -10,14 +11,21 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 CARDS = "article[data-id]"
-COMPONENTS = json.loads((ROOT / "ui.json").read_text(encoding="utf-8"))["components"]
+KIT = json.loads((ROOT / "ui.json").read_text(encoding="utf-8"))
+COMPONENTS = KIT["components"]
+RESEARCH_IDS = {item["id"] for item in COMPONENTS if "ui-figure" in item["html"]}
+WEB_IDS = {item["id"] for item in COMPONENTS if item["category"] == "Web"}
+WIDTHS = (360, 768, 1440)
 
 
 def route(page, name):
-    link = page.locator(f'header nav a[href="#{name}"]')
-    link.click()
+    if name == "research":
+        page.goto(page.url.split("#")[0] + "#research")
+    else:
+        page.locator(f'header nav a[href="#{name}"]').click()
     page.wait_for_function("name => location.hash === '#' + name", arg=name)
-    panel = {"rules": "#guide", "library": "#components", "variables": "#tokens"}[name]
+    expect(page.locator(f'header nav a[href="#{name}"]')).to_have_attribute("aria-current", "page")
+    panel = {"rules": "#guide", "variables": "#tokens"}.get(name, "#components")
     expect(page.locator(panel)).to_be_visible()
 
 
@@ -26,16 +34,17 @@ def check_clipboard(page, expected):
 
 
 def check_layout(page):
-    for width in (360, 768, 1440):
+    counts = {"variables": 0, "rules": 0, "research": 12, "web": 12, "library": len(COMPONENTS)}
+    for width in WIDTHS:
         page.set_viewport_size({"width": width, "height": 900})
         for theme in ("light", "dark"):
             current = page.locator("html").get_attribute("data-theme") or "light"
             if current != theme:
                 page.locator("#theme").click()
                 expect(page.locator("html")).to_have_attribute("data-theme", theme)
-            for name in ("variables", "rules", "library"):
+            for name, count in counts.items():
                 route(page, name)
-                expect(page.locator(CARDS + ":visible")).to_have_count(54 if name == "library" else 0)
+                expect(page.locator(CARDS + ":visible")).to_have_count(count)
                 overflow = page.evaluate("document.documentElement.scrollWidth - innerWidth")
                 assert overflow <= 0, (page.url, width, theme, overflow)
     page.locator("#theme").click()
@@ -57,14 +66,14 @@ def check_catalog(page):
     expect(page.locator("#empty")).to_be_visible()
     page.locator("#empty button").click()
     expect(search).to_have_value("")
-    expect(cards).to_have_count(54)
+    expect(cards).to_have_count(len(COMPONENTS))
     search.fill("瀑布流")
     expect(cards).to_have_count(1)
     expect(cards).to_have_attribute("data-id", "masonry")
     search.fill("")
-    expect(cards).to_have_count(54)
+    expect(cards).to_have_count(len(COMPONENTS))
 
-    source = cards.first.locator(".source")
+    source = page.locator('article[data-id="button"] .source')
     source.click()
     dialog = page.locator("#source-dialog")
     expect(dialog).to_be_visible()
@@ -81,6 +90,174 @@ def check_catalog(page):
     assert "ui.json" in prompt and "DESIGN.md" in prompt
     check_clipboard(page, prompt)
     route(page, "library")
+
+
+def check_figures(page, export=False):
+    figures = page.locator(".ui-figure:visible")
+    expect(figures).to_have_count(12)
+    ids = figures.evaluate_all("items => items.map(el => el.closest('[data-id]').dataset.id)")
+    assert set(ids) == RESEARCH_IDS, ids
+    for figure in figures.all():
+        svg = figure.locator('svg[role="img"]')
+        expect(svg).to_be_visible()
+        assert svg.locator("path, rect, circle, line, polyline, polygon").count() > 0
+        details = figure.locator("details")
+        summary = details.locator("summary")
+        if details.get_attribute("open") is None:
+            summary.click()
+        expect(details.locator("table tbody tr").first).to_be_visible()
+        summary.click()
+        expect(details.locator("table tbody")).to_be_hidden()
+        if export:
+            with page.expect_download() as event:
+                figure.locator("button[data-export]").click()
+            download = event.value
+            assert download.suggested_filename.lower().endswith(".svg")
+            # 既检查下载操作，也确保导出的是能独立打开的矢量图。
+            root = ET.parse(download.path()).getroot()
+            assert root.tag == "{http://www.w3.org/2000/svg}svg" and len(root) > 0
+
+
+def check_research(page):
+    route(page, "research")
+    visible = page.locator(CARDS + ":visible")
+    expect(visible).to_have_count(12)
+    assert set(visible.evaluate_all("items => items.map(el => el.dataset.id)")) == RESEARCH_IDS
+    check_figures(page, export=True)
+
+
+def check_web_workspace(page):
+    workspace = page.locator(".ui-web-workspace")
+    toggle = workspace.locator(".ui-web-topline button")
+    toggle.click()
+    expect(workspace.locator("aside")).to_be_hidden()
+    toggle.click()
+    workspace.locator("[data-scope=mine]").click()
+    expect(workspace.locator("tbody tr:visible")).to_have_count(2)
+    expect(workspace.locator("dd").first).to_have_text("2")
+
+    board = page.locator(".ui-web-kanban")
+    board.locator('button[data-step="1"]').first.click()
+    expect(board.locator("strong span")).to_have_text(["1", "3", "1"])
+
+    split = page.locator(".ui-web-split")
+    handle = split.get_by_role("separator")
+    inbox = split.get_by_role("group", name="收件箱")
+    original = inbox.bounding_box()["width"]
+    split.get_by_label("调宽列表").click()
+    expect(handle).to_have_attribute("aria-valuenow","36")
+    split.get_by_label("调窄列表").click()
+    expect(handle).to_have_attribute("aria-valuenow","34")
+    handle.press("End")
+    expect(handle).to_have_attribute("aria-valuenow", handle.get_attribute("aria-valuemax"))
+    assert inbox.bounding_box()["width"] > original
+    handle.press("Home")
+    assert inbox.bounding_box()["width"] < original
+    inbox.locator("button").last.click()
+    expect(split.locator("strong:visible")).to_have_text("周五分享会")
+
+
+def check_web_data(page):
+    table = page.locator(".ui-web-table")
+    rows = table.locator("tbody tr:visible")
+    expect(rows).to_have_count(5)
+    for direction in ("ascending", "descending"):
+        table.locator("[data-sort=progress]").click()
+        expect(table.locator("th[aria-sort]")).to_have_attribute("aria-sort", direction)
+        values = rows.locator("progress").evaluate_all("els => els.map(el => el.value)")
+        assert values == sorted(values, reverse=direction == "descending")
+    table.locator("thead input").check()
+    table.locator("[data-next]").click()
+    rows.first.locator("input").check()
+    table.locator("[data-batch]").click()
+    expect(table.locator("output")).to_contain_text("已处理 6 项")
+    table.locator("[data-reset]").click()
+    table.get_by_role("searchbox").fill("林越")
+    expect(rows).to_have_count(2)
+    table.locator("select").select_option(label="已完成")
+    expect(rows).to_have_count(0)
+    table.locator("[data-clear]").click()
+    expect(rows).to_have_count(5)
+
+    tree = page.locator(".ui-web-tree")
+    tree.get_by_role("treeitem", name="图标集.svg").press("ArrowLeft")
+    expect(tree.locator("strong")).to_have_text("基础资源")
+    page.keyboard.press("ArrowLeft")
+    page.keyboard.press("ArrowDown")
+    page.keyboard.press("ArrowRight")
+    page.keyboard.press("ArrowRight")
+    expect(tree.locator("strong")).to_have_text("品牌手册.pdf")
+
+    transfer = page.locator(".ui-web-transfer")
+    transfer.locator("[data-add]").click()
+    expect(transfer.locator("output")).to_have_text(["3 项", "3 项"])
+    transfer.get_by_label("全选已选字段").check()
+    transfer.locator("[data-remove]").click()
+    expect(transfer.locator("output")).to_have_text(["6 项", "0 项"])
+
+
+def check_web_tools(page):
+    command = page.locator(".ui-web-command")
+    command.locator("[aria-haspopup]").click()
+    query = command.get_by_role("searchbox")
+    query.fill("阅读模式")
+    query.press("Enter")
+    expect(command.locator("output")).to_contain_text("阅读模式")
+
+    menu = page.locator(".ui-web-menu")
+    trigger = menu.locator("[aria-haspopup=menu]")
+    trigger.press("ArrowDown")
+    expect(menu.get_by_role("menuitem").first).to_be_focused()
+    page.keyboard.press("End")
+    expect(menu.get_by_role("menuitem").last).to_be_focused()
+    page.keyboard.press("Escape")
+    expect(trigger).to_be_focused()
+    expect(menu.locator("[role=menu]")).to_be_hidden()
+
+    dates = page.locator(".ui-web-range")
+    end = dates.locator("[name=end]")
+    end.fill("2025-05-30")
+    dates.locator("[type=submit]").click()
+    assert not end.evaluate("el => el.validity.valid")
+    end.fill("2025-06-04")
+    dates.locator("[type=submit]").click()
+    expect(dates.locator("output")).to_contain_text("4 天内共 2 张工单")
+
+
+def check_web_forms(page):
+    upload = page.locator(".ui-web-upload")
+    upload.locator("input").set_input_files({"name": "demo.txt", "mimeType": "text/plain", "buffer": b"demo"})
+    expect(upload.locator("li")).to_contain_text("demo.txt")
+    upload.locator("li button").click()
+    expect(upload.locator("li")).to_have_count(0)
+
+    drawer = page.locator(".ui-web-drawer")
+    opener = drawer.locator("[aria-haspopup]")
+    opener.click()
+    drawer.locator("dialog input").fill("评审工作区")
+    drawer.locator("[type=submit]").click()
+    expect(drawer.locator("span strong")).to_have_text("评审工作区")
+    expect(opener).to_be_focused()
+
+    combo = page.locator(".ui-web-combobox")
+    search = combo.get_by_role("combobox")
+    search.fill("用户研究")
+    search.press("Enter")
+    expect(combo.locator("[data-tag]")).to_have_count(3)
+    search.press("Backspace")
+    expect(combo.locator("[data-tag]")).to_have_count(2)
+
+
+def check_web(page):
+    route(page, "web")
+    expect(page.locator(CARDS + ":visible")).to_have_count(12)
+    cards = page.locator("#components article[data-web]:visible")
+    expect(cards).to_have_count(12)
+    assert set(cards.evaluate_all("els => els.map(el => el.dataset.id)")) == WEB_IDS
+    check_web_workspace(page)
+    check_web_data(page)
+    check_web_tools(page)
+    check_web_forms(page)
 
 
 def check_finance(page):
@@ -170,11 +347,13 @@ def check_page(browser, url):
     page.on("requestfailed", lambda request: errors.append(request.url))
     try:
         page.goto(url)
-        expect(page.locator(CARDS)).to_have_count(54)
+        expect(page.locator(CARDS)).to_have_count(len(COMPONENTS))
         check_layout(page)
         check_catalog(page)
         check_finance(page)
         check_samples(page)
+        check_web(page)
+        check_research(page)
         assert not errors, errors
         print(f"{url} 通过")
     finally:
@@ -183,7 +362,7 @@ def check_page(browser, url):
 
 def check_bundle(browser):
     """只用发布的 JSON 建立页面，无需组件目录及外部样式。"""
-    kit = json.loads((ROOT / "ui.json").read_text(encoding="utf-8"))
+    kit = KIT
     assert set(kit["guidelines"]) == {"DESIGN.md", "AGENTS.md"}
     css = "\n".join(kit["styles"][name] for name in ("tokens.css", "components.css"))
     samples = "".join(
@@ -195,8 +374,9 @@ def check_bundle(browser):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_content(f'<!doctype html><html lang="zh-CN"><style>{css}</style>'
                      f'<body class="ui-stack">{samples}<script>{kit["javascript"]}</script></body></html>')
-    expect(page.locator("section[data-id]")).to_have_count(54)
+    expect(page.locator("section[data-id]")).to_have_count(len(COMPONENTS))
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    check_figures(page)
     expect(page.locator(".ui-plot svg line")).to_have_count(15)
     expect(page.locator(".ui-segment button").first).to_have_css("min-height", "44px")
     page.locator(".ui-segment button").last.click()
@@ -211,6 +391,8 @@ def check_bundle(browser):
 
 
 def main():
+    assert len(RESEARCH_IDS) == 12, RESEARCH_IDS
+    assert len(WEB_IDS) == 12, WEB_IDS
     handler = partial(SimpleHTTPRequestHandler, directory=str(ROOT))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as runner:
         Thread(target=server.serve_forever, daemon=True).start()
