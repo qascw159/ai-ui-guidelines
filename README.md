@@ -1,6 +1,6 @@
 # AI UI Guidelines
 
-一套面向 AI 编程助手和前端开发者的中文 Web 视觉规范。**9 类、78 个组件**，包含可复制的 HTML、深浅主题、交互示例和机器可读的设计变量。以 [Apple 人机界面指南](https://developer.apple.com/design/human-interface-guidelines/) 为主要参考，针对网页独立实现。
+一套面向 AI 编程助手和前端开发者的中文 Web 视觉规范。**9 类、80 个组件**，包含可复制的 HTML、深浅主题、交互示例和机器可读的设计变量。以 [Apple 人机界面指南](https://developer.apple.com/design/human-interface-guidelines/) 为主要参考，针对网页独立实现。
 
 [下载离线预览](https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/preview.html) · [下载 AI 组件包](https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/ui.json) · [下载完整 ZIP](https://github.com/qascw159/ai-ui-guidelines/archive/refs/heads/main.zip)
 
@@ -12,7 +12,7 @@
 
 | 分类 | 数量 | 示例 |
 | --- | ---: | --- |
-| 桌面 Web | 12 | 工作区、数据表格、可调分栏、看板、文件树、穿梭框、上传、抽屉、多选、日期区间、命令面板、操作菜单 |
+| 桌面 Web | 14 | 产品首屏、专题导读、工作区、数据表格、可调分栏、看板、文件树、穿梭框、上传、抽屉、多选、日期区间、命令面板、操作菜单 |
 | 基础 | 6 | 按钮、状态标签、头像组、分段控制器 |
 | 表单 | 12 | 开关、输入框、滑块、步进器、日期选择、星级评分 |
 | 排版 | 6 | 文字层级、数字排版、文章摘要、文本省略、代码块 |
@@ -26,9 +26,15 @@
 
 ## 桌面 Web
 
-打开 `preview.html#web`。试试收起工作区侧栏、跨页勾选并批量处理项目，或用方向键调整邮件列表的宽度。上传只显示本地文件名与大小，不会发往服务器。设计取舍与来源见 [桌面 Web](DESIGN.md#桌面-web) 和 [官方资料](DESIGN.md#官方资料与采用范围)。
+打开 `preview.html#web`，按场景筛选 14 个组件。切换场景后可直接收藏当前地址，例如 `#web/showcase`、`#web/workspace`、`#web/data` 和 `#web/forms`。
 
-![桌面 Web 组件](demo/web.png)
+官网展示参考 [Apple 中国 Mac 页面](https://www.apple.com.cn/mac/) 的产品层级和 [Google Design](https://design.google/) 的图文编排。试试打开耳机技术规格、阅读海岸专题，或在「工作区」里搜索编辑项目、用方向键调整邮件分栏。
+
+产品图与海岸图是为示例生成的素材，产品和文章均为虚构。图片已内嵌到 `preview.html` 和 `ui.json`，复制 `index.html` 源码片段时请同时复制对应的 `demo/*.webp` 或换成自己的图片。上传只显示本地文件名与大小，不会发往服务器。设计取舍与来源见 [桌面 Web](DESIGN.md#桌面-web) 和 [官方资料](DESIGN.md#官方资料与采用范围)。
+
+![官网产品展示](demo/web.png)
+
+![工作区与邮件分栏](demo/workspace.png)
 
 ## 科研绘图
 
@@ -65,7 +71,7 @@ npm install https://codeload.github.com/qascw159/ai-ui-guidelines/tar.gz/main --
 ```js
 import { getComponent, components, tokens, styles } from "ai-ui-guidelines";
 
-console.log(components.map(({ id, name }) => [id, name]));
+console.log(components.map(({ id, name, group }) => [id, name, group]));
 console.log(getComponent("button")?.html);
 console.log(tokens.light["--ui-primary"], styles["tokens.css"]);
 ```

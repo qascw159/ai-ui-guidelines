@@ -15,6 +15,7 @@ KIT = json.loads((ROOT / "ui.json").read_text(encoding="utf-8"))
 COMPONENTS = KIT["components"]
 RESEARCH_IDS = {item["id"] for item in COMPONENTS if "ui-figure" in item["html"]}
 WEB_IDS = {item["id"] for item in COMPONENTS if item["category"] == "Web"}
+SHOWCASE_IDS = {"web-product", "web-editorial"}
 WIDTHS = (360, 768, 1440)
 
 
@@ -34,7 +35,7 @@ def check_clipboard(page, expected):
 
 
 def check_layout(page):
-    counts = {"variables": 0, "rules": 0, "research": 12, "web": 12, "library": len(COMPONENTS)}
+    counts = {"variables": 0, "rules": 0, "research": 12, "web": len(WEB_IDS), "library": len(COMPONENTS)}
     for width in WIDTHS:
         page.set_viewport_size({"width": width, "height": 900})
         for theme in ("light", "dark"):
@@ -126,6 +127,67 @@ def check_research(page):
     check_figures(page, export=True)
 
 
+def check_web_showcase(page, *, embedded):
+    for component_id in sorted(SHOWCASE_IDS):
+        sample = page.locator(f".ui-{component_id}")
+        image = sample.locator("img").first
+        image.scroll_into_view_if_needed()
+        expect(image).to_be_visible()
+        image.evaluate("img => img.decode()")
+        assert image.evaluate("img => img.naturalWidth > 0 && img.naturalHeight > 0"), component_id
+        if embedded:
+            assert image.evaluate("img => img.currentSrc.startsWith('data:image/webp;base64,')"), component_id
+
+        opener = sample.locator("button[aria-haspopup=dialog]")
+        dialog = sample.locator("dialog")
+        opener.press("Enter")
+        expect(dialog).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(dialog).to_be_hidden()
+        expect(opener).to_be_focused()
+        opener.click()
+        expect(dialog).to_be_visible()
+        dialog.locator("form[method=dialog] button").first.click()
+        expect(dialog).to_be_hidden()
+        expect(opener).to_be_focused()
+
+
+def check_web_filters(page):
+    cards = page.locator(CARDS + ":visible")
+    filters = page.locator("#web-filters")
+    groups = {"工作区": "workspace", "数据管理": "data", "表单与操作": "forms"}
+    expect(filters.locator("button[data-group]")).to_have_count(len(groups) + 2)
+    seen = set()
+    for group in groups:
+        filters.locator(f'button[data-group="{group}"]').click()
+        assert page.url.endswith("#web/" + groups[group])
+        ids = set(cards.evaluate_all("cards => cards.map(card => card.dataset.id)"))
+        assert ids and not seen.intersection(ids), (group, ids)
+        seen.update(ids)
+    assert seen == WEB_IDS - SHOWCASE_IDS, seen
+
+    # 在「官网展示」内搜索，清空输入保留分组，清除筛选则回到全部 Web 组件。
+    filters.locator('button[data-group="官网展示"]').click()
+    assert page.url.endswith("#web/showcase")
+    page.reload()
+    expect(filters.locator('[data-group="官网展示"]')).to_have_attribute("aria-pressed", "true")
+    assert set(cards.evaluate_all("cards => cards.map(card => card.dataset.id)")) == SHOWCASE_IDS
+    search = page.locator("#search")
+    search.fill("web-product")
+    expect(cards).to_have_count(1)
+    expect(cards).to_have_attribute("data-id", "web-product")
+    search.fill("")
+    expect(cards).to_have_count(len(SHOWCASE_IDS))
+    search.fill("web-table")
+    expect(cards).to_have_count(0)
+    expect(page.locator("#empty")).to_be_visible()
+    page.locator("#empty button").click()
+    expect(search).to_have_value("")
+    expect(filters.locator('button[data-group="全部"]')).to_be_visible()
+    expect(cards).to_have_count(len(WEB_IDS))
+    assert page.url.endswith("#web")
+
+
 def check_web_workspace(page):
     workspace = page.locator(".ui-web-workspace")
     toggle = workspace.locator(".ui-web-topline button")
@@ -135,6 +197,11 @@ def check_web_workspace(page):
     workspace.locator("[data-scope=mine]").click()
     expect(workspace.locator("tbody tr:visible")).to_have_count(2)
     expect(workspace.locator("dd").first).to_have_text("2")
+    star = workspace.locator('tbody tr:visible button[aria-pressed="false"]').first
+    star.click()
+    expect(workspace.locator('tbody tr:visible button[aria-pressed="true"] svg')).to_have_count(2)
+    workspace.locator("[data-scope=star]").click()
+    expect(workspace.locator("tbody tr:visible")).to_have_count(3)
 
     board = page.locator(".ui-web-kanban")
     board.locator('button[data-step="1"]').first.click()
@@ -250,10 +317,21 @@ def check_web_forms(page):
 
 def check_web(page):
     route(page, "web")
-    expect(page.locator(CARDS + ":visible")).to_have_count(12)
+    expect(page.locator(CARDS + ":visible")).to_have_count(len(WEB_IDS))
     cards = page.locator("#components article[data-web]:visible")
-    expect(cards).to_have_count(12)
+    expect(cards).to_have_count(len(WEB_IDS))
     assert set(cards.evaluate_all("els => els.map(el => el.dataset.id)")) == WEB_IDS
+    check_web_filters(page)
+    check_web_showcase(page, embedded=page.url.split("#")[0].endswith("/preview.html"))
+    if page.url.split("#")[0].endswith("/preview.html"):
+        page.locator('article[data-id="web-product"] .source').click()
+        code = page.locator("#source-dialog code").text_content()
+        assert "base64,…" in code
+        page.locator("#copy-source").click()
+        expect(page.locator("#source-dialog [role=status]")).to_have_text("已复制")
+        assert page.evaluate("""async () => (await navigator.clipboard.readText())
+            .includes(document.querySelector('.ui-web-product img').src)""")
+        page.keyboard.press("Escape")
     check_web_workspace(page)
     check_web_data(page)
     check_web_tools(page)
@@ -376,6 +454,7 @@ def check_bundle(browser):
                      f'<body class="ui-stack">{samples}<script>{kit["javascript"]}</script></body></html>')
     expect(page.locator("section[data-id]")).to_have_count(len(COMPONENTS))
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    check_web_showcase(page, embedded=True)
     check_figures(page)
     expect(page.locator(".ui-plot svg line")).to_have_count(15)
     expect(page.locator(".ui-segment button").first).to_have_css("min-height", "44px")
@@ -392,7 +471,7 @@ def check_bundle(browser):
 
 def main():
     assert len(RESEARCH_IDS) == 12, RESEARCH_IDS
-    assert len(WEB_IDS) == 12, WEB_IDS
+    assert len(WEB_IDS) == 14, WEB_IDS
     handler = partial(SimpleHTTPRequestHandler, directory=str(ROOT))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as runner:
         Thread(target=server.serve_forever, daemon=True).start()

@@ -1,6 +1,6 @@
 {
   "name": "ai-ui-guidelines",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "面向 AI 的 Web 视觉规范、HTML 组件及设计变量，包含深浅主题与交互示例。",
   "repository": {
     "type": "git",

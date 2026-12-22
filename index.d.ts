@@ -2,6 +2,8 @@ export interface Component {
   readonly id: string;
   readonly name: string;
   readonly category: string;
+  readonly group?: string;
+  readonly label?: string;
   readonly usage: string;
   readonly states: readonly string[];
   readonly html: string;

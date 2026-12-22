@@ -87,6 +87,12 @@
       });
     };
   });
+  setup(".ui-web-product, .ui-web-editorial", section => {
+    const dialog = section.querySelector("dialog");
+    const open = section.querySelector('[aria-haspopup="dialog"]');
+    open.addEventListener("click", () => dialog.showModal());
+    dialog.addEventListener("close", () => open.focus({ preventScroll: true }));
+  });
   setup("[data-open]", button => {
     const popup = button.nextElementSibling;
     button.onclick = () => { popup.returnValue = ""; popup.showModal(); };
@@ -632,7 +638,7 @@
       star.addEventListener("click", () => {
         const active = star.getAttribute("aria-pressed") === "false";
         star.setAttribute("aria-pressed", String(active));
-        star.textContent = active ? "★" : "☆";
+        if (!star.querySelector("svg")) star.textContent = active ? "★" : "☆";
         filter();
         if (row.hidden) search.focus();
       });
@@ -841,6 +847,9 @@
       });
       const path = [];
       for (let current = item; current; current = parent(current)) path.unshift(current.firstElementChild.textContent);
+      const icon = item.firstElementChild.querySelector("svg");
+      const preview = view.querySelector("[aria-live] svg");
+      if (icon && preview) preview.replaceWith(icon.cloneNode(true));
       view.querySelector("strong").textContent = item.firstElementChild.textContent;
       view.querySelector("small").textContent = path.join(" / ");
       const group = item.querySelector(":scope > [role=group]");

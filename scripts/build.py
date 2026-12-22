@@ -99,13 +99,17 @@ def image_data(path):
     return f"data:image/{mime};base64,{encoded}"
 
 
-def standalone(html, files):
-    # 只嵌入渲染所需的资源，保留下载、导航等普通链接。
+def embed_images(html):
+    # 预览和组件片段使用相同的图片，保留下载、导航等普通链接。
     def inline_image(match):
         return re.sub(r"""((?:src|href)=["'])(?:\./)?(demo/[\w.-]+\.(?:svg|webp|jpe?g|png))(["'])""",
                       lambda m: m[1] + image_data(m[2]) + m[3], match[0])
 
-    html = re.sub(r"<(?:img|link)\b[^>]*>", inline_image, html)
+    return re.sub(r"<(?:img|link)\b[^>]*>", inline_image, html)
+
+
+def standalone(html, files):
+    html = embed_images(html)
     for path in STYLES:
         css = re.sub(r"""url\(\s*["']?([\w./-]+\.(?:svg|webp|jpe?g|png))["']?\s*\)""",
                      lambda m: 'url("' + image_data(Path(path).parent / m[1]) + '")', files[path])
@@ -130,7 +134,7 @@ def build():
         "version": json.loads(read("package.json"))["version"],
         "guidelines": {path: read(path) for path in ("AGENTS.md", "DESIGN.md")},
         "tokens": parse_tokens(files["styles/tokens.css"]),
-        "components": parse_components(html, files["styles/components.css"]),
+        "components": parse_components(embed_images(html), files["styles/components.css"]),
         "styles": {Path(p).name: files[p] for p in STYLES if p.startswith("styles/")},
         "javascript": files["styles/behaviors.js"],
     }

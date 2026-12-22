@@ -9,9 +9,11 @@
 - [AI 执行步骤](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/AGENTS.md) 从任务拆分到验收。
 - [页面视觉规范](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/DESIGN.md) 页面布局、交互反馈与检查清单。
 - [文字、图表与金融数据](https://github.com/qascw159/ai-ui-guidelines/blob/main/DESIGN.md#文字图表与金融数据) 图表标注摘要和单位，金融数据标明币种和比较基准。默认 data-market="cn" 红涨绿跌，data-market="global" 绿涨红跌。演示标明「模拟数据」。
-- [科研绘图](https://github.com/qascw159/ai-ui-guidelines/blob/main/DESIGN.md#科研绘图) 共 9 类 78 个组件。18 个图表中有 12 个科研绘图示例，打开本地 index.html#research 可查看模拟数据表、下载独立 SVG。
+- [科研绘图](https://github.com/qascw159/ai-ui-guidelines/blob/main/DESIGN.md#科研绘图) 共 9 类 80 个组件。18 个图表中有 12 个科研绘图示例，打开本地 index.html#research 可查看模拟数据表、下载独立 SVG。
 
-- [桌面 Web](https://github.com/qascw159/ai-ui-guidelines/blob/main/DESIGN.md#桌面-web) 使用 web- 前缀的 12 个宽屏组件，打开本地 preview.html#web。设计依据与键盘规则在 DESIGN.md。
+- [桌面 Web](https://github.com/qascw159/ai-ui-guidelines/blob/main/DESIGN.md#桌面-web) 使用 web- 前缀的 14 个组件，打开本地 preview.html#web。按 group 选择官网展示、工作区、数据管理或表单与操作。
+- 官网参考 web-product，专题导读用 web-editorial。让产品、文章或任务列表占据主要空间。避免添加无意义的渐变横幅、口号、统计卡和重复外框。工作区优先 web-workspace、web-split 和 web-table。
+- 使用 JSON 解析器先读取 id、name、group、usage 和 states，再按需提取 html。两张官网演示图内嵌在 html 中。分析时跳过 Base64 长串，渲染时保留原值或换成本地图片。
 - 通过 npm 安装可执行 `npm install https://codeload.github.com/qascw159/ai-ui-guidelines/tar.gz/main --ignore-scripts`。按 ID 访问 `require("ai-ui-guidelines").getComponent("web-table").html`。可将 main 替换为提交 SHA。
 
 ## 科研图形选择
