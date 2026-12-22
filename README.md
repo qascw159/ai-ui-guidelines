@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.en.md)　|　[贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
 
-一套供前端开发者和 AI 编程助手共同使用的 Web 设计规范，涵盖 **9 类、80 个组件**。每个组件都附有可复用的 HTML、使用说明和状态清单。
+一套供前端开发者和 AI 编程助手共同使用的前端设计规范，涵盖 **9 类、80 个组件**。每个组件都附有可复用的 HTML、使用说明和状态清单。
 
 Web design guidelines and 80 HTML components for developers and AI coding assistants, with design tokens, working examples, and an offline catalog.
 
