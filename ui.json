@@ -1,0 +1,686 @@
+{
+  "version": "1.0.0",
+  "guidelines": {
+    "AGENTS.md": "# AI 页面生成指南\n\n适用于使用本组件库创建或修改 Web 界面的任务。保留用户指定的品牌、技术栈、路由、数据接口和业务行为。未指定的视觉细节按本库实现。\n\n## 从任务到界面\n\n1. 确定使用者、核心任务、主操作和可能失败的环节。选取 [DESIGN.md](DESIGN.md) 中最接近的页面模板，先排好窄屏阅读顺序。\n2. 读取 [ui.json](ui.json) 的 `components`。按 `usage` 选组件，记录 `id`，检查 `states`，以 `html` 为起点。不要凭印象重画，也不要混用其他组件库的默认皮肤。\n3. 依次加载 [tokens.css](styles/tokens.css) 和 [components.css](styles/components.css)。交互示例在 DOM 就绪后加载 [behaviors.js](styles/behaviors.js)，或移植到框架事件中。单文件接入可直接从清单的 `styles` 和 `javascript` 字段取出同版源代码，任选一种方式。主题设在根元素上。以 CSS 决定具体样式值，使用 `--ui-*` 变量编写页面布局，保留组件的 `.ui-*` 类和语义结构。\n4. 替换示例数据并绑定真实业务事件。重复渲染时生成唯一的 DOM ID，同步更新标签、说明和控件之间的引用。检查示例依赖的图标、资源路径和脚本。演示逻辑与实际提交分开。\n   - 图表同步更新数值、单位、时间区间和文字摘要。演示数据标明「模拟数据」。\n   - 金融界面按 [文字、图表与金融数据](DESIGN.md#文字图表与金融数据) 处理精度、比较基准与涨跌色。使用等宽数字，保留正负号和币种。\n5. 对照 [index.html](index.html) 同主题、同状态下的组件，检查尺寸、排版、配色、键盘行为和状态反馈。执行 [验收清单](DESIGN.md#验收清单)。\n\n需要的组件未收录时，先组合现有组件。仍有缺口时，复用现有变量定义局部样式，在交付说明中列明新增部分。\n\n维护组件库本身时，编辑 `index.html` 中的组件片段及其元数据，再更新样式、行为与文档。运行 `python3 scripts/build.py` 生成 `ui.json` 和 `preview.html`，用 `python3 scripts/build.py --check` 检查同步情况。\n\n## 交付说明\n\n简列页面使用的组件 ID、例外及原因、实际验证的视口和主题、通过与未通过的行为。说明未验证项。若工具无法渲染页面，区分静态检查与实测结果。\n",
+    "DESIGN.md": "# Web 页面视觉规范\n\n以 [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) 为主要参考。让内容决定层级，交互贴近操作对象，系统字体与明暗配色随环境变化。这是独立的 Web 适配，以下数值和组合方式由本项目定义，未经 Apple 官方认证。\n\n辅助参考只用于补充具体场景。[Google Material 3](https://m3.material.io/) 提供交互状态的设计思路，[阿里巴巴 Ant Design](https://ant.design/) 用于梳理表单与密集数据，[抖音前端团队 Semi Design](https://semi.design/) 用于参考内容产品中的反馈方式。所有场景使用本库同一套视觉变量。\n\n## 先选页面模板\n\n| 任务 | 从上到下的阅读顺序 | 关键行为 |\n| --- | --- | --- |\n| 修改个人资料 | 页面标题 → 字段组 → 帮助或错误 → 保存更改 | 在字段旁解释错误，保留输入，保存中防止重复提交。 |\n| 查找项目 | 标题和新建操作 → 搜索与筛选 → 结果数 → 列表 | 首次为空时引导新建。搜索无结果时保留查询并提供清除筛选。 |\n| 阅读详情 | 返回 → 标题与状态 → 主要内容 → 次要信息 → 相关操作 | 返回时保留来源列表的查询与位置。危险操作与日常操作分组。 |\n| 分析行情 | 标的名称与代码 → 当前价格与涨跌 → 时间选择 → 趋势图与摘要 → 数据明细 | 价格注明币种和更新时间。切换区间时同步更新比较基准和图表说明。 |\n\n一个页面使用一个描述性主标题。每个独立任务最多突出一个主操作，使用「保存更改」「清除筛选」等动宾短语。用留白和分隔线表示分组，卡片只包裹可独立理解的内容。模态层用于必须先处理的决定，例如确认永久删除。\n\n## 从变量构建页面\n\n按顺序加载 [视觉变量](styles/tokens.css) 和 [组件样式](styles/components.css)。使用 [ui.json](ui.json) 查找 HTML 和可用状态。具体变量值、结构与样式以同一版本的代码为准。\n\n| 用途 | 变量 | 默认选择 |\n| --- | --- | --- |\n| 背景与分组 | `--ui-bg`、`--ui-surface`、`--ui-border` | 页面底色、独立表面、分隔线 |\n| 信息层级 | `--ui-text`、`--ui-muted` | 标题与正文、辅助说明 |\n| 操作 | `--ui-primary`、`--ui-on-primary` | 蓝色主操作及其前景色。链接和焦点也使用主色。 |\n| 反馈 | `--ui-success`、`--ui-danger` | 同时写出「已完成」「未能保存」等文字。 |\n| 字体 | `--ui-font` | 系统字体，保留本地语言回退与浏览器缩放 |\n| 字号 | `--ui-text-sm`、`--ui-text-base`、`--ui-text-lg`、`--ui-text-xl` | 说明 14、正文 17、分区标题 20、页面标题 34 px，按根字号 16 px 换算。 |\n| 间距 | `--ui-space-1` 到 `--ui-space-8` | 4 px 递增。标签到控件 8，同组操作 12，字段间 16，分区间 24–32 px。 |\n| 圆角 | `--ui-radius-sm`、`--ui-radius-md`、`--ui-radius-lg` | 8、12、20 px。胶囊和滑块等特殊形状继承组件样式。 |\n\n在 `<html>` 设置 `data-theme=\"light\"` 或 `data-theme=\"dark\"`。直接使用本库的语义色对，不要用反色滤镜生成深色主题。装饰和半透明背景不得干扰阅读，必要时使用不透明表面。\n\n## 响应式布局\n\n以下是普通内容页的起点。单一表单保持单列，多列用于互相独立的内容。保持 DOM 顺序与阅读顺序一致。\n\n| 视口宽度 | 每侧最小留白 | 内容布局 |\n| --- | --- | --- |\n| 小于 640 px | 16 px | 单列。操作区换行，长文本允许折行。 |\n| 640 至 959 px | 24 px | 独立内容可分两列。表单居中。 |\n| 960 px 及以上 | 32 px | 独立内容可分三列，整体居中并限制行长。 |\n\n以下布局可直接用于资料页。在 `main` 内按顺序放入标题和表单，表单内复用清单中的输入控件、反馈和按钮。\n\n```css\n.profile {\n  box-sizing: border-box;\n  max-inline-size: 38rem;\n  margin-inline: auto;\n  padding: var(--ui-space-6) var(--ui-space-4);\n  color: var(--ui-text);\n  font: 400 var(--ui-text-base)/1.5 var(--ui-font);\n}\n.profile h1 {\n  margin: 0 0 var(--ui-space-6);\n  font: 700 var(--ui-text-xl)/1.2 var(--ui-font);\n  overflow-wrap: anywhere;\n}\n@media (min-width: 640px) {\n  .profile { padding-inline: var(--ui-space-6); }\n}\n@media (min-width: 960px) {\n  .profile { padding-inline: var(--ui-space-8); }\n}\n```\n\n## 文字、图表与金融数据\n\n### 文字排版\n\n参考 [Ant Design Typography](https://ant.design/components/typography-cn/) 的标题、段落与辅助操作分工。用语义标题表示结构，字号与字重表示重点。正文行高建议 1.5–1.7，长段落每行约 30–40 个汉字。正文允许换行，列表标题确需截断时，提供键盘和触摸都能访问的展开方式。只读地址、订单号等可复制文本保留完整原值，复制后用文字反馈结果。\n\n### 图表选择\n\n参考 [Apache ECharts](https://echarts.apache.org/zh/index.html) 的图形编码和交互提示，参考 [TradingView Lightweight Charts](https://tradingview.github.io/lightweight-charts/) 的金融时间序列、价格轴和十字线。按数据问题选择表现形式。\n\n| 要回答的问题 | 选择 | 显示要求 |\n| --- | --- | --- |\n| 数值如何变化 | 折线图或面积图 | 横轴按时间排序，纵轴标单位。缺失时断开线段，说明缺口。 |\n| 哪一类更多 | 条形图或柱状图 | 数值轴从零开始，类别使用同一尺度。长标签优先横向条形图。 |\n| 各部分占多少 | 环形图或堆叠条形图 | 明确分母和时间范围，用文字列出类别与占比。总量为零时说明暂无占比。 |\n| 区间内如何交易 | K 线图与成交量 | 标明周期与时区。每根蜡烛对应同周期的开、高、低、收，成交量单独标注单位。 |\n\n图旁显示包含指标、区间、单位和关键变化的文字摘要。重要数值可以从表格或可聚焦的明细中读取，避免只能悬停查看。多序列同时使用文字标签、标记或线型区分。切换周期、筛选或系列后，标题、摘要、坐标轴和提示内容读取同一份数据。\n\n### 金融显示约定\n\n- **先说口径**。写明币种、时间、时区和比较基准。实际行情注明来源与延迟情况。演示显著标注「模拟数据」，不使用「实时」等容易误解的字样。\n- **统一精度**。数值列右对齐，使用 `font-variant-numeric: tabular-nums`。同一指标使用同一精度。金额按币种或最小报价单位格式化，变动值保留正负号。缺值显示「暂无数据」，不能按零参与计算。\n- **区分变化率与百分点**。以正数基准计算涨跌幅，公式为 `(当前价 − 基准价) ÷ 基准价 × 100%`。基准为空或为零时显示「无法计算」。利率从 2% 变为 3% 时，差值写作「+1 个百分点」。\n- **按市场切换**。本库默认 `data-market=\"cn\"` 红涨绿跌，`data-market=\"global\"` 绿涨红跌。平盘用中性色和「持平」。市场切换只调整涨跌配色，保留相同数据、方向文字和正负号。表单错误与操作成功的语义色保持不变。\n\n> 模拟数据 · 6 月 12 日收盘（北京时间）\n> 收盘价 CNY 105.00，较前一交易日收盘价 CNY 100.00 上涨 CNY +5.00（+5.00%）。\n\n## 操作与反馈\n\n- **交互目标**。链接用于跳转，按钮用于动作。可点击区域以至少 44 × 44 CSS px 为目标，小图标可扩充内边距或关联可点击的文字标签。保留可见焦点和按下反馈。触屏用户无需悬停即可发现主要功能。\n- **输入**。每个控件都有关联的可见标签。校验失败时设置 `aria-invalid=\"true\"`，用 `aria-describedby` 指向帮助和错误文本。修正后移除错误关联，保留帮助文本。\n- **异步操作**。等待期间说明正在执行的动作，防止重复提交。成功后通过 `role=\"status\"` 报告结果。失败时保留上下文，提供可执行的恢复操作。没有服务端的演示应明确说明数据不会保存。\n- **模态交互**。打开时焦点进入对话框，Tab 键在其中移动。提供清晰的取消方式，关闭后恢复焦点。不可逆操作说明具体对象和后果。\n- **动效**。用短暂过渡解释状态变化。检测到 `prefers-reduced-motion: reduce` 时关闭非必要的移动和缩放，保留明确的结果文字。\n\n## 验收清单\n\n- [ ] 按组件 ID 对照 [预览](index.html)，用相同主题、浏览器和控件状态比较字号、行高、填充、圆角、前景色与背景色。记录与规范不同的项目及原因。\n- [ ] 分别在 360、768、1440 px 检查深浅主题。长标题、空值、长单词和按钮组不遮挡，无意外整页横向滚动。放大到 200% 后仍可完成任务。\n- [ ] 普通文字对比度至少 4.5∶1，大字和必要的控件标识至少 3∶1。关闭颜色信息后仍可辨认错误与选择状态。\n- [ ] 只用键盘走通主要流程，检查焦点顺序、控件名称、触控区域和对话框焦点恢复。减少动效时仍能判断结果。\n- [ ] 覆盖适用的加载、空数据、成功、错误、重试、禁用状态。连续点击不会重复提交，出错后仍保留输入。\n- [ ] 图表的文字摘要、单位与图形对应，切换区间后数值一致。验证长标签、单个数据点、缺值、空数据和不可用的比较基准。\n- [ ] 金融界面检查上涨、下跌和持平。切换两种市场配色，验证涨跌方向、符号和小数位保持正确。确认演示标注、币种及比较区间清晰。\n"
+  },
+  "tokens": {
+    "light": {
+      "--ui-bg": "#f5f5f7",
+      "--ui-surface": "#ffffff",
+      "--ui-text": "#1d1d1f",
+      "--ui-muted": "#66666e",
+      "--ui-fill": "#ededf1",
+      "--ui-border": "#dfdfe4",
+      "--ui-control-border": "#86868e",
+      "--ui-primary": "#0066cc",
+      "--ui-on-primary": "#ffffff",
+      "--ui-tint": "#eaf3ff",
+      "--ui-danger": "#c62729",
+      "--ui-on-danger": "#ffffff",
+      "--ui-danger-bg": "#ffefee",
+      "--ui-success": "#087847",
+      "--ui-success-bg": "#e0f8eb",
+      "--ui-red": "#cd3039",
+      "--ui-green": "#087949",
+      "--ui-shadow": "0 2px 8px #00000015, 0 1px 3px #00000014"
+    },
+    "dark": {
+      "--ui-bg": "#101012",
+      "--ui-surface": "#1c1c1e",
+      "--ui-text": "#f5f5f7",
+      "--ui-muted": "#b7b7be",
+      "--ui-fill": "#303034",
+      "--ui-border": "#414146",
+      "--ui-control-border": "#939398",
+      "--ui-primary": "#77baff",
+      "--ui-on-primary": "#001e40",
+      "--ui-tint": "#162d4a",
+      "--ui-danger": "#ff9993",
+      "--ui-on-danger": "#440b18",
+      "--ui-danger-bg": "#482130",
+      "--ui-success": "#71e0ac",
+      "--ui-success-bg": "#123d37",
+      "--ui-red": "#ff8585",
+      "--ui-green": "#50d697",
+      "--ui-shadow": "0 2px 8px #0005"
+    },
+    "shared": {
+      "--ui-font": "-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"PingFang SC\", \"Segoe UI\", Arial, \"Noto Sans CJK SC\", sans-serif",
+      "--ui-text-sm": ".875rem",
+      "--ui-text-base": "1.0625rem",
+      "--ui-text-lg": "1.25rem",
+      "--ui-text-xl": "2.125rem",
+      "--ui-radius-sm": "8px",
+      "--ui-radius-md": "12px",
+      "--ui-radius-lg": "20px",
+      "--ui-space-1": "4px",
+      "--ui-space-2": "8px",
+      "--ui-space-3": "12px",
+      "--ui-space-4": "16px",
+      "--ui-space-5": "20px",
+      "--ui-space-6": "24px",
+      "--ui-space-7": "28px",
+      "--ui-space-8": "32px",
+      "--ui-target": "44px",
+      "--ui-blue": "#007aff",
+      "--ui-teal": "#24bbb3",
+      "--ui-purple": "#8662ed",
+      "--ui-orange": "#ff9500"
+    }
+  },
+  "components": [
+    {
+      "id": "button",
+      "name": "按钮",
+      "category": "基础",
+      "usage": "单个操作区只突出一个主要操作。点击体验示例反馈。",
+      "states": [
+        "正常",
+        "按下",
+        "禁用"
+      ],
+      "html": "<div class=\"ui-stack ui-compact ui-center\"><div class=\"ui-row ui-center\"><button type=\"button\" class=\"ui-button\" data-demo-action>主要按钮</button><button type=\"button\" class=\"ui-button ui-button--secondary\" data-demo-action>次要按钮</button></div><div class=\"ui-row ui-center\"><button type=\"button\" class=\"ui-button ui-button--plain\" data-demo-action>文字按钮</button><button type=\"button\" class=\"ui-button ui-button--secondary\" disabled>已禁用</button></div><output class=\"ui-caption\" data-demo-status></output></div>"
+    },
+    {
+      "id": "market",
+      "name": "行情走势",
+      "category": "金融",
+      "usage": "相对昨收展示模拟日内走势，切换市场配色保留方向。",
+      "states": [
+        "红涨绿跌",
+        "绿涨红跌"
+      ],
+      "html": "<div class=\"ui-stack ui-compact ui-data\"><div class=\"ui-between\"><strong>云杉科技</strong><span class=\"ui-caption\">模拟数据 · CNY</span></div><div class=\"ui-between\"><strong class=\"ui-title\">128.00</strong><span class=\"ui-up\">+3.00 (+2.40%)</span></div><div role=\"img\" aria-label=\"今日震荡上涨，从 125 元收至 128 元\"><svg viewBox=\"0 0 300 76\" class=\"ui-spark\" preserveAspectRatio=\"none\" aria-hidden=\"true\" style=\"color:var(--ui-up)\"><defs><linearGradient id=\"stock-area\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop stop-color=\"currentColor\" stop-opacity=\".24\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\".01\"/></linearGradient></defs><path d=\"M0 64 9 59 18 62 27 48 35 53 47 44 55 48 66 42 73 33 85 31 96 42 106 35 117 38 130 28 142 32 151 28 161 36 169 48 179 43 189 47 201 33 210 37 222 29 231 30 244 15 253 20 263 13 276 18 284 9 292 12 300 4V76H0Z\" fill=\"url(#stock-area)\"/><path d=\"M0 64 9 59 18 62 27 48 35 53 47 44 55 48 66 42 73 33 85 31 96 42 106 35 117 38 130 28 142 32 151 28 161 36 169 48 179 43 189 47 201 33 210 37 222 29 231 30 244 15 253 20 263 13 276 18 284 9 292 12 300 4\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2.4\" stroke-linejoin=\"round\" vector-effect=\"non-scaling-stroke\"/></svg></div><p class=\"ui-caption\">较昨收 125.00 · 今日 09:30–15:00 北京时间</p></div>"
+    },
+    {
+      "id": "switch",
+      "name": "开关",
+      "category": "表单",
+      "usage": "适用于即时生效的二元设置。点击整行或用空格键切换。",
+      "states": [
+        "开",
+        "关"
+      ],
+      "html": "<div class=\"ui-stack ui-compact\"><label class=\"ui-choice\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M5 13Q16 3 27 13M9 17Q16 10 23 17M13 21Q16 18 19 21\" stroke=\"white\" fill=\"none\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><circle cx=\"16\" cy=\"24\" r=\"1.5\" fill=\"white\"/></svg>无线局域网<input type=\"checkbox\" role=\"switch\" checked></label><label class=\"ui-choice\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect width=\"32\" height=\"32\" fill=\"#ff9500\"/><path d=\"M4 14l7 1 8-10h3l-4 10h7q5 1 0 3h-7l4 9h-3l-8-9-7 1 2-3Z\" fill=\"white\"/></svg>飞行模式<input type=\"checkbox\" role=\"switch\" ></label></div>"
+    },
+    {
+      "id": "type",
+      "name": "文字层级",
+      "category": "排版",
+      "usage": "页面标题、分区标题、正文和说明使用连续的语义层级。",
+      "states": [
+        "默认"
+      ],
+      "html": "<div class=\"ui-stack ui-compact\"><div class=\"ui-between\"><strong class=\"ui-title\">大标题</strong><span class=\"ui-caption\">34 px</span></div><div class=\"ui-between\"><strong class=\"ui-heading\">分区标题</strong><span class=\"ui-caption\">20 px</span></div><div class=\"ui-between\"><span class=\"ui-body\">正文内容</span><span class=\"ui-caption\">17 px</span></div><div class=\"ui-between\"><span class=\"ui-hint\">辅助说明</span><span class=\"ui-caption\">14 px</span></div></div>"
+    },
+    {
+      "id": "allocation",
+      "name": "环形图",
+      "category": "图表",
+      "usage": "分项之和等于总体，图例标明每项占比。",
+      "states": [
+        "默认"
+      ],
+      "html": "<div class=\"ui-allocation\"><div class=\"ui-ring\"><strong>资产</strong></div><div class=\"ui-stack ui-compact\"><div class=\"ui-legend\" style=\"--series:var(--ui-blue)\">股票<b>55%</b></div><div class=\"ui-legend\" style=\"--series:var(--ui-purple)\">基金<b>30%</b></div><div class=\"ui-legend\" style=\"--series:var(--ui-teal)\">现金<b>15%</b></div></div><p class=\"ui-caption\">模拟数据 · 月末资产占比</p></div>"
+    },
+    {
+      "id": "segment",
+      "name": "分段控制器",
+      "category": "基础",
+      "usage": "在同层级的互斥视图之间切换。",
+      "states": [
+        "选中",
+        "未选中"
+      ],
+      "html": "<div class=\"ui-stack ui-compact\"><div class=\"ui-segment\" role=\"group\" aria-label=\"汇总周期\"><button type=\"button\" aria-pressed=\"true\" data-total=\"今日 · 6,285 步\">日</button><button type=\"button\" aria-pressed=\"false\" data-total=\"本周 · 42,712 步\">周</button><button type=\"button\" aria-pressed=\"false\" data-total=\"本月 · 183,924 步\">月</button></div><output class=\"ui-hint\">今日 · 6,285 步</output></div>"
+    },
+    {
+      "id": "candlestick",
+      "name": "K 线图",
+      "category": "金融",
+      "usage": "拖动图表或用方向键选择分钟，查看该分钟的开盘、最高、最低与收盘价。",
+      "states": [
+        "默认",
+        "选择分钟",
+        "键盘焦点"
+      ],
+      "html": "<div class=\"ui-candles\">\n  <div class=\"ui-tape\">\n    <strong>云海科技 · 1 分钟</strong>\n    <span>模拟数据 · CNY</span>\n  </div>\n  <div class=\"ui-plot\" data-ohlc=\"[[98,104,95,102],[102,106,98,100],[100,101,92,94],[94,100,93,99],[99,108,98,106],[106,109,103,104],[104,111,102,109],[109,115,108,113],[113,116,106,108],[108,109,101,103],[103,110,102,108],[108,114,106,112],[112,117,109,115],[115,116,110,112],[112,119,111,117]]\">\n    <svg viewBox=\"0 0 300 102\" preserveAspectRatio=\"none\" aria-hidden=\"true\"></svg>\n    <input type=\"range\" aria-label=\"选择分钟，查看开高低收\" min=\"0\" max=\"14\" value=\"14\">\n  </div>\n  <div class=\"ui-tape\"><span>09:30</span><span>北京时间</span><span>09:44</span></div>\n  <output>09:44　开 112　高 119　低 111　收 117</output>\n</div>"
+    },
+    {
+      "id": "bars",
+      "name": "柱状图",
+      "category": "图表",
+      "usage": "以零为起点，点击或聚焦单柱查看当日数值。",
+      "states": [
+        "选中",
+        "聚焦"
+      ],
+      "html": "<div class=\"ui-stack ui-compact\"><output class=\"ui-hint\">周四 · 86 单</output><div class=\"ui-bars\"><button type=\"button\" data-count-label=\"周一 · 36 单\" aria-label=\"周一 36 单\" aria-pressed=\"false\" style=\"--bar:25.71%\">一</button><button type=\"button\" data-count-label=\"周二 · 55 单\" aria-label=\"周二 55 单\" aria-pressed=\"false\" style=\"--bar:39.29%\">二</button><button type=\"button\" data-count-label=\"周三 · 44 单\" aria-label=\"周三 44 单\" aria-pressed=\"false\" style=\"--bar:31.43%\">三</button><button type=\"button\" data-count-label=\"周四 · 86 单\" aria-label=\"周四 86 单\" aria-pressed=\"true\" style=\"--bar:61.43%\">四</button><button type=\"button\" data-count-label=\"周五 · 52 单\" aria-label=\"周五 52 单\" aria-pressed=\"false\" style=\"--bar:37.14%\">五</button><button type=\"button\" data-count-label=\"周六 · 73 单\" aria-label=\"周六 73 单\" aria-pressed=\"false\" style=\"--bar:52.14%\">六</button><button type=\"button\" data-count-label=\"周日 · 59 单\" aria-label=\"周日 59 单\" aria-pressed=\"false\" style=\"--bar:42.14%\">日</button></div><p class=\"ui-caption\">模拟数据 · 本周订单量（单）</p></div>"
+    },
+    {
+      "id": "positions",
+      "name": "持仓明细",
+      "category": "金融",
+      "usage": "展示持仓市值及相对昨收的日涨跌幅。点击涨跌幅表头切换排序。",
+      "states": [
+        "默认",
+        "升序",
+        "降序",
+        "持平"
+      ],
+      "html": "<table class=\"ui-positions\">\n  <caption>模拟数据 · 15:00 北京时间</caption>\n  <thead>\n    <tr><th scope=\"col\">标的</th><th scope=\"col\">市值 (CNY)</th><th scope=\"col\" aria-sort=\"none\"><button type=\"button\">较昨收 <span aria-hidden=\"true\">↕</span></button></th></tr>\n  </thead>\n  <tbody>\n    <tr><th scope=\"row\">云海科技</th><td>23,400.00</td><td data-change=\"1.74\">+1.74%</td></tr>\n    <tr><th scope=\"row\">远山能源</th><td>16,230.00</td><td data-change=\"-0.92\">−0.92%</td></tr>\n    <tr><th scope=\"row\">溪流制造</th><td>8,120.00</td><td data-change=\"0\">持平</td></tr>\n  </tbody>\n</table>"
+    },
+    {
+      "id": "masonry",
+      "name": "瀑布流",
+      "category": "布局",
+      "usage": "按容器宽度自动分列，追加不同高度的壁纸时沿用原排序。",
+      "states": [
+        "自适应分列",
+        "展开更多",
+        "收起"
+      ],
+      "html": "<div class=\"ui-masonry\">\n  <ul aria-label=\"抽象壁纸\">\n    <li><div class=\"ui-wallpaper\" data-art=\"sea\"></div> 海盐</li>\n    <li><div class=\"ui-wallpaper\" data-art=\"glow\"></div> 暮光</li>\n    <li><div class=\"ui-wallpaper\" data-art=\"lavender\"></div> 云雾</li>\n    <li><div class=\"ui-wallpaper\" data-art=\"mint\"></div> 薄荷</li>\n    <li><div class=\"ui-wallpaper\" data-art=\"blue\"></div> 午夜</li>\n    <li><div class=\"ui-wallpaper\" data-art=\"amber\"></div> 琥珀</li>\n    <li><div class=\"ui-wallpaper\" data-art=\"rose\"></div> 蔷薇</li>\n    <li><div class=\"ui-wallpaper\" data-art=\"ice\"></div> 冰原</li>\n    <li hidden><div class=\"ui-wallpaper\" data-art=\"dune\"></div> 沙丘</li>\n    <li hidden><div class=\"ui-wallpaper\" data-art=\"cloud\"></div> 云端</li>\n    <li hidden><div class=\"ui-wallpaper\" data-art=\"iris\"></div> 鸢尾</li>\n    <li hidden><div class=\"ui-wallpaper\" data-art=\"aqua\"></div> 水影</li>\n  </ul>\n  <button type=\"button\" aria-expanded=\"false\">再看 4 张</button>\n</div>"
+    },
+    {
+      "id": "badge",
+      "name": "状态标签",
+      "category": "基础",
+      "usage": "用文字和颜色共同表示状态。",
+      "states": [
+        "审核中",
+        "成功",
+        "失败"
+      ],
+      "html": "<div class=\"ui-row ui-center\"><span class=\"ui-badge\">审核中</span><span class=\"ui-badge ui-badge--success\">已通过</span><span class=\"ui-badge ui-badge--danger\">未通过</span></div>"
+    },
+    {
+      "id": "avatars",
+      "name": "头像组",
+      "category": "基础",
+      "usage": "优先显示关键成员，用加号表达剩余人数。",
+      "states": [
+        "默认",
+        "超出"
+      ],
+      "html": "<div class=\"ui-stack ui-compact ui-center\"><div class=\"ui-avatars\" role=\"img\" aria-label=\"小林、安然、小陈及另外三位成员\"><span>林</span><span>安</span><span>陈</span><span>+3</span></div><p class=\"ui-caption\">设计团队 · 6 位成员</p></div>"
+    },
+    {
+      "id": "card",
+      "name": "内容卡片",
+      "category": "基础",
+      "usage": "把可以独立理解的内容组织在同一表面。",
+      "states": [
+        "默认"
+      ],
+      "html": "<div class=\"ui-stack ui-compact ui-card\"><div class=\"ui-between\"><strong>春季产品计划</strong><span class=\"ui-badge\">进行中</span></div><progress class=\"ui-meter\" max=\"12\" value=\"9\" aria-label=\"任务完成进度\"></progress><p class=\"ui-caption\">已完成 9 / 12 项任务</p></div>"
+    },
+    {
+      "id": "disclosure",
+      "name": "折叠面板",
+      "category": "基础",
+      "usage": "按需展开详细说明，保留用户阅读位置。",
+      "states": [
+        "展开",
+        "折叠"
+      ],
+      "html": "<div><details class=\"ui-details\" open><summary>组件支持深色模式吗？</summary><p class=\"ui-caption\">支持，在根元素设置 data-theme=\"dark\"。</p></details><details class=\"ui-details\"><summary>需要安装依赖吗？</summary><p class=\"ui-caption\">运行组件只需浏览器，无需构建。</p></details></div>"
+    },
+    {
+      "id": "input",
+      "name": "输入框",
+      "category": "表单",
+      "usage": "可见标签与输入框关联。输入后移开焦点，查看格式校验。",
+      "states": [
+        "默认",
+        "聚焦",
+        "错误",
+        "成功"
+      ],
+      "html": "<div class=\"ui-field\"><label for=\"email\">邮箱地址</label><input class=\"ui-input\" id=\"email\" name=\"email\" type=\"email\" data-email placeholder=\"name@example.com\" aria-describedby=\"email-note\"><p class=\"ui-hint\" id=\"email-note\" aria-live=\"polite\">用于接收通知</p></div>"
+    },
+    {
+      "id": "slider",
+      "name": "滑块",
+      "category": "表单",
+      "usage": "调节连续数值。显示当前刻度和单位。",
+      "states": [
+        "默认",
+        "拖动",
+        "键盘"
+      ],
+      "html": "<div class=\"ui-stack ui-compact\"><div class=\"ui-between\"><label for=\"volume\">音量</label><output for=\"volume\">60%</output></div><input class=\"ui-range\" id=\"volume\" type=\"range\" min=\"0\" max=\"100\" value=\"60\"></div>"
+    },
+    {
+      "id": "checkbox",
+      "name": "复选框",
+      "category": "表单",
+      "usage": "多项选择，保留其他选项状态。",
+      "states": [
+        "已选",
+        "未选"
+      ],
+      "html": "<div class=\"ui-stack ui-compact\" role=\"group\" aria-label=\"复选框示例\"><label class=\"ui-choice\"><input type=\"checkbox\" name=\"checkbox-group\" value=\"0\" checked>产品更新</label><label class=\"ui-choice\"><input type=\"checkbox\" name=\"checkbox-group\" value=\"1\" >每周摘要</label><label class=\"ui-choice\"><input type=\"checkbox\" name=\"checkbox-group\" value=\"2\" >活动提醒</label></div>"
+    },
+    {
+      "id": "radio",
+      "name": "单选框",
+      "category": "表单",
+      "usage": "每组只能选择一项。",
+      "states": [
+        "已选",
+        "未选"
+      ],
+      "html": "<div class=\"ui-stack ui-compact\" role=\"group\" aria-label=\"单选框示例\"><label class=\"ui-choice\"><input type=\"radio\" name=\"radio-group\" value=\"0\" checked>所有人可见</label><label class=\"ui-choice\"><input type=\"radio\" name=\"radio-group\" value=\"1\" >团队可见</label><label class=\"ui-choice\"><input type=\"radio\" name=\"radio-group\" value=\"2\" >仅自己可见</label></div>"
+    },
+    {
+      "id": "select",
+      "name": "下拉选择",
+      "category": "表单",
+      "usage": "使用系统原生选择菜单。",
+      "states": [
+        "默认",
+        "展开",
+        "选择"
+      ],
+      "html": "<label class=\"ui-field\">排序方式<select class=\"ui-input\"><option>最近更新</option><option>创建时间</option><option>按名称</option></select></label>"
+    },
+    {
+      "id": "textarea",
+      "name": "多行文本框",
+      "category": "表单",
+      "usage": "限制长度时显示实时计数。",
+      "states": [
+        "空",
+        "输入",
+        "上限"
+      ],
+      "html": "<label class=\"ui-field\">个人简介<textarea class=\"ui-input\" maxlength=\"80\" rows=\"2\" placeholder=\"介绍一下自己\" data-count></textarea></label><output class=\"ui-caption\">0 / 80</output>"
+    },
+    {
+      "id": "stepper",
+      "name": "步进器",
+      "category": "表单",
+      "usage": "在 1 至 10 范围内按整数调整人数，到达边界时禁用相应操作。",
+      "states": [
+        "默认",
+        "最小",
+        "最大"
+      ],
+      "html": "<div class=\"ui-between\"><output class=\"ui-data\">2 人</output><div class=\"ui-stepper\"><button type=\"button\" class=\"ui-action\" aria-label=\"减少人数\">−</button><button type=\"button\" class=\"ui-action\" aria-label=\"增加人数\">+</button></div></div>"
+    },
+    {
+      "id": "date",
+      "name": "日期选择",
+      "category": "表单",
+      "usage": "复用浏览器的原生选择器与本地格式。",
+      "states": [
+        "默认",
+        "选择"
+      ],
+      "html": "<label class=\"ui-field\">出发日期<input class=\"ui-input\" type=\"date\" value=\"2026-08-15\"></label>"
+    },
+    {
+      "id": "time",
+      "name": "时间选择",
+      "category": "表单",
+      "usage": "复用浏览器的原生选择器与本地格式。",
+      "states": [
+        "默认",
+        "选择"
+      ],
+      "html": "<label class=\"ui-field\">提醒时间<input class=\"ui-input\" type=\"time\" value=\"09:30\"></label>"
+    },
+    {
+      "id": "search",
+      "name": "搜索框",
+      "category": "表单",
+      "usage": "输入关键词立即筛选，可清空并恢复。",
+      "states": [
+        "默认",
+        "结果",
+        "空"
+      ],
+      "html": "<div class=\"ui-stack ui-compact\"><label class=\"ui-field\">查找城市<input class=\"ui-input\" type=\"search\" data-cities placeholder=\"输入城市名\"></label><output class=\"ui-hint\">北京、上海、广州、深圳</output></div>"
+    },
+    {
+      "id": "rating",
+      "name": "星级评分",
+      "category": "表单",
+      "usage": "点选或用键盘给出 1 至 5 星评分。",
+      "states": [
+        "默认",
+        "已评分"
+      ],
+      "html": "<div class=\"ui-stack ui-compact ui-center\"><div class=\"ui-stars\" role=\"group\" aria-label=\"服务评分\"><button type=\"button\" class=\"ui-action\" aria-label=\"1 星\" aria-pressed=\"true\">★</button><button type=\"button\" class=\"ui-action\" aria-label=\"2 星\" aria-pressed=\"true\">★</button><button type=\"button\" class=\"ui-action\" aria-label=\"3 星\" aria-pressed=\"true\">★</button><button type=\"button\" class=\"ui-action\" aria-label=\"4 星\" aria-pressed=\"true\">★</button><button type=\"button\" class=\"ui-action\" aria-label=\"5 星\" aria-pressed=\"false\">☆</button></div><output class=\"ui-hint\">4 / 5 星</output></div>"
+    },
+    {
+      "id": "numeric",
+      "name": "数字排版",
+      "category": "排版",
+      "usage": "使用等宽数字和右对齐，统一币种、精度与小数位。",
+      "states": [
+        "默认"
+      ],
+      "html": "<table class=\"ui-funds\"><thead><tr><th>项目</th><th>金额 (CNY)</th></tr></thead><tbody><tr><td>小计</td><td>12,456.00</td></tr><tr><td>优惠</td><td>−86.00</td></tr><tr><td>合计</td><td><b>12,370.00</b></td></tr></tbody></table>"
+    },
+    {
+      "id": "quote",
+      "name": "引用文字",
+      "category": "排版",
+      "usage": "用边线和缩进区分引文与作者。",
+      "states": [
+        "默认"
+      ],
+      "html": "<blockquote class=\"ui-quote ui-stack\"><p class=\"ui-body\">行到水穷处，坐看云起时。</p><cite class=\"ui-hint\">王维《终南别业》</cite></blockquote>"
+    },
+    {
+      "id": "article",
+      "name": "文章摘要",
+      "category": "排版",
+      "usage": "内容标题保留换行，正文使用适合中文的行高。",
+      "states": [
+        "默认"
+      ],
+      "html": "<div class=\"ui-stack ui-compact\"><strong class=\"ui-heading\">海岸线上的清晨</strong><p class=\"ui-caption\">阅读约 3 分钟</p><p class=\"ui-body\">潮水刚退，细沙上留下一道道水纹。日光越过山脊，远处的渔船开始返航。</p></div>"
+    },
+    {
+      "id": "ellipsis",
+      "name": "文本省略",
+      "category": "排版",
+      "usage": "长文本可主动展开查看全文。",
+      "states": [
+        "收起",
+        "展开"
+      ],
+      "html": "<div class=\"ui-stack ui-compact\"><p class=\"ui-body ui-ellipsis\">沿着海边的步道一直往南，经过白色灯塔，就能看见开满雏菊的小花园。</p><button class=\"ui-action\" type=\"button\" data-expand aria-expanded=\"false\">展开全文</button></div>"
+    },
+    {
+      "id": "code",
+      "name": "代码块",
+      "category": "排版",
+      "usage": "展示代码时保留缩进并允许长字符串断行。",
+      "states": [
+        "默认"
+      ],
+      "html": "<pre class=\"ui-code\"><code>.title {\n  color: var(--ui-text);\n  font-size: var(--ui-text-xl);\n}</code></pre>"
+    },
+    {
+      "id": "progress",
+      "name": "进度环",
+      "category": "图表",
+      "usage": "同时提供可读百分比及具体分母。",
+      "states": [
+        "默认"
+      ],
+      "html": "<div class=\"ui-stack ui-compact ui-center\"><div class=\"ui-ring\" role=\"img\" aria-label=\"训练进度 75%\" style=\"--value:75%\"><strong>75%</strong></div><p class=\"ui-caption\">本周训练 · 已完成 3 / 4 次</p></div>"
+    },
+    {
+      "id": "rank",
+      "name": "条形图",
+      "category": "图表",
+      "usage": "长标签使用横向条形，比较同一尺度下的数量。",
+      "states": [
+        "默认"
+      ],
+      "html": "<div class=\"ui-stack ui-compact\"><div class=\"ui-between ui-hint\">自然搜索<b>95 人</b></div><span class=\"ui-rank\" style=\"--value:95%;--series:var(--ui-blue)\"></span><div class=\"ui-between ui-hint\">直接访问<b>62 人</b></div><span class=\"ui-rank\" style=\"--value:62%;--series:var(--ui-purple)\"></span><div class=\"ui-between ui-hint\">邮件推荐<b>32 人</b></div><span class=\"ui-rank\" style=\"--value:32%;--series:var(--ui-teal)\"></span><p class=\"ui-caption\">模拟数据 · 昨日访客来源（0–100 人）</p></div>"
+    },
+    {
+      "id": "heatmap",
+      "name": "热力图",
+      "category": "图表",
+      "usage": "显示连续 14 日的活动频次，格内同时显示数值。",
+      "states": [
+        "默认"
+      ],
+      "html": "<div class=\"ui-stack ui-compact\"><strong>每日练习时长</strong><div class=\"ui-heat\"><span style=\"--volume:10%\" aria-label=\"1 日 10 分钟\">10</span><span style=\"--volume:25%\" aria-label=\"2 日 25 分钟\">25</span><span style=\"--volume:30%\" aria-label=\"3 日 30 分钟\">30</span><span style=\"--volume:20%\" aria-label=\"4 日 20 分钟\">20</span><span style=\"--volume:5%\" aria-label=\"5 日 5 分钟\">5</span><span style=\"--volume:36%\" aria-label=\"6 日 36 分钟\">36</span><span style=\"--volume:48%\" aria-label=\"7 日 48 分钟\">48</span><span style=\"--volume:38%\" aria-label=\"8 日 38 分钟\">38</span><span style=\"--volume:24%\" aria-label=\"9 日 24 分钟\">24</span><span style=\"--volume:43%\" aria-label=\"10 日 43 分钟\">43</span><span style=\"--volume:15%\" aria-label=\"11 日 15 分钟\">15</span><span style=\"--volume:10%\" aria-label=\"12 日 10 分钟\">10</span><span style=\"--volume:32%\" aria-label=\"13 日 32 分钟\">32</span><span style=\"--volume:41%\" aria-label=\"14 日 41 分钟\">41</span></div><p class=\"ui-caption\">模拟数据 · 6 月 1–14 日 · 分钟</p></div>"
+    },
+    {
+      "id": "trend",
+      "name": "面积图",
+      "category": "图表",
+      "usage": "简化趋势图辅以起止值与关键数据。",
+      "states": [
+        "默认"
+      ],
+      "html": "<div class=\"ui-stack ui-compact\"><div class=\"ui-between\"><strong>本周每日访问量</strong><span class=\"ui-badge\">周日较周一 +150%</span></div><svg viewBox=\"0 0 300 76\" class=\"ui-spark\" preserveAspectRatio=\"none\" aria-hidden=\"true\" style=\"color:var(--ui-blue)\"><defs><linearGradient id=\"trend-area\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop stop-color=\"currentColor\" stop-opacity=\".24\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\".01\"/></linearGradient></defs><path d=\"M0 64 50 52 100 60 150 32 200 44 250 12 300 4V76H0Z\" fill=\"url(#trend-area)\"/><path d=\"M0 64 50 52 100 60 150 32 200 44 250 12 300 4\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2.4\" stroke-linejoin=\"round\" vector-effect=\"non-scaling-stroke\"/></svg><p class=\"ui-caption\">模拟数据 · 周一至周日（次）</p><p class=\"ui-caption\">100 · 130 · 110 · 180 · 150 · 230 · 250</p></div>"
+    },
+    {
+      "id": "balance",
+      "name": "资产余额",
+      "category": "金融",
+      "usage": "可切换金额可见性，仅用于视觉遮蔽。",
+      "states": [
+        "显示",
+        "隐藏"
+      ],
+      "html": "<div class=\"ui-stack ui-compact ui-data\"><div class=\"ui-between\"><span>总资产 (CNY)</span><button class=\"ui-action\" type=\"button\" data-private aria-pressed=\"false\">隐藏金额</button></div><strong class=\"ui-title\" data-money=\"86,230.45\">86,230.45</strong><span class=\"ui-down\" data-money=\"较昨日 −238.60\">较昨日 −238.60</span><p class=\"ui-caption\">模拟数据 · 北京时间 15:00</p></div>"
+    },
+    {
+      "id": "performance",
+      "name": "区间收益",
+      "category": "金融",
+      "usage": "用文字标签、符号与颜色区分不同时间窗口的累计收益率。",
+      "states": [
+        "上涨",
+        "下跌",
+        "持平"
+      ],
+      "html": "<div class=\"ui-stack ui-compact\"><table class=\"ui-funds\"><thead><tr><th>期限</th><th>组合</th><th>基准</th></tr></thead><tbody><tr><td>近 1 月</td><td class=\"ui-up\">+2.80%</td><td class=\"ui-up\">+1.20%</td></tr><tr><td>近 3 月</td><td class=\"ui-down\">−0.56%</td><td>持平</td></tr><tr><td>近 1 年</td><td class=\"ui-up\">+9.16%</td><td class=\"ui-up\">+5.42%</td></tr></tbody></table><p class=\"ui-caption\">模拟数据 · 截至 6 月末 · 基准为宽基指数</p></div>"
+    },
+    {
+      "id": "modal",
+      "name": "对话框",
+      "category": "反馈",
+      "usage": "使用原生模态层管理焦点，支持 Esc 和取消。",
+      "states": [
+        "关闭",
+        "打开",
+        "取消",
+        "确认"
+      ],
+      "html": "<div class=\"ui-stack ui-compact ui-center\"><button type=\"button\" class=\"ui-button ui-button--secondary\" data-open>删除草稿</button><dialog class=\"ui-dialog\" aria-label=\"删除草稿\" ><form method=\"dialog\" class=\"ui-stack ui-center\"><strong class=\"ui-heading\">删除草稿</strong><p class=\"ui-caption\">示例操作，不会更改真实数据。</p><div class=\"ui-row\"><button class=\"ui-button ui-button--secondary\" value=\"取消\" autofocus>取消</button><button class=\"ui-button ui-button--danger\" value=\"删除\">删除</button></div></form></dialog><output class=\"ui-hint\"></output></div>"
+    },
+    {
+      "id": "sheet",
+      "name": "底部操作表",
+      "category": "反馈",
+      "usage": "使用原生模态层管理焦点，支持 Esc 和取消。",
+      "states": [
+        "关闭",
+        "打开",
+        "取消",
+        "确认"
+      ],
+      "html": "<div class=\"ui-stack ui-compact ui-center\"><button type=\"button\" class=\"ui-button ui-button--secondary\" data-open>分享方式</button><dialog class=\"ui-dialog\" aria-label=\"分享方式\" data-sheet><form method=\"dialog\" class=\"ui-stack ui-center\"><strong class=\"ui-heading\">分享方式</strong><p class=\"ui-caption\">请选择分享渠道，演示不会发送。</p><div class=\"ui-row\"><button class=\"ui-button ui-button--secondary\" value=\"取消\" autofocus>取消</button><button class=\"ui-button \" value=\"分享至团队\">分享至团队</button></div></form></dialog><output class=\"ui-hint\"></output></div>"
+    },
+    {
+      "id": "notice",
+      "name": "提示信息",
+      "category": "反馈",
+      "usage": "提示当前操作的范围或影响。",
+      "states": [
+        "默认"
+      ],
+      "html": "<p class=\"ui-notice\">预览模式下的修改只对当前页面生效。</p>"
+    },
+    {
+      "id": "empty",
+      "name": "空状态",
+      "category": "反馈",
+      "usage": "解释空白原因并提供恢复入口。",
+      "states": [
+        "无结果",
+        "恢复"
+      ],
+      "html": "<div class=\"ui-stack ui-compact ui-center\"><strong>没有匹配的项目</strong><p class=\"ui-caption\">试试移除当前筛选条件。</p><button type=\"button\" class=\"ui-button ui-button--secondary\" data-filter-reset>清除筛选</button></div>"
+    },
+    {
+      "id": "skeleton",
+      "name": "加载占位",
+      "category": "反馈",
+      "usage": "加载时保留内容的空间，完成后替换占位元素。",
+      "states": [
+        "加载",
+        "成功"
+      ],
+      "html": "<div class=\"ui-stack ui-compact\"><div class=\"ui-stack ui-compact\" data-placeholder aria-label=\"加载占位\"><div class=\"ui-skeleton\"></div><div class=\"ui-skeleton\"></div><div class=\"ui-skeleton\"></div></div><button class=\"ui-action\" data-load type=\"button\">模拟加载</button></div>"
+    },
+    {
+      "id": "retry",
+      "name": "失败与重试",
+      "category": "反馈",
+      "usage": "模拟失败后恢复，等待期间防止重复请求。",
+      "states": [
+        "失败",
+        "加载",
+        "成功"
+      ],
+      "html": "<div class=\"ui-stack ui-compact ui-center\"><output class=\"ui-error\">网络连接中断，未能刷新列表。</output><button type=\"button\" class=\"ui-button ui-button--secondary\" data-retry>重新加载</button></div>"
+    },
+    {
+      "id": "orderbook",
+      "name": "盘口深度",
+      "category": "金融",
+      "usage": "并排展示买卖各三档限价和委托量。条形长度表示本档股数占六档最大单档股数的比例。",
+      "states": [
+        "默认"
+      ],
+      "html": "<div class=\"ui-book\">\n  <div class=\"ui-tape\"><strong>云海科技 · 三档</strong><span>模拟数据 · CNY</span></div>\n  <table aria-label=\"买卖三档，每股价格单位人民币元\">\n    <thead><tr><th scope=\"col\">股数</th><th scope=\"col\">买价</th><th scope=\"col\">卖价</th><th scope=\"col\">股数</th></tr></thead>\n    <tbody>\n      <tr style=\"--ui-bid:80%;--ui-ask:55%\"><td>1,600</td><td>117.00</td><td>117.01</td><td>1,100</td></tr>\n      <tr style=\"--ui-bid:40%;--ui-ask:95%\"><td>800</td><td>116.99</td><td>117.02</td><td>1,900</td></tr>\n      <tr style=\"--ui-bid:100%;--ui-ask:65%\"><td>2,000</td><td>116.98</td><td>117.03</td><td>1,300</td></tr>\n    </tbody>\n  </table>\n</div>"
+    },
+    {
+      "id": "feed",
+      "name": "动态列表",
+      "category": "布局",
+      "usage": "按时间倒序排列更新，展开单条动态查看详情。",
+      "states": [
+        "折叠",
+        "展开"
+      ],
+      "html": "<div class=\"ui-feed\">\n  <details open>\n    <summary><b>安然</b> 上传了新版本 <small>刚刚</small></summary>\n    <p>已补充深色主题下的按钮样式。</p>\n  </details>\n  <details>\n    <summary><b>小林</b> 添加了评论 <small>8 分钟前</small></summary>\n    <p>确认按钮与底部操作栏已经对齐。</p>\n  </details>\n  <details>\n    <summary><b>许宁</b> 创建了项目 <small>昨天</small></summary>\n    <p>项目「春日旅行」已加入团队空间。</p>\n  </details>\n</div>"
+    },
+    {
+      "id": "grid",
+      "name": "快捷网格",
+      "category": "布局",
+      "usage": "把同级数据按两列排列，便于横向比较。",
+      "states": [
+        "默认",
+        "窄屏换行"
+      ],
+      "html": "<dl class=\"ui-quick-grid\">\n  <div>\n    <dt><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 12h5l3-8 4 16 3-8h5\"/></svg>步数</dt>\n    <dd>6,420 <small>步</small></dd>\n  </div>\n  <div>\n    <dt><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21 4 13C-3 5 7 0 12 7 17 0 27 5 20 13Z\"/></svg>心率</dt>\n    <dd>72 <small>次/分</small></dd>\n  </div>\n  <div>\n    <dt><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 14A9 9 0 0 1 10 4a9 9 0 1 0 10 10Z\"/></svg>睡眠</dt>\n    <dd>7.5 <small>小时</small></dd>\n  </div>\n  <div>\n    <dt><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2C7 8 5 11 5 14a7 7 0 1 0 14 0c0-3-2-6-7-12Z\"/></svg>饮水</dt>\n    <dd>1,280 <small>毫升</small></dd>\n  </div>\n</dl>"
+    },
+    {
+      "id": "playlist",
+      "name": "媒体列表",
+      "category": "布局",
+      "usage": "缩略图、标题和时长保持列对齐，点击切换选中的曲目。",
+      "states": [
+        "未选",
+        "已选"
+      ],
+      "html": "<div class=\"ui-playlist\" role=\"group\" aria-label=\"选择曲目\">\n  <button type=\"button\" aria-pressed=\"true\">\n    <span class=\"ui-wallpaper\" data-art=\"iris\"></span>夏夜漫步 <small>03:12</small>\n  </button>\n  <button type=\"button\" aria-pressed=\"false\">\n    <span class=\"ui-wallpaper\" data-art=\"glow\"></span>落日之前 <small>04:08</small>\n  </button>\n  <button type=\"button\" aria-pressed=\"false\">\n    <span class=\"ui-wallpaper\" data-art=\"blue\"></span>远方的海 <small>02:56</small>\n  </button>\n</div>"
+    },
+    {
+      "id": "settings",
+      "name": "分组设置",
+      "category": "布局",
+      "usage": "把相关偏好并列在一个分组里，使用原生选择器就地修改。",
+      "states": [
+        "默认",
+        "选择",
+        "已更改"
+      ],
+      "html": "<div class=\"ui-settings\" role=\"group\" aria-label=\"提醒偏好\">\n  <label>通知方式\n    <select><option>横幅</option><option>仅角标</option><option>关闭</option></select>\n  </label>\n  <label>提醒频率\n    <select><option>每天</option><option>每周</option><option>每月</option></select>\n  </label>\n  <label>声音\n    <select><option>风铃</option><option>海浪</option><option>静音</option></select>\n  </label>\n</div>"
+    },
+    {
+      "id": "carousel",
+      "name": "轮播",
+      "category": "布局",
+      "usage": "用上一个和下一个按钮手动浏览，保留当前位置提示。",
+      "states": [
+        "首张",
+        "切换",
+        "循环"
+      ],
+      "html": "<div class=\"ui-carousel\" role=\"region\" aria-label=\"壁纸精选\" aria-roledescription=\"轮播\">\n  <div aria-live=\"polite\">\n    <div class=\"ui-wallpaper\" data-art=\"sea\"><strong>清晨海岸</strong><span>1 / 3</span></div>\n    <div class=\"ui-wallpaper\" data-art=\"amber\" hidden><strong>金色时刻</strong><span>2 / 3</span></div>\n    <div class=\"ui-wallpaper\" data-art=\"iris\" hidden><strong>梦幻岛屿</strong><span>3 / 3</span></div>\n  </div>\n  <button type=\"button\" aria-label=\"上一张\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m10 3-5 5 5 5\"/></svg></button>\n  <button type=\"button\" aria-label=\"下一张\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m6 3 5 5-5 5\"/></svg></button>\n</div>"
+    },
+    {
+      "id": "tabbar",
+      "name": "标签栏",
+      "category": "导航",
+      "usage": "在平级视图之间切换，保留图标和文字，当前项使用 aria-current。",
+      "states": [
+        "当前视图",
+        "未选择"
+      ],
+      "html": "<nav class=\"ui-tabbar\" aria-label=\"照片浏览\">\n  <output>照片图库 · 328 张</output>\n  <div>\n    <button type=\"button\" aria-current=\"page\" data-summary=\"照片图库 · 328 张\">\n      <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"4\"/><circle cx=\"9\" cy=\"10\" r=\"1.6\"/><path d=\"m4 18 5-4 3 2 5-6 4 4\"/></svg>图库\n    </button>\n    <button type=\"button\" data-summary=\"个人相簿 · 12 本\">\n      <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"13\" rx=\"3\"/><path d=\"M5 5h14M8 2h8\"/></svg>相簿\n    </button>\n    <button type=\"button\" data-summary=\"个人收藏 · 36 张\">\n      <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21 4 13C-2 6 7 0 12 6 17 0 26 6 20 13Z\"/></svg>收藏\n    </button>\n  </div>\n</nav>"
+    },
+    {
+      "id": "breadcrumb",
+      "name": "面包屑",
+      "category": "导航",
+      "usage": "展示当前文件夹的层级，选择上级返回，选择下方文件夹重新进入。",
+      "states": [
+        "根目录",
+        "上级目录",
+        "当前位置"
+      ],
+      "html": "<nav class=\"ui-breadcrumb\" aria-label=\"文件路径\">\n  <div>\n    <button type=\"button\">文稿</button>\n    <button type=\"button\">旅行</button>\n    <button type=\"button\" aria-current=\"location\" disabled>京都</button>\n  </div>\n  <button type=\"button\" hidden>京都</button>\n  <output>京都 · 6 个文件</output>\n</nav>"
+    },
+    {
+      "id": "pagination",
+      "name": "分页",
+      "category": "导航",
+      "usage": "页数较少时提供直接跳页，首尾页禁用不可用的方向键。",
+      "states": [
+        "第一页",
+        "中间页",
+        "最后一页"
+      ],
+      "html": "<nav class=\"ui-pagination\" aria-label=\"照片分页\">\n  <button type=\"button\" aria-label=\"上一页\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m15 5-7 7 7 7\"/></svg></button>\n  <button type=\"button\" aria-label=\"第 1 页\">1</button>\n  <button type=\"button\" aria-label=\"第 2 页\" aria-current=\"page\">2</button>\n  <button type=\"button\" aria-label=\"第 3 页\">3</button>\n  <button type=\"button\" aria-label=\"下一页\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\n  <output>第 11–20 张，共 26 张</output>\n</nav>"
+    },
+    {
+      "id": "toolbar",
+      "name": "工具栏",
+      "category": "导航",
+      "usage": "聚合同组编辑操作。用左右方向键移动焦点，空格切换格式，允许多个选项同时启用。",
+      "states": [
+        "未启用",
+        "已启用",
+        "组合格式"
+      ],
+      "html": "<div class=\"ui-toolbar\">\n  <p>旅行手记</p>\n  <div role=\"toolbar\" aria-label=\"文字格式\">\n    <button type=\"button\" aria-label=\"加粗\" aria-pressed=\"true\"><b>B</b></button>\n    <button type=\"button\" aria-label=\"斜体\" aria-pressed=\"false\" tabindex=\"-1\"><i>I</i></button>\n    <button type=\"button\" aria-label=\"下划线\" aria-pressed=\"false\" tabindex=\"-1\"><u>U</u></button>\n    <button type=\"button\" aria-label=\"删除线\" aria-pressed=\"false\" tabindex=\"-1\"><s>S</s></button>\n  </div>\n</div>"
+    },
+    {
+      "id": "steps",
+      "name": "步骤条",
+      "category": "导航",
+      "usage": "把已知流程拆成有序阶段，选择阶段查看对应任务。实际流程应先校验输入再允许前进。",
+      "states": [
+        "已完成",
+        "当前步骤",
+        "未开始"
+      ],
+      "html": "<div class=\"ui-steps\">\n  <ol aria-label=\"活动报名\">\n    <li><button type=\"button\" data-summary=\"选择参加活动的日期\" data-done><span>1</span>时间</button></li>\n    <li><button type=\"button\" data-summary=\"填写联系人和手机号码\" aria-current=\"step\"><span>2</span>信息</button></li>\n    <li><button type=\"button\" data-summary=\"核对报名信息\"><span>3</span>确认</button></li>\n  </ol>\n  <output>填写联系人和手机号码</output>\n</div>"
+    },
+    {
+      "id": "navbar",
+      "name": "导航栏",
+      "category": "导航",
+      "usage": "逐级打开详情，返回键标明上一级名称。下钻和返回时把焦点移到新视图中的可操作项。",
+      "states": [
+        "上一级",
+        "详情",
+        "返回"
+      ],
+      "html": "<div class=\"ui-navbar\">\n  <nav aria-label=\"设置导航\">\n    <button type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m15 5-7 7 7 7\"/></svg>设置</button>\n    <strong aria-live=\"polite\">通用</strong>\n  </nav>\n  <button type=\"button\" hidden>通用<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\n  <p>语言与地区 <span>简体中文</span></p>\n</div>"
+    }
+  ],
+  "styles": {
+    "tokens.css": ":root, [data-theme=\"light\"] {\n  color-scheme: light;\n  --ui-bg: #f5f5f7;\n  --ui-surface: #ffffff;\n  --ui-text: #1d1d1f;\n  --ui-muted: #66666e;\n  --ui-fill: #ededf1;\n  --ui-border: #dfdfe4;\n  --ui-control-border: #86868e;\n  --ui-primary: #0066cc;\n  --ui-on-primary: #ffffff;\n  --ui-tint: #eaf3ff;\n  --ui-danger: #c62729;\n  --ui-on-danger: #ffffff;\n  --ui-danger-bg: #ffefee;\n  --ui-success: #087847;\n  --ui-success-bg: #e0f8eb;\n  --ui-red: #cd3039;\n  --ui-green: #087949;\n  --ui-shadow: 0 2px 8px #00000015, 0 1px 3px #00000014;\n}\n[data-theme=\"dark\"] {\n  color-scheme: dark;\n  --ui-bg: #101012;\n  --ui-surface: #1c1c1e;\n  --ui-text: #f5f5f7;\n  --ui-muted: #b7b7be;\n  --ui-fill: #303034;\n  --ui-border: #414146;\n  --ui-control-border: #939398;\n  --ui-primary: #77baff;\n  --ui-on-primary: #001e40;\n  --ui-tint: #162d4a;\n  --ui-danger: #ff9993;\n  --ui-on-danger: #440b18;\n  --ui-danger-bg: #482130;\n  --ui-success: #71e0ac;\n  --ui-success-bg: #123d37;\n  --ui-red: #ff8585;\n  --ui-green: #50d697;\n  --ui-shadow: 0 2px 8px #0005;\n}\n:root {\n  --ui-font: -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"PingFang SC\", \"Segoe UI\", Arial, \"Noto Sans CJK SC\", sans-serif;\n  --ui-text-sm: .875rem;\n  --ui-text-base: 1.0625rem;\n  --ui-text-lg: 1.25rem;\n  --ui-text-xl: 2.125rem;\n  --ui-radius-sm: 8px;\n  --ui-radius-md: 12px;\n  --ui-radius-lg: 20px;\n  --ui-space-1: 4px;\n  --ui-space-2: 8px;\n  --ui-space-3: 12px;\n  --ui-space-4: 16px;\n  --ui-space-5: 20px;\n  --ui-space-6: 24px;\n  --ui-space-7: 28px;\n  --ui-space-8: 32px;\n  --ui-target: 44px;\n  --ui-blue: #007aff;\n  --ui-teal: #24bbb3;\n  --ui-purple: #8662ed;\n  --ui-orange: #ff9500;\n}\n",
+    "components.css": "/* These classes can be used without the demo page's global reset. */\n:where(.ui-button, .ui-field, .ui-input, .ui-badge, .ui-card, .ui-notice, .ui-stack, .ui-row, .ui-error, .ui-hint) {\n  box-sizing: border-box;\n  min-width: 0;\n  max-width: 100%;\n  margin: 0;\n  font: 400 var(--ui-text-base)/1.5 var(--ui-font);\n  color: var(--ui-text);\n  overflow-wrap: anywhere;\n}\n.ui-stack, .ui-field { display: flex; flex-direction: column; gap: var(--ui-space-4); }\n.ui-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-3); }\n.ui-button, .ui-input {\n  padding: var(--ui-space-2) var(--ui-space-4);\n  border: 1px solid transparent;\n  border-radius: var(--ui-radius-md);\n  min-height: var(--ui-target);\n}\n.ui-button {\n  border-radius: 999px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: var(--ui-space-2);\n  font-size: var(--ui-text-sm);\n  font-weight: 600;\n  text-decoration: none;\n  cursor: pointer;\n  background: var(--ui-primary);\n  color: var(--ui-on-primary);\n}\n.ui-button--secondary { background: var(--ui-tint); color: var(--ui-primary); }\n.ui-button--danger { background: var(--ui-danger); color: var(--ui-on-danger); }\n.ui-button:not(:disabled, [aria-busy=\"true\"]):hover { box-shadow: inset 0 0 0 100vmax rgb(0 0 0 / 7%); }\n.ui-button:not(:disabled, [aria-busy=\"true\"]):active { box-shadow: inset 0 0 0 100vmax rgb(0 0 0 / 14%); }\n.ui-button:disabled, .ui-input:disabled { cursor: not-allowed; opacity: .55; }\n.ui-button[aria-busy=\"true\"] { cursor: progress; opacity: .85; }\n.ui-field { gap: var(--ui-space-2); font-size: var(--ui-text-sm); font-weight: 600; }\n.ui-input { width: 100%; background: var(--ui-surface); border-color: var(--ui-control-border); padding-inline: var(--ui-space-3); }\n.ui-input::placeholder { color: var(--ui-muted); opacity: 1; }\n.ui-input:focus { border-color: var(--ui-primary); }\n.ui-button:focus-visible, .ui-input:focus-visible {\n  outline: 2px solid var(--ui-primary);\n  outline-offset: 3px;\n}\n.ui-input[aria-invalid=\"true\"] { border-color: var(--ui-danger); }\n.ui-hint, .ui-error { font-size: var(--ui-text-sm); color: var(--ui-muted); }\n.ui-error { color: var(--ui-danger); }\n.ui-badge {\n  display: inline-block;\n  font-size: var(--ui-text-sm);\n  font-weight: 500;\n  padding: var(--ui-space-1) var(--ui-space-3);\n  border-radius: 999px;\n  background: var(--ui-tint);\n  color: var(--ui-primary);\n}\n.ui-badge--success { background: var(--ui-success-bg); color: var(--ui-success); }\n.ui-badge--danger { background: var(--ui-danger-bg); color: var(--ui-danger); }\n.ui-notice {\n  background: var(--ui-tint);\n  color: var(--ui-text);\n  border-inline-start: 3px solid var(--ui-primary);\n  border-radius: var(--ui-radius-sm);\n  padding: var(--ui-space-3) var(--ui-space-4);\n  font-size: var(--ui-text-sm);\n}\n.ui-card {\n  padding: var(--ui-space-5);\n  background: var(--ui-surface);\n  border: 1px solid var(--ui-border);\n  border-radius: var(--ui-radius-lg);\n}\n\n/* Theme-aware market colors stay separate from success and error. */\n:root, [data-theme], [data-market] { --ui-up: var(--ui-red); --ui-down: var(--ui-green); }\n[data-market=\"global\"], [data-market=\"global\"] [data-theme] { --ui-up: var(--ui-green); --ui-down: var(--ui-red); }\n.ui-up { color: var(--ui-up); }\n.ui-down { color: var(--ui-down); }\n.ui-data { font-variant-numeric: tabular-nums; }\n.ui-button { padding-inline: var(--ui-space-5); font-size: .9375rem; }\n.ui-button--plain { color: var(--ui-primary); background: transparent; }\n.ui-action {\n  min-height: var(--ui-target); min-width: var(--ui-target); border: 0;\n  background: transparent; color: var(--ui-primary); font: 500 var(--ui-text-sm)/1.4 var(--ui-font);\n  padding: 0 6px; cursor: pointer; border-radius: var(--ui-radius-sm);\n}\n.ui-action:disabled { cursor: not-allowed; opacity: .5; }\n.ui-action:hover:enabled { background: var(--ui-tint); }\n.ui-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }\n.ui-stack > *, .ui-row > * { min-width: 0; max-width: 100%; }\n.ui-compact { gap: var(--ui-space-2); }\n.ui-center { justify-content: center; text-align: center; align-items: center; }\n.ui-heading { font: 650 var(--ui-text-lg)/1.3 var(--ui-font); margin: 0; letter-spacing: -.02em; }\n.ui-title { font: 700 var(--ui-text-xl)/1.18 var(--ui-font); margin: 0; letter-spacing: -.03em; }\n.ui-body { font: 400 var(--ui-text-base)/1.6 var(--ui-font); margin: 0; }\n.ui-caption { color: var(--ui-muted); font: 400 .8125rem/1.45 var(--ui-font); margin: 0; }\n.ui-quote { border-inline-start: 3px solid var(--ui-primary); margin: 0; padding-inline-start: var(--ui-space-4); }\n.ui-ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.ui-code { margin: 0; background: var(--ui-bg); padding: 14px; font: .875rem/1.7 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: var(--ui-radius-md); }\n.ui-avatars { display: flex; padding-inline-start: 12px; }\n.ui-avatars span {\n  width: 48px; height: 48px; display: grid; place-items: center; font-weight: 600;\n  color: white; background: #4759c1; border-radius: 50%; margin-inline-start: -12px;\n  border: 3px solid var(--ui-surface); font-size: 15px;\n}\n.ui-avatars span:nth-child(2) { background: #047873; }\n.ui-avatars span:nth-child(3) { background: #b34d15; }\n.ui-avatars span:last-child { background: var(--ui-fill); color: var(--ui-text); }\n.ui-details { font: 400 var(--ui-text-sm)/1.5 var(--ui-font); }\n.ui-details summary { padding-block: 12px; font-weight: 600; cursor: pointer; }\n.ui-details + .ui-details { border-top: 1px solid var(--ui-border); }\n.ui-segment {\n  display: flex; align-items: stretch; border-radius: var(--ui-radius-md);\n  background: var(--ui-fill); padding: 3px; gap: 2px;\n}\n.ui-segment button {\n  flex: 1; min-width: 0; min-height: var(--ui-target); padding: 4px 8px; background: none;\n  border: none; border-radius: 10px; color: var(--ui-text); font: 500 var(--ui-text-sm)/1.35 var(--ui-font); cursor: pointer;\n}\n.ui-segment button[aria-pressed=true] { background: var(--ui-surface); box-shadow: var(--ui-shadow); font-weight: 600; }\n.ui-choice { display: flex; gap: 10px; align-items: center; min-height: var(--ui-target); cursor: pointer; }\n.ui-choice input { width: 21px; height: 21px; margin: 0; accent-color: var(--ui-primary); }\n.ui-choice input[role=switch] {\n  appearance: none; display: flex; align-items: center; width: 51px; height: 31px; border-radius: 100px;\n  padding: 2px; background: var(--ui-control-border); cursor: pointer; margin-inline-start: auto;\n}\n.ui-choice input[role=switch]::before {\n  content: \"\"; width: 27px; height: 27px; background: white; border-radius: 50%;\n  box-shadow: 0 1px 4px #0003; transition: transform .18s ease;\n}\n.ui-choice input[role=switch]:checked { background: #27bc57; }\n.ui-choice input[role=switch]:checked::before { transform: translateX(20px); }\n.ui-choice svg { flex: none; width: 30px; height: 30px; border-radius: 8px; color: white; background: var(--ui-blue); }\n.ui-choice + .ui-choice { border-top: 1px solid var(--ui-border); }\n.ui-range { min-height: var(--ui-target); accent-color: var(--ui-primary); width: 100%; cursor: pointer; margin: 0; }\n.ui-stepper { display: inline-flex; background: var(--ui-fill); border-radius: var(--ui-radius-md); }\n.ui-stepper button { color: var(--ui-text); font-size: 22px; min-width: 48px; }\n.ui-stepper button + button { border-left: 1px solid var(--ui-border); }\n.ui-stars { display: flex; justify-content: center; }\n.ui-stars button { font-size: 2rem; color: var(--ui-muted); padding: 0; }\n.ui-stars button[aria-pressed=true] { color: #d87b00; }\n.ui-dialog {\n  box-sizing: border-box; background: var(--ui-surface); color: var(--ui-text);\n  border: 0; border-radius: var(--ui-radius-lg); padding: 24px; width: min(90%,340px); box-shadow: var(--ui-shadow);\n}\n.ui-dialog::backdrop { background: #0005; backdrop-filter: blur(5px); }\n.ui-dialog[data-sheet] { margin: auto auto 0; width: min(100%,500px); border-radius: 24px 24px 0 0; padding-bottom: max(24px,env(safe-area-inset-bottom)); }\n.ui-skeleton { width: 100%; border-radius: 12px; background: var(--ui-fill); height: 14px; }\n.ui-skeleton:first-child { height: 44px; width: 44px; border-radius: 50%; }\n.ui-skeleton:last-child { width: 72%; }\n.ui-meter { accent-color: var(--ui-primary); width: 100%; }\n.ui-ring {\n  display: grid; place-content: center; width: 112px; height: 112px; border-radius: 50%; margin: auto;\n  background: conic-gradient(var(--ui-blue) var(--value),var(--ui-fill) 0);\n}\n.ui-ring strong { width: 90px; height: 90px; background: var(--ui-surface); border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem; }\n.ui-allocation { display: flex; justify-content: space-evenly; flex-wrap: wrap; gap: 14px; align-items: center; }\n.ui-allocation .ui-ring { margin: 0; background: conic-gradient(var(--ui-blue) 0 55%,var(--ui-surface) 55% 55.6%,var(--ui-purple) 55.6% 85%,var(--ui-surface) 85% 85.6%,var(--ui-teal) 85.6% 99.4%,var(--ui-surface) 99.4%); }\n.ui-allocation strong { width: 74px; height: 74px; font-size: 15px; }\n.ui-legend { display: flex; align-items: center; font-size: var(--ui-text-sm); gap: 8px; }\n.ui-legend::before { content: \"\"; height: 9px; width: 9px; background: var(--series); border-radius: 50%; }\n.ui-legend b { margin-left: auto; }\n.ui-spark { display: block; width: 100%; height: 72px; overflow: visible; }\n.ui-bars { height: 108px; display: flex; gap: 3px; align-items: stretch; }\n.ui-bars button {\n  flex: 1; background: none; padding: 0; border: 0; color: var(--ui-muted);\n  font: .8125rem var(--ui-font); display: flex; align-items: center; justify-content: end; flex-direction: column; gap: 4px; cursor: pointer;\n}\n.ui-bars button::before { content: \"\"; height: var(--bar); width: min(70%,26px); background: var(--ui-tint); border-radius: 6px; }\n.ui-bars button:is(:focus,:hover,[aria-pressed=true])::before { background: var(--ui-blue); }\n.ui-heat { display: grid; gap: 4px; grid-template-columns: repeat(7,1fr); }\n.ui-heat span { text-align: center; border-radius: 6px; line-height: 26px; color: var(--ui-text); font-size: .8125rem; background: color-mix(in srgb, var(--ui-teal) var(--volume),var(--ui-bg)); }\n.ui-rank { display: block; height: 8px; border-radius: 8px; background: var(--ui-fill); }\n.ui-rank::before { content: \"\"; width: var(--value); background: var(--series); height: 100%; border-radius: inherit; display: block; }\n.ui-funds { border-collapse: collapse; width: 100%; text-align: right; font: 400 .875rem/1.5 var(--ui-font); font-variant-numeric: tabular-nums; }\n.ui-funds :is(th,td) { padding-block: 7px; }\n.ui-funds :is(td,th):first-child { text-align: left; }\n.ui-funds th { color: var(--ui-muted); font-weight: 400; border-bottom: 1px solid var(--ui-border); }\n:where(.ui-stack,.ui-row,.ui-card,.ui-details,.ui-dialog,.ui-between) :focus-visible {\n  outline: 2px solid var(--ui-primary); outline-offset: 2px;\n}\n@media (prefers-reduced-motion: reduce) {\n  .ui-choice input[role=switch]::before { transition: none; }\n}\n\n\n/* Financial data displays */\n.ui-candles, .ui-positions, .ui-book {\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  color: var(--ui-text);\n  font: 400 var(--ui-text-sm)/1.4 var(--ui-font);\n  font-variant-numeric: tabular-nums;\n}\n.ui-tape {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  justify-content: space-between;\n  gap: var(--ui-space-1);\n  font-size: .75rem;\n  color: var(--ui-muted);\n}\n.ui-tape strong { font-size: var(--ui-text-sm); color: var(--ui-text); }\n.ui-plot { position: relative; margin-block: var(--ui-space-1); }\n.ui-plot svg { display: block; width: 100%; height: 96px; }\n.ui-plot input {\n  position: absolute;\n  inset: 0;\n  margin: 0;\n  width: 100%;\n  height: 100%;\n  opacity: 0;\n  cursor: crosshair;\n}\n.ui-plot:focus-within { outline: 2px solid var(--ui-primary); outline-offset: 2px; }\n.ui-candles output { display: block; margin-top: var(--ui-space-1); font-size: .8125rem; text-align: center; }\n.ui-positions, .ui-book table { border-spacing: 0; width: 100%; text-align: right; }\n.ui-positions caption { color: var(--ui-muted); font-size: .8125rem; text-align: left; }\n.ui-positions thead th, .ui-book thead th { color: var(--ui-muted); font-size: .8125rem; font-weight: 500; }\n.ui-positions th, .ui-positions td { padding: 0; text-align: right; }\n.ui-positions th:first-child { text-align: left; }\n.ui-positions tbody th, .ui-positions td { border-top: 1px solid var(--ui-border); height: 36px; font-weight: 500; }\n.ui-positions button { font: inherit; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ui-primary); cursor: pointer; }\n.ui-positions button:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 1px; }\n.ui-positions [data-change] { color: var(--ui-up); }\n.ui-positions [data-change^=\"-\"] { color: var(--ui-down); }\n.ui-positions [data-change=\"0\"] { color: var(--ui-muted); }\n.ui-book table { border-spacing: 0 3px; table-layout: fixed; }\n.ui-book th, .ui-book td { padding: 6px 4px; text-align: right; }\n.ui-book :is(td, th):nth-child(n+3), .ui-book :is(td, th):first-child { text-align: left; }\n.ui-book :is(td, th):last-child { text-align: right; }\n.ui-book tr {\n  background: linear-gradient(to left, color-mix(in srgb, var(--ui-up) 12%, transparent) var(--ui-bid), transparent var(--ui-bid)) left / 49% 100% no-repeat,\n              linear-gradient(to right, color-mix(in srgb, var(--ui-down) 12%, transparent) var(--ui-ask), transparent var(--ui-ask)) right / 49% 100% no-repeat;\n}\n.ui-book td:nth-child(2) { color: var(--ui-up); padding-right: 7px; font-weight: 600; }\n.ui-book td:nth-child(3) { color: var(--ui-down); padding-left: 7px; font-weight: 600; }\n\n/* 布局示例以容器宽度为准，可放进侧栏或独立页面。 */\n:where(.ui-masonry, .ui-feed, .ui-quick-grid, .ui-playlist, .ui-settings, .ui-carousel) {\n  box-sizing: border-box;\n  width: 100%;\n  min-width: 0;\n  margin: 0;\n  color: var(--ui-text);\n  font: 400 var(--ui-text-sm)/1.45 var(--ui-font);\n  text-align: start;\n  overflow-wrap: anywhere;\n}\n:where(.ui-masonry, .ui-feed, .ui-playlist, .ui-settings, .ui-carousel) :is(button, select, summary) {\n  box-sizing: border-box;\n  min-height: 44px;\n  border: 0;\n  color: inherit;\n  font: inherit;\n  background: none;\n  cursor: pointer;\n}\n:where(.ui-masonry, .ui-feed, .ui-playlist, .ui-settings, .ui-carousel) :focus-visible {\n  outline: 2px solid var(--ui-primary);\n  outline-offset: 2px;\n}\n.ui-masonry { container-type: inline-size; }\n.ui-masonry ul {\n  display: grid;\n  align-items: start;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  column-gap: var(--ui-space-3);\n  padding: 0;\n  margin: 0;\n  list-style: none;\n}\n@container (min-width: 520px) {\n  .ui-masonry ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }\n}\n@container (min-width: 780px) {\n  .ui-masonry ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }\n}\n.ui-masonry ul[data-packed] { grid-auto-rows: 2px; }\n.ui-masonry li { padding-bottom: var(--ui-space-4); }\n.ui-masonry .ui-wallpaper {\n  aspect-ratio: 1.2;\n  border-radius: var(--ui-radius-md);\n  margin-bottom: var(--ui-space-2);\n}\n.ui-masonry li:nth-child(4n + 2) .ui-wallpaper { aspect-ratio: 1.65; }\n.ui-masonry li:nth-child(4n + 3) .ui-wallpaper { aspect-ratio: .91; }\n.ui-masonry li:nth-child(4n) .ui-wallpaper { aspect-ratio: 1.35; }\n.ui-masonry button {\n  display: block;\n  background: var(--ui-tint);\n  padding-inline: var(--ui-space-5);\n  border-radius: 999px;\n  margin-inline: auto;\n  font-weight: 600;\n  color: var(--ui-primary);\n}\n\n/* 壁纸用作独立的示例内容，色彩不承担 UI 状态语义。 */\n.ui-wallpaper[data-art=\"sea\"] {\n  background: radial-gradient(ellipse 125% 92% at 2% 112%, #062290 10%, #039aff 63%, #a9fbff 78%, transparent 79%),\n              radial-gradient(ellipse 75% 140% at 112% -53%, #01178a 45%, #4678ff 78%, #95ecff 98%, transparent),\n              linear-gradient(32deg,#1263ff,#55e8ff 48%,#caffee 75%,#8fcaff);\n}\n.ui-wallpaper[data-art=\"glow\"] {\n  background: radial-gradient(ellipse at 24% 22%,#fff9b4 3%, transparent 52%),\n              radial-gradient(ellipse at 94% 9%,#ff3b72 9%,transparent 59%),\n              linear-gradient(159deg,#ffb223 15%,#ff8b6f 49%,#ef69c3 77%,#a732c1);\n}\n.ui-wallpaper[data-art=\"lavender\"] {\n  background: radial-gradient(ellipse 92% 128% at 126% 99%, #ffbbe2 14%,#a867ff 62%,#f7d4ff 70%,transparent 71%),\n              radial-gradient(ellipse 98% 102% at 2% -9%, #6528db,#7978ff 50%,#adf7ff 80%, transparent 81%),\n              linear-gradient(60deg,#ca9eff,#6241f2 68%,#ffa7e0);\n}\n.ui-wallpaper[data-art=\"mint\"] {\n  background: radial-gradient(ellipse at 19% 80%,#35bbac 1%,transparent 62%),\n              radial-gradient(ellipse at 93% 8%,#75ebba,transparent 65%),\n              linear-gradient(144deg,#3da7de,#e2fc9c 58%,#4ddbbb);\n}\n.ui-wallpaper[data-art=\"blue\"] {\n  background: repeating-radial-gradient(ellipse 72% 143% at -15% 109%, #080841 18%,#153dde 31%,#2ecbff 37%,#291ca1 37.5%,#080841 47%);\n}\n.ui-wallpaper[data-art=\"amber\"] {\n  background: radial-gradient(ellipse 105% 114% at 80% 147%,#b43b00,#ff7600 73%,#ffcc55 74%,transparent),\n              radial-gradient(ellipse 65% 130% at 17% -30%,#ff6c00 0%,#ff9333 50%,#ffeb71 85%,transparent 86%),\n              linear-gradient(132deg,#ff8c40,#f64f15 60%,#ffe4aa);\n}\n.ui-wallpaper[data-art=\"rose\"] {\n  background: radial-gradient(ellipse at 90% 88%,#fddb89 1%,transparent 67%),\n              repeating-radial-gradient(ellipse 85% 115% at 10% 108%,#8b057a 28%,#fa4094 42%,#ffbed8 59%,#c52c9d 60%,#8b057a 67%);\n}\n.ui-wallpaper[data-art=\"ice\"] {\n  background: radial-gradient(ellipse 75% 99% at 100% 103%,#23cfdd,#b9fff0 82%,transparent 83%),\n              linear-gradient(54deg,#417edd,#8dcdf7 35%,#cefeff 75%,#d4d4ff);\n}\n.ui-wallpaper[data-art=\"dune\"] { background: linear-gradient(16deg,#ed823c,#ffdda2 33%,#c94a2a 34%,#ffb265 59%,#fddbdd 60%,#a687ff); }\n.ui-wallpaper[data-art=\"cloud\"] { background: radial-gradient(ellipse at 25% 34%,#e4ffe4 2%,#94d0ff 38%,#7751ee 87%); }\n.ui-wallpaper[data-art=\"iris\"] {\n  background: radial-gradient(ellipse 95% 92% at -6% -2%,#6acaff,#6266ff 37%,#5832ec 78%,#dd67ff 96%,transparent),\n              linear-gradient(139deg,#b62cff,#ff9cde 43%,#683bfd 72%,#280792);\n}\n.ui-wallpaper[data-art=\"aqua\"] { background: linear-gradient(25deg,#078296,#36d394 49%,#d2f2ae 50%,#43d8ed 66%,#107ac4); }\n\n.ui-feed details + details { border-top: 1px solid var(--ui-border); }\n.ui-feed summary {\n  display: flex;\n  align-items: center;\n  gap: var(--ui-space-1);\n  border-radius: var(--ui-radius-sm);\n}\n.ui-feed summary::-webkit-details-marker { display: none; }\n.ui-feed summary::after {\n  content: \"\";\n  width: 6px;\n  height: 6px;\n  margin: 0 var(--ui-space-1);\n  border-right: 1.5px solid var(--ui-muted);\n  border-bottom: 1.5px solid var(--ui-muted);\n  transform: rotate(-45deg);\n}\n.ui-feed details[open] summary::after { transform: rotate(45deg); }\n.ui-feed p { color: var(--ui-muted); margin: 0 0 var(--ui-space-3); }\n.ui-feed small, .ui-playlist small { margin-inline-start: auto; color: var(--ui-muted); font-size: .875em; }\n\n.ui-quick-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--ui-space-2); }\n.ui-quick-grid > div { background: var(--ui-bg); border-radius: var(--ui-radius-md); padding: var(--ui-space-3); }\n.ui-quick-grid dt { display: flex; gap: var(--ui-space-1); align-items: center; color: var(--ui-muted); }\n.ui-quick-grid svg {\n  width: 18px;\n  height: 18px;\n  fill: none;\n  color: var(--ui-primary);\n  stroke: currentColor;\n  stroke-width: 2;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n.ui-quick-grid > div:first-child svg { color: var(--ui-success); }\n.ui-quick-grid > div:nth-child(2) svg { color: var(--ui-danger); fill: currentColor; }\n.ui-quick-grid > div:nth-child(3) svg { fill: currentColor; }\n.ui-quick-grid dd { margin: var(--ui-space-1) 0 0; font-size: var(--ui-text-lg); font-weight: 600; }\n.ui-quick-grid dd small { font-weight: 400; font-size: .62em; color: var(--ui-muted); }\n\n.ui-playlist, .ui-settings { display: grid; }\n.ui-playlist button, .ui-settings label {\n  display: flex;\n  align-items: center;\n  min-height: 52px;\n  gap: var(--ui-space-2);\n  padding: 0 var(--ui-space-3);\n  text-align: start;\n}\n.ui-playlist button { border-radius: var(--ui-radius-md); }\n.ui-playlist .ui-wallpaper { flex: 0 0 36px; height: 36px; border-radius: var(--ui-radius-sm); }\n.ui-playlist button[aria-pressed=\"true\"] { color: var(--ui-primary); font-weight: 600; background: var(--ui-tint); }\n.ui-playlist button[aria-pressed=\"true\"]::after { content: \"✓\"; }\n.ui-settings { background: var(--ui-bg); border-radius: var(--ui-radius-md); }\n.ui-settings label + label { border-top: 1px solid var(--ui-border); }\n.ui-settings select {\n  margin-inline-start: auto;\n  padding-inline: var(--ui-space-2);\n  border-radius: var(--ui-radius-sm);\n  color: var(--ui-primary);\n}\n\n.ui-carousel { position: relative; border-radius: var(--ui-radius-lg); }\n.ui-carousel .ui-wallpaper:not([hidden]) {\n  display: flex;\n  box-sizing: border-box;\n  position: relative;\n  justify-content: space-between;\n  min-height: 176px;\n  border-radius: var(--ui-radius-lg);\n  align-items: flex-end;\n  padding: 100px var(--ui-space-4) var(--ui-space-3);\n  color: white;\n  box-shadow: inset 0 -80px 52px -34px rgb(0 0 0 / 75%);\n}\n.ui-carousel strong { font-size: var(--ui-text-lg); }\n.ui-carousel button {\n  position: absolute;\n  width: 44px;\n  top: calc(50% - 22px);\n  display: grid;\n  place-items: center;\n  padding: 0;\n}\n.ui-carousel button:first-of-type { left: var(--ui-space-1); }\n.ui-carousel button:last-of-type { right: var(--ui-space-1); }\n.ui-carousel button:focus-visible { outline-color: white; border-radius: 50%; }\n.ui-carousel svg {\n  width: 16px;\n  height: 16px;\n  box-sizing: content-box;\n  padding: var(--ui-space-2);\n  background: var(--ui-surface);\n  stroke: var(--ui-text);\n  stroke-width: 1.7;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  fill: none;\n  border-radius: 50%;\n}\n\n\n/* 导航 */\n:is(.ui-tabbar, .ui-breadcrumb, .ui-pagination, .ui-toolbar, .ui-steps, .ui-navbar) {\n  box-sizing: border-box;\n  width: min(100%, 300px);\n  min-width: 0;\n  color: var(--ui-text);\n  font: 400 var(--ui-text-sm)/1.45 var(--ui-font);\n  text-align: center;\n  overflow-wrap: anywhere;\n}\n:where(.ui-tabbar, .ui-breadcrumb, .ui-pagination, .ui-toolbar, .ui-steps, .ui-navbar) button {\n  box-sizing: border-box;\n  min-width: var(--ui-target);\n  min-height: var(--ui-target);\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  border: 0;\n  border-radius: var(--ui-radius-sm);\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  padding: var(--ui-space-1);\n  cursor: pointer;\n}\n:where(.ui-tabbar, .ui-breadcrumb, .ui-pagination, .ui-toolbar, .ui-steps, .ui-navbar) button:focus-visible {\n  outline: 2px solid var(--ui-primary);\n  outline-offset: -2px;\n}\n:where(.ui-tabbar, .ui-breadcrumb, .ui-pagination, .ui-toolbar, .ui-steps, .ui-navbar) button:not(:disabled):active { opacity: .7; }\n:where(.ui-tabbar, .ui-pagination, .ui-navbar) svg {\n  width: 22px;\n  height: 22px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 2;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n:is(.ui-tabbar, .ui-breadcrumb, .ui-pagination, .ui-steps) output { display: block; color: var(--ui-muted); }\n.ui-navbar [hidden], .ui-breadcrumb [hidden] { display: none; }\n\n.ui-tabbar > div, .ui-toolbar > div {\n  display: flex;\n  justify-content: center;\n  padding: var(--ui-space-1);\n  border: 1px solid var(--ui-border);\n  background: var(--ui-surface);\n  border-radius: 99px;\n  margin: var(--ui-space-4) auto 0;\n  box-shadow: var(--ui-shadow);\n}\n.ui-tabbar button {\n  flex: 1;\n  flex-direction: column;\n  gap: var(--ui-space-1);\n  border-radius: 99px;\n  color: var(--ui-muted);\n}\n.ui-tabbar [aria-current], .ui-toolbar [aria-pressed=\"true\"] { color: var(--ui-primary); background: var(--ui-tint); }\n.ui-tabbar [aria-current] { font-weight: 600; }\n\n.ui-breadcrumb > div { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }\n.ui-breadcrumb button { color: var(--ui-primary); }\n.ui-breadcrumb div button + button::before {\n  content: \"\";\n  width: 6px;\n  height: 6px;\n  margin-inline: var(--ui-space-1) var(--ui-space-4);\n  border: solid var(--ui-control-border);\n  border-width: 1.5px 1.5px 0 0;\n  transform: rotate(45deg);\n}\n.ui-breadcrumb [aria-current] { color: var(--ui-text); font-weight: 600; cursor: default; }\n.ui-breadcrumb > button { padding-inline: var(--ui-space-4); background: var(--ui-tint); }\n.ui-breadcrumb output, .ui-steps output { margin-top: var(--ui-space-3); }\n\n.ui-pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ui-space-1); }\n.ui-pagination button { border-radius: 50%; color: var(--ui-primary); font-size: var(--ui-text-base); }\n.ui-pagination [aria-current] { background: var(--ui-primary); color: var(--ui-on-primary); font-weight: 600; }\n.ui-pagination [aria-current]:focus-visible { outline-color: var(--ui-on-primary); outline-offset: -4px; }\n.ui-pagination :disabled { opacity: .4; cursor: not-allowed; }\n.ui-pagination output { width: 100%; margin-top: var(--ui-space-2); }\n\n.ui-toolbar p { margin: 0; font-size: var(--ui-text-lg); }\n.ui-toolbar:has([aria-pressed=\"true\"] b) p { font-weight: 700; }\n.ui-toolbar:has([aria-pressed=\"true\"] i) p { font-style: italic; }\n.ui-toolbar:has([aria-pressed=\"true\"] u) p { text-decoration: underline; }\n.ui-toolbar:has([aria-pressed=\"true\"] s) p { text-decoration: line-through; }\n.ui-toolbar:has([aria-pressed=\"true\"] u):has([aria-pressed=\"true\"] s) p { text-decoration: underline line-through; }\n.ui-toolbar > div { width: fit-content; gap: var(--ui-space-1); }\n.ui-toolbar button { font-size: var(--ui-text-lg); border-radius: 50%; }\n\n.ui-steps ol { display: flex; margin: 0; padding: 0; list-style: none; }\n.ui-steps li { flex: 1; position: relative; }\n.ui-steps li + li::before {\n  content: \"\";\n  position: absolute;\n  top: calc(var(--ui-space-1) + 14px);\n  width: calc(100% - 40px);\n  right: calc(50% + 20px);\n  height: 2px;\n  background: var(--ui-border);\n  pointer-events: none;\n}\n.ui-steps li:has([data-done]) + li::before { background: var(--ui-primary); }\n.ui-steps button { flex-direction: column; gap: var(--ui-space-1); color: var(--ui-muted); }\n.ui-steps span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ui-bg); }\n.ui-steps [data-done] span { background: var(--ui-tint); color: var(--ui-primary); }\n.ui-steps [aria-current] { color: var(--ui-primary); font-weight: 600; }\n.ui-steps [aria-current] span { background: var(--ui-primary); color: var(--ui-on-primary); }\n\n.ui-navbar nav {\n  display: grid;\n  grid-template-columns: 1fr auto 1fr;\n  align-items: center;\n  min-height: var(--ui-target);\n  border-bottom: 1px solid var(--ui-border);\n}\n.ui-navbar strong { grid-column: 2; font-size: var(--ui-text-base); }\n.ui-navbar nav button { color: var(--ui-primary); justify-self: start; }\n.ui-navbar p, .ui-navbar > button {\n  width: 100%;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  min-height: var(--ui-target);\n  margin: 0;\n  padding: var(--ui-space-2) var(--ui-space-3);\n  box-sizing: border-box;\n}\n.ui-navbar span, .ui-navbar > button svg { color: var(--ui-muted); }\n"
+  },
+  "javascript": "// 示例交互只作用于本页，不执行网络请求。\n(() => {\n  const setup = (selector, init) => document.querySelectorAll(selector).forEach(init);\n  setup(\"[data-demo-action]\", button => {\n    button.onclick = () => {\n      const message = button.closest(\".ui-stack\").querySelector(\"[data-demo-status]\");\n      message.textContent = \"已点击\" + button.textContent;\n    };\n  });\n  setup(\".ui-segment\", group => {\n    const choices = group.querySelectorAll(\"button\");\n    choices.forEach(choice => choice.onclick = () => {\n      choices.forEach(item => item.setAttribute(\"aria-pressed\", String(choice === item)));\n      group.nextElementSibling.textContent = choice.dataset.total;\n    });\n  });\n  setup(\"[data-email]\", input => {\n    const hint = input.nextElementSibling;\n    const initial = hint.textContent;\n    function check() {\n      const invalid = input.validity.typeMismatch;\n      input.setAttribute(\"aria-invalid\", String(invalid));\n      hint.className = invalid ? \"ui-error\" : \"ui-hint\";\n      hint.textContent = invalid ? \"邮箱格式有误，请输入完整地址。\" : input.value ? \"邮箱格式正确\" : initial;\n    }\n    input.onblur = check;\n    input.oninput = () => {\n      if (input.getAttribute(\"aria-invalid\") === \"true\") check();\n      else hint.textContent = initial;\n    };\n  });\n  setup(\".ui-range\", slider => {\n    slider.oninput = () => slider.parentNode.querySelector(\"output\").textContent = slider.value + \"%\";\n  });\n  setup(\"textarea[data-count]\", field => {\n    field.oninput = () => field.parentNode.nextElementSibling.textContent = field.value.length + \" / \" + field.maxLength;\n  });\n  setup(\".ui-stepper\", stepper => {\n    const [minus, plus] = stepper.querySelectorAll(\"button\");\n    const count = stepper.previousElementSibling;\n    function step(delta) {\n      const n = Math.min(10, Math.max(1, parseInt(count.textContent, 10) + delta));\n      count.textContent = n + \" 人\";\n      minus.disabled = n === 1;\n      plus.disabled = n === 10;\n    }\n    minus.onclick = () => step(-1);\n    plus.onclick = () => step(1);\n    step(0);\n  });\n  setup(\"[data-cities]\", input => {\n    const result = input.parentNode.nextElementSibling;\n    const cities = result.textContent.split(\"、\");\n    input.oninput = () => result.textContent = cities.filter(s => s.includes(input.value.trim())).join(\"、\") || \"未找到城市\";\n  });\n  setup(\".ui-stars\", stars => {\n    const items = [...stars.children];\n    items.forEach((star, i) => star.onclick = () => {\n      items.forEach((item,j) => {\n        item.setAttribute(\"aria-pressed\", String(j <= i));\n        item.textContent = j <= i ? \"★\" : \"☆\";\n      });\n      stars.nextElementSibling.textContent = (i + 1) + \" / 5 星\";\n    });\n  });\n  setup(\"[data-expand]\", button => {\n    button.onclick = () => {\n      const truncated = button.previousElementSibling.classList.toggle(\"ui-ellipsis\");\n      button.textContent = truncated ? \"展开全文\" : \"收起全文\";\n      button.setAttribute(\"aria-expanded\", String(!truncated));\n    };\n  });\n  setup(\".ui-bars\", group => {\n    const bars = [...group.children];\n    bars.forEach(bar => bar.onclick = bar.onfocus = () => {\n      bars.forEach(item => item.setAttribute(\"aria-pressed\", String(item === bar)));\n      group.previousElementSibling.textContent = bar.dataset.countLabel;\n    });\n  });\n  setup(\"[data-private]\", button => {\n    button.onclick = () => {\n      const hide = button.getAttribute(\"aria-pressed\") !== \"true\";\n      button.setAttribute(\"aria-pressed\", String(hide));\n      button.textContent = hide ? \"显示金额\" : \"隐藏金额\";\n      button.closest(\".ui-stack\").querySelectorAll(\"[data-money]\").forEach(node => {\n        node.textContent = hide ? \"••••••\" : node.dataset.money;\n      });\n    };\n  });\n  setup(\"[data-open]\", button => {\n    const popup = button.nextElementSibling;\n    button.onclick = () => { popup.returnValue = \"\"; popup.showModal(); };\n    popup.onclose = () => popup.nextElementSibling.textContent = \"模拟操作 · \" + (popup.returnValue || \"取消\");\n  });\n  setup(\"[data-filter-reset]\", button => {\n    const [title,note] = button.parentNode.children;\n    button.onclick = () => {\n      const cleared = button.toggleAttribute(\"data-cleared\");\n      title.textContent = cleared ? \"春季产品计划\" : \"没有匹配的项目\";\n      note.textContent = cleared ? \"找到 1 个项目\" : \"试试移除当前筛选条件。\";\n      button.textContent = cleared ? \"恢复筛选\" : \"清除筛选\";\n    };\n  });\n  setup(\"[data-retry], [data-load]\", button => {\n    const retry = button.hasAttribute(\"data-retry\");\n    const display = button.previousElementSibling;\n    const initial = display.cloneNode(true);\n    const label = button.textContent;\n    button.onclick = () => {\n      if (button.hasAttribute(\"data-finished\")) {\n        display.replaceChildren(...initial.cloneNode(true).childNodes);\n        display.className = initial.className;\n        button.removeAttribute(\"data-finished\");\n        button.textContent = label;\n        return;\n      }\n      button.disabled = true;\n      button.textContent = \"正在加载…\";\n      display.setAttribute(\"aria-busy\", \"true\");\n      if (retry) display.textContent = \"\";\n      setTimeout(() => {\n        display.removeAttribute(\"aria-busy\");\n        display.className = \"ui-hint\";\n        display.textContent = retry ? \"列表已刷新，共 3 项\" : \"已加载 · 春季产品计划\";\n        button.textContent = \"重置示例\";\n        button.disabled = false;\n        button.setAttribute(\"data-finished\", \"\");\n      }, 850);\n    };\n  });\n})();\n\n\n;(() => {\n  for (const plot of document.querySelectorAll('.ui-plot[data-ohlc]')) {\n    const bars = JSON.parse(plot.dataset.ohlc);\n    const slider = plot.querySelector('input');\n    const svg = plot.querySelector('svg');\n    const output = plot.parentElement.querySelector('output');\n    if (!bars.length) {\n      output.textContent = '暂无数据';\n      slider.disabled = true;\n      continue;\n    }\n    const low = Math.min(...bars.map(row => row[2]));\n    const high = Math.max(...bars.map(row => row[1]));\n    const y = price => high === low ? 51 : 98 - (price - low) * 94 / (high - low);\n    const step = 300 / bars.length;\n    const x = i => (i + .5) * step;\n    function draw(tag, attrs) {\n      const node = document.createElementNS('http://www.w3.org/2000/svg', tag);\n      for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);\n      svg.append(node);\n      return node;\n    }\n    svg.replaceChildren();\n    draw('path', { d: 'M0 4H300M0 51H300M0 98H300', stroke: 'var(--ui-border)', 'stroke-dasharray': '3 3' });\n    const marker = draw('rect', { y: 0, width: step, height: 102, rx: 4, fill: 'var(--ui-primary)', opacity: .12 });\n    bars.forEach(([open, high, low, close], i) => {\n      const color = open === close ? 'var(--ui-muted)' : close > open ? 'var(--ui-up)' : 'var(--ui-down)';\n      draw('line', { x1: x(i), x2: x(i), y1: y(high), y2: y(low), stroke: color, 'stroke-width': 1.5 });\n      draw('rect', { x: x(i) - step * .28, width: step * .56, y: Math.min(y(open), y(close)),\n        height: Math.max(1.5, Math.abs(y(open) - y(close))), fill: color, rx: 1.5 });\n    });\n    slider.max = bars.length - 1;\n    function selectBar() {\n      const i = slider.valueAsNumber;\n      const minutes = 570 + i;\n      const time = [Math.floor(minutes / 60), minutes % 60].map(n => String(n).padStart(2, '0')).join(':');\n      const [open, high, low, close] = bars[i];\n      marker.setAttribute('x', i * step);\n      output.textContent = time + '　开 ' + open + '　高 ' + high + '　低 ' + low + '　收 ' + close;\n      slider.setAttribute('aria-valuetext', output.textContent + ' 元');\n    }\n    slider.addEventListener('input', selectBar);\n    selectBar();\n  }\n\n  for (const table of document.querySelectorAll('.ui-positions')) {\n    const header = table.querySelector('[aria-sort]');\n    const button = header.querySelector('button');\n    const body = table.tBodies[0];\n    const change = row => Number(row.querySelector('[data-change]').dataset.change);\n    button.addEventListener('click', () => {\n      const ascending = header.getAttribute('aria-sort') === 'descending';\n      const sorted = [...body.rows].sort((a, b) => (ascending ? 1 : -1) * (change(a) - change(b)));\n      body.append(...sorted);\n      header.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');\n      button.querySelector('span').textContent = ascending ? '↑' : '↓';\n    });\n  }\n})();\n\n(() => {\n  document.querySelectorAll(\".ui-masonry\").forEach(gallery => {\n    const list = gallery.querySelector(\"ul\");\n    const toggle = gallery.querySelector(\"button\");\n    const extras = list.querySelectorAll(\"[hidden]\");\n    // Grid 为每个条目寻找下一个空位；只调整行跨度，保留阅读顺序。\n    if (\"ResizeObserver\" in window) {\n      list.dataset.packed = \"\";\n      const resize = new ResizeObserver(entries => {\n        for (const entry of entries) {\n          const height = entry.target.getBoundingClientRect().height;\n          if (height) entry.target.style.gridRowEnd = \"span \" + Math.ceil(height / 2);\n        }\n      });\n      for (const item of list.children) resize.observe(item);\n    }\n    if (!toggle) return;\n    const label = toggle.textContent;\n    toggle.addEventListener(\"click\", () => {\n      const expand = toggle.getAttribute(\"aria-expanded\") === \"false\";\n      extras.forEach(item => { item.hidden = !expand; });\n      toggle.setAttribute(\"aria-expanded\", String(expand));\n      toggle.textContent = expand ? \"收起\" : label;\n    });\n  });\n\n  document.querySelectorAll(\".ui-playlist\").forEach(list => {\n    const buttons = list.querySelectorAll(\"button\");\n    for (const button of buttons) {\n      button.addEventListener(\"click\", () => {\n        buttons.forEach(item => item.setAttribute(\"aria-pressed\", String(item === button)));\n      });\n    }\n  });\n\n  document.querySelectorAll(\".ui-carousel\").forEach(carousel => {\n    const slides = [...carousel.querySelector(\"[aria-live]\").children];\n    let current = slides.findIndex(slide => !slide.hidden);\n    carousel.querySelectorAll(\"button\").forEach((button, i) => {\n      button.addEventListener(\"click\", () => {\n        current = (current + (i ? 1 : -1) + slides.length) % slides.length;\n        slides.forEach((slide, index) => { slide.hidden = index !== current; });\n      });\n    });\n  });\n})();\n\n\n// 导航示例只切换本地视图，不修改宿主页面的地址。\n(() => {\n  const buttons = node => [...node.querySelectorAll(\"button\")];\n  function current(items, target, type) {\n    for (const item of items) {\n      if (item === target) item.setAttribute(\"aria-current\", type);\n      else item.removeAttribute(\"aria-current\");\n    }\n  }\n\n  document.querySelectorAll(\".ui-tabbar, .ui-steps\").forEach(view => {\n    const items = buttons(view);\n    const steps = view.matches(\".ui-steps\");\n    items.forEach((item, index) => item.addEventListener(\"click\", () => {\n      current(items, item, steps ? \"step\" : \"page\");\n      if (steps) items.forEach((button, i) => button.toggleAttribute(\"data-done\", i < index));\n      view.querySelector(\"output\").textContent = item.dataset.summary;\n    }));\n  });\n\n  document.querySelectorAll(\".ui-breadcrumb\").forEach(view => {\n    const path = buttons(view.querySelector(\"div\"));\n    const child = view.querySelector(\":scope > button\");\n    const summary = view.querySelector(\"output\");\n    let level = path.length - 1;\n    function visit(index) {\n      level = index;\n      current(path, path[level], \"location\");\n      path.forEach((item, i) => {\n        item.hidden = i > level;\n        item.disabled = i === level;\n      });\n      child.hidden = level === path.length - 1;\n      if (!child.hidden) child.textContent = \"打开\" + path[level + 1].textContent;\n      summary.hidden = !child.hidden;\n      (child.hidden ? path[level - 1] : child).focus();\n    }\n    path.forEach((item, index) => item.addEventListener(\"click\", () => visit(index)));\n    child.addEventListener(\"click\", () => visit(level + 1));\n  });\n\n  document.querySelectorAll(\".ui-pagination\").forEach(view => {\n    const items = buttons(view);\n    const previous = items.shift();\n    const next = items.pop();\n    const pageSize = 10;\n    const total = 26;\n    let page = items.findIndex(item => item.hasAttribute(\"aria-current\"));\n    function go(index) {\n      if (!items[index]) return;\n      page = index;\n      current(items, items[page], \"page\");\n      previous.disabled = page === 0;\n      next.disabled = page === items.length - 1;\n      const first = page * pageSize + 1;\n      const last = Math.min((page + 1) * pageSize, total);\n      view.querySelector(\"output\").textContent = `第 ${first}–${last} 张，共 ${total} 张`;\n      items[page].focus();\n    }\n    previous.addEventListener(\"click\", () => go(page - 1));\n    next.addEventListener(\"click\", () => go(page + 1));\n    items.forEach((item, index) => item.addEventListener(\"click\", () => go(index)));\n  });\n\n  document.querySelectorAll(\".ui-toolbar\").forEach(view => {\n    const items = buttons(view);\n    items.forEach((item, index) => {\n      item.addEventListener(\"click\", () => {\n        item.setAttribute(\"aria-pressed\", String(item.getAttribute(\"aria-pressed\") !== \"true\"));\n      });\n      item.addEventListener(\"focus\", () => items.forEach(button => {\n        button.tabIndex = button === item ? 0 : -1;\n      }));\n      item.addEventListener(\"keydown\", event => {\n        const targets = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: items.length - 1 };\n        if (!Object.hasOwn(targets, event.key)) return;\n        event.preventDefault();\n        items[(targets[event.key] + items.length) % items.length].focus();\n      });\n    });\n  });\n\n  document.querySelectorAll(\".ui-navbar\").forEach(view => {\n    const [back, open] = buttons(view);\n    function navigate(detail) {\n      back.hidden = !detail;\n      open.hidden = detail;\n      view.querySelector(\"p\").hidden = !detail;\n      view.querySelector(\"strong\").textContent = detail ? open.textContent : back.textContent;\n      (detail ? back : open).focus();\n    }\n    back.addEventListener(\"click\", () => navigate(false));\n    open.addEventListener(\"click\", () => navigate(true));\n  });\n})();\n"
+}

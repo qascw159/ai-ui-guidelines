@@ -8,7 +8,7 @@ TOKENS = Path(__file__).resolve().parents[1] / "styles" / "tokens.css"
 CHECKS = [
     (fg, bg, 4.5)
     for bg in ("bg", "surface")
-    for fg in ("text", "muted", "primary", "danger")
+    for fg in ("text", "muted", "primary", "danger", "red", "green")
 ] + [
     ("on-primary", "primary", 4.5),
     ("on-danger", "danger", 4.5),

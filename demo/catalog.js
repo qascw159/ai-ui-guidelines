@@ -1,7 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const root = document.documentElement;
-const dialog = $("dialog");
-const articles = [...document.querySelectorAll("article")];
+const dialog = $("#source-dialog");
+const articles = [...document.querySelectorAll(".grid > article[data-id]")];
 let timer;
 
 function notify(message) {
@@ -10,76 +10,99 @@ function notify(message) {
   timer = setTimeout(() => { $("#toast").textContent = ""; }, 2400);
 }
 
-function showCode(title, text) {
+function showCode(title, text, usage = "") {
+  $("#usage").textContent = usage;
+  $("#usage").hidden = !usage;
+  $("#dependencies").hidden = !usage;
   $("#dialog-title").textContent = title;
-  $("dialog code").textContent = text;
-  $("dialog [role=status]").textContent = "";
+  $("#source-dialog code").textContent = text;
+  $("#source-dialog [role=status]").textContent = "";
   if (!dialog.open) dialog.showModal();
 }
 
 async function copy(text) {
   try {
     await navigator.clipboard.writeText(text);
-    if (dialog.open) $("dialog [role=status]").textContent = "已复制";
+    if (dialog.open) $("#source-dialog [role=status]").textContent = "已复制";
     else notify("已复制到剪贴板");
   } catch {
     showCode("请手动复制", text);
     const range = document.createRange();
-    range.selectNodeContents($("dialog code"));
+    range.selectNodeContents($("#source-dialog code"));
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    $("dialog [role=status]").textContent = "请使用系统复制功能";
+    $("#source-dialog [role=status]").textContent = "请使用系统复制功能";
   }
 }
-$("#copy-source").onclick = () => copy($("dialog code").textContent);
+$("#copy-source").onclick = () => copy($("#source-dialog code").textContent);
 $("#prompt").onclick = () => copy($("#prompt-text").textContent.trim());
 
-for (const article of articles) {
-  const heading = article.querySelector("h3");
-  const title = heading.textContent.trim();
-  const html = article.querySelector(".sample").innerHTML.trim().replace(/^ {12}/gm, "");
-  const button = document.createElement("button");
-  button.className = "source";
-  button.type = "button";
-  button.setAttribute("aria-label", "查看" + title + "代码");
-  button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#code"/></svg>代码';
-  button.onclick = () => showCode(title + " · HTML", html);
-  heading.append(button);
-  article.dataset.search = (title + " " + html).toLowerCase();
-}
-$("#buttons").onclick = event => {
-  if (event.target.matches("button")) notify("示例操作 · " + event.target.textContent);
-};
-const email = $("#email");
-const hint = $("#email-note");
-const initialHint = hint.textContent;
-function checkEmail() {
-  const invalid = email.validity.typeMismatch;
-  email.setAttribute("aria-invalid", String(invalid));
-  hint.className = invalid ? "ui-error" : "ui-hint";
-  hint.textContent = invalid ? "邮箱格式有误，请输入完整地址。" : email.value ? "邮箱格式正确。" : initialHint;
-}
-email.onblur = checkEmail;
-email.oninput = () => {
-  if (email.getAttribute("aria-invalid") === "true") checkEmail();
-  else hint.textContent = initialHint;
-};
+const labels = { type: "Typography", market: "Market", segment: "Segmented Control", bars: "Bar Chart", allocation: "Donut Chart", numeric: "Numbers", code: "Code Block", rank: "Bar Ranking", trend: "Area Chart", modal: "Dialog", sheet: "Action Sheet", heatmap: "Heatmap", candlestick: "Candlestick", avatars: "Avatar Group" };
+const categories = ["全部", "基础", "表单", "排版", "图表", "金融", "布局", "导航", "反馈"];
+const search = $("#search");
+let currentCategory = "全部";
 
-const search = $("[type=search]");
-search.oninput = () => {
-  const query = search.value.trim().toLowerCase();
-  for (const article of articles) article.hidden = !article.dataset.search.includes(query);
-  $("#empty").hidden = articles.some(article => !article.hidden);
-};
+for (const article of articles) {
+  const sample = article.querySelector(".sample");
+  const metadata = [...sample.childNodes].find(node => node.nodeType === Node.COMMENT_NODE);
+  const info = JSON.parse(metadata.data.trim().slice("component".length));
+  const html = sample.innerHTML.replace(/<!--[\s\S]*?-->/g, "").trim();
+  const heading = document.createElement("h2");
+  heading.textContent = info.name;
+  const label = document.createElement("small");
+  label.textContent = labels[info.id] || info.id[0].toUpperCase() + info.id.slice(1);
+  const button = document.createElement("button");
+  button.className = "icon-btn source";
+  button.type = "button";
+  button.setAttribute("aria-label", "查看" + info.name + "代码");
+  button.title = "查看代码";
+  button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#code"/></svg>';
+  button.onclick = () => showCode(info.name + " · " + info.id, html, info.usage + "  状态 · " + info.states.join(" / "));
+  article.dataset.category = info.category;
+  article.dataset.search = [info.name, info.category, info.id, label.textContent].join(" ").toLowerCase();
+  heading.append(label, button);
+  article.prepend(heading);
+}
+
+function filter() {
+  const query = search.value.toLowerCase().replace(/\s/g, "");
+  for (const article of articles) {
+    const match = currentCategory === "全部" || currentCategory === article.dataset.category;
+    article.hidden = !(match && article.dataset.search.replace(/\s/g, "").includes(query));
+  }
+  const count = articles.filter(article => !article.hidden).length;
+  $("#count").textContent = count + " 个组件";
+  $("#empty").hidden = count > 0;
+  $("#market-colors").hidden = !articles.some(a => !a.hidden && a.dataset.category === "金融");
+  for (const item of $("#filters").children) {
+    item.setAttribute("aria-pressed", String(item.dataset.category === currentCategory));
+  }
+}
+for (const category of categories) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.category = category;
+  button.textContent = category;
+  button.onclick = () => { currentCategory = category; filter(); };
+  $("#filters").append(button);
+}
+search.oninput = filter;
 $("#empty button").onclick = () => {
+  currentCategory = "全部";
   search.value = "";
-  search.oninput();
+  filter();
   search.focus();
 };
+$("#market-colors").onclick = () => {
+  const global = root.dataset.market !== "global";
+  root.dataset.market = global ? "global" : "cn";
+  $("#market-colors").textContent = "涨跌配色 · " + (global ? "绿涨红跌" : "红涨绿跌") + " ⇄";
+};
+filter();
 
 const groups = {
-  "颜色": ["bg", "surface", "text", "muted", "border", "control-border", "primary", "on-primary", "tint", "danger", "on-danger", "danger-bg", "success", "success-bg"],
+  "颜色": ["bg", "surface", "text", "muted", "border", "control-border", "primary", "on-primary", "tint", "danger", "on-danger", "danger-bg", "success", "success-bg", "fill", "red", "green", "blue", "purple", "orange", "teal"],
   "字号": ["text-sm", "text-base", "text-lg", "text-xl"],
   "间距": Array.from({ length: 8 }, (_, i) => "space-" + (i + 1)),
   "圆角": ["radius-sm", "radius-md", "radius-lg"]
@@ -133,13 +156,23 @@ theme.onclick = () => {
 
 function navigate() {
   const panels = new Map([["#library", "components"], ["#variables", "tokens"], ["#rules", "guide"]]);
+  if (location.hash === "#top") { window.scrollTo(0,0); return; }
   const route = panels.has(location.hash) ? location.hash : "#library";
-  for (const link of document.querySelectorAll("nav a")) {
+  const titles = {
+    "#library": ["界面组件库", "以 Apple 设计原则为基础，提供 " + articles.length + " 个可复用组件。"],
+    "#variables": ["设计规范", "统一配色、文字层级、间距和交互反馈。"],
+    "#rules": ["AI 接入", "把视觉规范、组件代码和验收要求交给 AI。"]
+  };
+  [$("h1").textContent, $("#intro").textContent] = titles[route];
+  document.title = titles[route][0] + " · AI UI Guidelines";
+  window.scrollTo(0,0);
+  for (const link of document.querySelectorAll(".masthead nav a")) {
     if (link.hash === route) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
   for (const [key, id] of panels) document.getElementById(id).hidden = route !== key;
 }
+$("footer a").onclick = event => {event.preventDefault(); window.scrollTo(0,0); $(".brand").focus();};
 window.addEventListener("hashchange", navigate);
 renderTokens();
 navigate();

@@ -1,0 +1,23 @@
+# AI UI Guidelines
+
+> 以 Apple Human Interface Guidelines 为主要参考的独立 Web 组件库。用同一版本的 CSS 和 HTML 复用视觉与结构，用业务代码补齐实际交互。
+
+## 获取
+
+- [完整 ZIP](https://github.com/qascw159/ai-ui-guidelines/archive/refs/heads/main.zip) 下载后解压，打开 index.html 预览。需要可重复构建时固定 Git 提交并使用该版本下的全部文件。
+- [单文件预览](https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/preview.html) 保存为 HTML 后用浏览器打开。
+- [AI 执行步骤](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/AGENTS.md) 从任务拆分到验收。
+- [页面视觉规范](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/DESIGN.md) 页面布局、交互反馈与检查清单。
+- [文字、图表与金融数据](https://github.com/qascw159/ai-ui-guidelines/blob/main/DESIGN.md#文字图表与金融数据) 图表标注摘要和单位，金融数据标明币种和比较基准。默认 data-market="cn" 红涨绿跌，data-market="global" 绿涨红跌。演示标明「模拟数据」。
+
+## 单文件接入
+
+下载 [ui.json](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/ui.json)。组件清单和视觉变量之外，还包含 styles["tokens.css"]、styles["components.css"] 与 javascript。按上述顺序将两个 CSS 字符串写入本地样式文件，按需移植交互代码。若已采用单文件接入，无需重复下载样式和脚本。
+
+## 按源文件接入
+
+1. [机器可读清单](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/ui.json) 读取 guidelines、tokens 与 components。按 usage 选择组件，保留 id、html 的语义结构与类名，按 states 检查状态。
+2. [视觉变量](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/styles/tokens.css) 首先引入。根元素使用 data-theme="light" 或 data-theme="dark"。
+3. [组件样式](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/styles/components.css) 随后引入。复用类名与 CSS 变量，按项目需要连接数据和事件。
+4. [示例交互](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/styles/behaviors.js) 在 DOM 就绪后加载，或移植为框架事件。
+5. [参考页面源码](https://github.com/qascw159/ai-ui-guidelines/blob/main/index.html) 在本地运行预览，对照相同组件状态，检查 360、768 和 1440 px 下的布局、两种主题和键盘交互。

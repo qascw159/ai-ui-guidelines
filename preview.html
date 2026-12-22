@@ -1,0 +1,1966 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-market="cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI UI Guidelines · 组件库</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDgwIDI2OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idG9wIiB4Mj0iLjg1IiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM4OWNkZmYiLz48c3RvcCBvZmZzZXQ9Ii40NyIgc3RvcC1jb2xvcj0iIzQ2N2RmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE0M2FkZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2lkZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM1Mzg5ZmYiLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iIzI0NTlmYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzEwM2JkNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzM3NmJmZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ2xhc3MiIHgyPSIuMyIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjYWZjY2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0iYmx1ciIgeD0iLTYwJSIgeT0iLTEwMCUiIHdpZHRoPSIyMjAlIiBoZWlnaHQ9IjMyMCUiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjExIi8+PC9maWx0ZXI+CiAgICA8cGF0aCBpZD0iZmFjZSIgZD0iTS0xMTQgLTkgLTE4IC01N1EwIC02NiAxOCAtNTdMMTE0IC05UTEzMiAwIDExNCA5TDE4IDU3UTAgNjYgLTE4IDU3TC0xMTQgOVEtMTMyIDAgLTExNCAtOVoiLz4KICAgIDxwYXRoIGlkPSJlZGdlIiBkPSJNLTEyMyAwVjlRLTEyMyAxNCAtMTE0IDE4TC0xOCA2NlEwIDc1IDE4IDY2TDExNCAxOFExMjMgMTQgMTIzIDlWMCIvPgogICAgPGcgaWQ9ImxheWVyIj4KICAgICAgPHVzZSBocmVmPSIjZWRnZSIgZmlsbD0iI2FlY2NmZiIgc3Ryb2tlPSIjNzhhMmZmIi8+CiAgICAgIDx1c2UgaHJlZj0iI2ZhY2UiIGZpbGw9InVybCgjZ2xhc3MpIiBzdHJva2U9IiM3NGEwZmYiLz4KICAgICAgPHVzZSBocmVmPSIjZmFjZSIgdHJhbnNmb3JtPSJzY2FsZSguOTUpIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPC9nPgogICAgPHBhdGggaWQ9InBsdXMiIGQ9Ik0tNSAwSDVNMCAtNVY1IiBzdHJva2U9IiM3MDlmZmYiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPC9kZWZzPgogIDxnIHN0cm9rZT0iIzc1OWZmZiIgc3Ryb2tlLWRhc2hhcnJheT0iNCA1IiBvcGFjaXR5PSIuOCI+CiAgICA8cGF0aCBkPSJtMjggMTMwIDMzMiAtMTY2TTY4IDI1NCA0NTggNTlNMjMgNDggNDI0IDI0OE01NCAtMTAgNDQ5IDE4OCIvPgogICAgPHBhdGggZD0iTTExNiA4OVYxOTlNMzYyIDg5VjE5OU0yMzkgMTlWMjQ2Ii8+CiAgPC9nPgogIDx1c2UgaHJlZj0iI3BsdXMiIHg9IjcwIiB5PSIxMDkiLz48dXNlIGhyZWY9IiNwbHVzIiB4PSIzODgiIHk9IjIzMCIvPjx1c2UgaHJlZj0iI3BsdXMiIHg9IjM5NiIgeT0iOTEiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzkgMTc4KSI+CiAgICA8dXNlIGhyZWY9IiNmYWNlIiBmaWxsPSIjM2E2NGY4IiBvcGFjaXR5PSIuMjQiIGZpbHRlcj0idXJsKCNibHVyKSIgeT0iMTYiLz4KICAgIDx1c2UgaHJlZj0iI2xheWVyIi8+CiAgICA8dXNlIGhyZWY9IiNmYWNlIiBmaWxsPSIjNWU5MWZmIiBvcGFjaXR5PSIuNSIgZmlsdGVyPSJ1cmwoI2JsdXIpIiB5PSItMTciLz4KICAgIDx1c2UgaHJlZj0iI2xheWVyIiB5PSItNDciLz4KICAgIDx1c2UgaHJlZj0iI2ZhY2UiIGZpbGw9IiMxMDQ4ZmMiIG9wYWNpdHk9Ii41OCIgZmlsdGVyPSJ1cmwoI2JsdXIpIiB5PSItNjQiLz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgLTk0KSI+CiAgICAgIDx1c2UgaHJlZj0iI2VkZ2UiIGZpbGw9InVybCgjc2lkZSkiIHN0cm9rZT0iIzE5NGZkZiIvPgogICAgICA8dXNlIGhyZWY9IiNmYWNlIiBmaWxsPSJ1cmwoI3RvcCkiIHN0cm9rZT0iIzJlNzRmZiIvPgogICAgICA8dXNlIGhyZWY9IiNmYWNlIiB0cmFuc2Zvcm09InNjYWxlKC45OCkiIHN0cm9rZT0iI2JhZTFmZiIgc3Ryb2tlLW9wYWNpdHk9Ii42NSIvPgogICAgICA8ZyB0cmFuc2Zvcm09Im1hdHJpeCguOTQgLjQ3IC0uOTQgLjQ3IDAgMCkiIGZpbGw9IndoaXRlIj4KICAgICAgICA8cmVjdCB3aWR0aD0iMjkiIGhlaWdodD0iMjkiIHJ4PSI2IiB4PSItMzMiIHk9Ii0zMyIvPgogICAgICAgIDxyZWN0IHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjYiIHg9Ii0zMyIgeT0iNCIvPgogICAgICAgIDxyZWN0IHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjYiIHg9IjQiIHk9IjQiLz4KICAgICAgICA8cGF0aCBkPSJNMTkgLTQyUTIxIC0yMyA0MCAtMjFRMjEgLTE4IDE5IDFRMTYgLTE4IC0zIC0yMVExNiAtMjMgMTkgLTQyIi8+CiAgICAgIDwvZz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=" type="image/svg+xml">
+  <style>
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --ui-bg: #f5f5f7;
+  --ui-surface: #ffffff;
+  --ui-text: #1d1d1f;
+  --ui-muted: #66666e;
+  --ui-fill: #ededf1;
+  --ui-border: #dfdfe4;
+  --ui-control-border: #86868e;
+  --ui-primary: #0066cc;
+  --ui-on-primary: #ffffff;
+  --ui-tint: #eaf3ff;
+  --ui-danger: #c62729;
+  --ui-on-danger: #ffffff;
+  --ui-danger-bg: #ffefee;
+  --ui-success: #087847;
+  --ui-success-bg: #e0f8eb;
+  --ui-red: #cd3039;
+  --ui-green: #087949;
+  --ui-shadow: 0 2px 8px #00000015, 0 1px 3px #00000014;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ui-bg: #101012;
+  --ui-surface: #1c1c1e;
+  --ui-text: #f5f5f7;
+  --ui-muted: #b7b7be;
+  --ui-fill: #303034;
+  --ui-border: #414146;
+  --ui-control-border: #939398;
+  --ui-primary: #77baff;
+  --ui-on-primary: #001e40;
+  --ui-tint: #162d4a;
+  --ui-danger: #ff9993;
+  --ui-on-danger: #440b18;
+  --ui-danger-bg: #482130;
+  --ui-success: #71e0ac;
+  --ui-success-bg: #123d37;
+  --ui-red: #ff8585;
+  --ui-green: #50d697;
+  --ui-shadow: 0 2px 8px #0005;
+}
+:root {
+  --ui-font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Segoe UI", Arial, "Noto Sans CJK SC", sans-serif;
+  --ui-text-sm: .875rem;
+  --ui-text-base: 1.0625rem;
+  --ui-text-lg: 1.25rem;
+  --ui-text-xl: 2.125rem;
+  --ui-radius-sm: 8px;
+  --ui-radius-md: 12px;
+  --ui-radius-lg: 20px;
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 20px;
+  --ui-space-6: 24px;
+  --ui-space-7: 28px;
+  --ui-space-8: 32px;
+  --ui-target: 44px;
+  --ui-blue: #007aff;
+  --ui-teal: #24bbb3;
+  --ui-purple: #8662ed;
+  --ui-orange: #ff9500;
+}
+</style>
+  <style>
+/* These classes can be used without the demo page's global reset. */
+:where(.ui-button, .ui-field, .ui-input, .ui-badge, .ui-card, .ui-notice, .ui-stack, .ui-row, .ui-error, .ui-hint) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  font: 400 var(--ui-text-base)/1.5 var(--ui-font);
+  color: var(--ui-text);
+  overflow-wrap: anywhere;
+}
+.ui-stack, .ui-field { display: flex; flex-direction: column; gap: var(--ui-space-4); }
+.ui-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-3); }
+.ui-button, .ui-input {
+  padding: var(--ui-space-2) var(--ui-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-md);
+  min-height: var(--ui-target);
+}
+.ui-button {
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-2);
+  font-size: var(--ui-text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--ui-primary);
+  color: var(--ui-on-primary);
+}
+.ui-button--secondary { background: var(--ui-tint); color: var(--ui-primary); }
+.ui-button--danger { background: var(--ui-danger); color: var(--ui-on-danger); }
+.ui-button:not(:disabled, [aria-busy="true"]):hover { box-shadow: inset 0 0 0 100vmax rgb(0 0 0 / 7%); }
+.ui-button:not(:disabled, [aria-busy="true"]):active { box-shadow: inset 0 0 0 100vmax rgb(0 0 0 / 14%); }
+.ui-button:disabled, .ui-input:disabled { cursor: not-allowed; opacity: .55; }
+.ui-button[aria-busy="true"] { cursor: progress; opacity: .85; }
+.ui-field { gap: var(--ui-space-2); font-size: var(--ui-text-sm); font-weight: 600; }
+.ui-input { width: 100%; background: var(--ui-surface); border-color: var(--ui-control-border); padding-inline: var(--ui-space-3); }
+.ui-input::placeholder { color: var(--ui-muted); opacity: 1; }
+.ui-input:focus { border-color: var(--ui-primary); }
+.ui-button:focus-visible, .ui-input:focus-visible {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 3px;
+}
+.ui-input[aria-invalid="true"] { border-color: var(--ui-danger); }
+.ui-hint, .ui-error { font-size: var(--ui-text-sm); color: var(--ui-muted); }
+.ui-error { color: var(--ui-danger); }
+.ui-badge {
+  display: inline-block;
+  font-size: var(--ui-text-sm);
+  font-weight: 500;
+  padding: var(--ui-space-1) var(--ui-space-3);
+  border-radius: 999px;
+  background: var(--ui-tint);
+  color: var(--ui-primary);
+}
+.ui-badge--success { background: var(--ui-success-bg); color: var(--ui-success); }
+.ui-badge--danger { background: var(--ui-danger-bg); color: var(--ui-danger); }
+.ui-notice {
+  background: var(--ui-tint);
+  color: var(--ui-text);
+  border-inline-start: 3px solid var(--ui-primary);
+  border-radius: var(--ui-radius-sm);
+  padding: var(--ui-space-3) var(--ui-space-4);
+  font-size: var(--ui-text-sm);
+}
+.ui-card {
+  padding: var(--ui-space-5);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+}
+
+/* Theme-aware market colors stay separate from success and error. */
+:root, [data-theme], [data-market] { --ui-up: var(--ui-red); --ui-down: var(--ui-green); }
+[data-market="global"], [data-market="global"] [data-theme] { --ui-up: var(--ui-green); --ui-down: var(--ui-red); }
+.ui-up { color: var(--ui-up); }
+.ui-down { color: var(--ui-down); }
+.ui-data { font-variant-numeric: tabular-nums; }
+.ui-button { padding-inline: var(--ui-space-5); font-size: .9375rem; }
+.ui-button--plain { color: var(--ui-primary); background: transparent; }
+.ui-action {
+  min-height: var(--ui-target); min-width: var(--ui-target); border: 0;
+  background: transparent; color: var(--ui-primary); font: 500 var(--ui-text-sm)/1.4 var(--ui-font);
+  padding: 0 6px; cursor: pointer; border-radius: var(--ui-radius-sm);
+}
+.ui-action:disabled { cursor: not-allowed; opacity: .5; }
+.ui-action:hover:enabled { background: var(--ui-tint); }
+.ui-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ui-stack > *, .ui-row > * { min-width: 0; max-width: 100%; }
+.ui-compact { gap: var(--ui-space-2); }
+.ui-center { justify-content: center; text-align: center; align-items: center; }
+.ui-heading { font: 650 var(--ui-text-lg)/1.3 var(--ui-font); margin: 0; letter-spacing: -.02em; }
+.ui-title { font: 700 var(--ui-text-xl)/1.18 var(--ui-font); margin: 0; letter-spacing: -.03em; }
+.ui-body { font: 400 var(--ui-text-base)/1.6 var(--ui-font); margin: 0; }
+.ui-caption { color: var(--ui-muted); font: 400 .8125rem/1.45 var(--ui-font); margin: 0; }
+.ui-quote { border-inline-start: 3px solid var(--ui-primary); margin: 0; padding-inline-start: var(--ui-space-4); }
+.ui-ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ui-code { margin: 0; background: var(--ui-bg); padding: 14px; font: .875rem/1.7 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: var(--ui-radius-md); }
+.ui-avatars { display: flex; padding-inline-start: 12px; }
+.ui-avatars span {
+  width: 48px; height: 48px; display: grid; place-items: center; font-weight: 600;
+  color: white; background: #4759c1; border-radius: 50%; margin-inline-start: -12px;
+  border: 3px solid var(--ui-surface); font-size: 15px;
+}
+.ui-avatars span:nth-child(2) { background: #047873; }
+.ui-avatars span:nth-child(3) { background: #b34d15; }
+.ui-avatars span:last-child { background: var(--ui-fill); color: var(--ui-text); }
+.ui-details { font: 400 var(--ui-text-sm)/1.5 var(--ui-font); }
+.ui-details summary { padding-block: 12px; font-weight: 600; cursor: pointer; }
+.ui-details + .ui-details { border-top: 1px solid var(--ui-border); }
+.ui-segment {
+  display: flex; align-items: stretch; border-radius: var(--ui-radius-md);
+  background: var(--ui-fill); padding: 3px; gap: 2px;
+}
+.ui-segment button {
+  flex: 1; min-width: 0; min-height: var(--ui-target); padding: 4px 8px; background: none;
+  border: none; border-radius: 10px; color: var(--ui-text); font: 500 var(--ui-text-sm)/1.35 var(--ui-font); cursor: pointer;
+}
+.ui-segment button[aria-pressed=true] { background: var(--ui-surface); box-shadow: var(--ui-shadow); font-weight: 600; }
+.ui-choice { display: flex; gap: 10px; align-items: center; min-height: var(--ui-target); cursor: pointer; }
+.ui-choice input { width: 21px; height: 21px; margin: 0; accent-color: var(--ui-primary); }
+.ui-choice input[role=switch] {
+  appearance: none; display: flex; align-items: center; width: 51px; height: 31px; border-radius: 100px;
+  padding: 2px; background: var(--ui-control-border); cursor: pointer; margin-inline-start: auto;
+}
+.ui-choice input[role=switch]::before {
+  content: ""; width: 27px; height: 27px; background: white; border-radius: 50%;
+  box-shadow: 0 1px 4px #0003; transition: transform .18s ease;
+}
+.ui-choice input[role=switch]:checked { background: #27bc57; }
+.ui-choice input[role=switch]:checked::before { transform: translateX(20px); }
+.ui-choice svg { flex: none; width: 30px; height: 30px; border-radius: 8px; color: white; background: var(--ui-blue); }
+.ui-choice + .ui-choice { border-top: 1px solid var(--ui-border); }
+.ui-range { min-height: var(--ui-target); accent-color: var(--ui-primary); width: 100%; cursor: pointer; margin: 0; }
+.ui-stepper { display: inline-flex; background: var(--ui-fill); border-radius: var(--ui-radius-md); }
+.ui-stepper button { color: var(--ui-text); font-size: 22px; min-width: 48px; }
+.ui-stepper button + button { border-left: 1px solid var(--ui-border); }
+.ui-stars { display: flex; justify-content: center; }
+.ui-stars button { font-size: 2rem; color: var(--ui-muted); padding: 0; }
+.ui-stars button[aria-pressed=true] { color: #d87b00; }
+.ui-dialog {
+  box-sizing: border-box; background: var(--ui-surface); color: var(--ui-text);
+  border: 0; border-radius: var(--ui-radius-lg); padding: 24px; width: min(90%,340px); box-shadow: var(--ui-shadow);
+}
+.ui-dialog::backdrop { background: #0005; backdrop-filter: blur(5px); }
+.ui-dialog[data-sheet] { margin: auto auto 0; width: min(100%,500px); border-radius: 24px 24px 0 0; padding-bottom: max(24px,env(safe-area-inset-bottom)); }
+.ui-skeleton { width: 100%; border-radius: 12px; background: var(--ui-fill); height: 14px; }
+.ui-skeleton:first-child { height: 44px; width: 44px; border-radius: 50%; }
+.ui-skeleton:last-child { width: 72%; }
+.ui-meter { accent-color: var(--ui-primary); width: 100%; }
+.ui-ring {
+  display: grid; place-content: center; width: 112px; height: 112px; border-radius: 50%; margin: auto;
+  background: conic-gradient(var(--ui-blue) var(--value),var(--ui-fill) 0);
+}
+.ui-ring strong { width: 90px; height: 90px; background: var(--ui-surface); border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem; }
+.ui-allocation { display: flex; justify-content: space-evenly; flex-wrap: wrap; gap: 14px; align-items: center; }
+.ui-allocation .ui-ring { margin: 0; background: conic-gradient(var(--ui-blue) 0 55%,var(--ui-surface) 55% 55.6%,var(--ui-purple) 55.6% 85%,var(--ui-surface) 85% 85.6%,var(--ui-teal) 85.6% 99.4%,var(--ui-surface) 99.4%); }
+.ui-allocation strong { width: 74px; height: 74px; font-size: 15px; }
+.ui-legend { display: flex; align-items: center; font-size: var(--ui-text-sm); gap: 8px; }
+.ui-legend::before { content: ""; height: 9px; width: 9px; background: var(--series); border-radius: 50%; }
+.ui-legend b { margin-left: auto; }
+.ui-spark { display: block; width: 100%; height: 72px; overflow: visible; }
+.ui-bars { height: 108px; display: flex; gap: 3px; align-items: stretch; }
+.ui-bars button {
+  flex: 1; background: none; padding: 0; border: 0; color: var(--ui-muted);
+  font: .8125rem var(--ui-font); display: flex; align-items: center; justify-content: end; flex-direction: column; gap: 4px; cursor: pointer;
+}
+.ui-bars button::before { content: ""; height: var(--bar); width: min(70%,26px); background: var(--ui-tint); border-radius: 6px; }
+.ui-bars button:is(:focus,:hover,[aria-pressed=true])::before { background: var(--ui-blue); }
+.ui-heat { display: grid; gap: 4px; grid-template-columns: repeat(7,1fr); }
+.ui-heat span { text-align: center; border-radius: 6px; line-height: 26px; color: var(--ui-text); font-size: .8125rem; background: color-mix(in srgb, var(--ui-teal) var(--volume),var(--ui-bg)); }
+.ui-rank { display: block; height: 8px; border-radius: 8px; background: var(--ui-fill); }
+.ui-rank::before { content: ""; width: var(--value); background: var(--series); height: 100%; border-radius: inherit; display: block; }
+.ui-funds { border-collapse: collapse; width: 100%; text-align: right; font: 400 .875rem/1.5 var(--ui-font); font-variant-numeric: tabular-nums; }
+.ui-funds :is(th,td) { padding-block: 7px; }
+.ui-funds :is(td,th):first-child { text-align: left; }
+.ui-funds th { color: var(--ui-muted); font-weight: 400; border-bottom: 1px solid var(--ui-border); }
+:where(.ui-stack,.ui-row,.ui-card,.ui-details,.ui-dialog,.ui-between) :focus-visible {
+  outline: 2px solid var(--ui-primary); outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-choice input[role=switch]::before { transition: none; }
+}
+
+
+/* Financial data displays */
+.ui-candles, .ui-positions, .ui-book {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  color: var(--ui-text);
+  font: 400 var(--ui-text-sm)/1.4 var(--ui-font);
+  font-variant-numeric: tabular-nums;
+}
+.ui-tape {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--ui-space-1);
+  font-size: .75rem;
+  color: var(--ui-muted);
+}
+.ui-tape strong { font-size: var(--ui-text-sm); color: var(--ui-text); }
+.ui-plot { position: relative; margin-block: var(--ui-space-1); }
+.ui-plot svg { display: block; width: 100%; height: 96px; }
+.ui-plot input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: crosshair;
+}
+.ui-plot:focus-within { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+.ui-candles output { display: block; margin-top: var(--ui-space-1); font-size: .8125rem; text-align: center; }
+.ui-positions, .ui-book table { border-spacing: 0; width: 100%; text-align: right; }
+.ui-positions caption { color: var(--ui-muted); font-size: .8125rem; text-align: left; }
+.ui-positions thead th, .ui-book thead th { color: var(--ui-muted); font-size: .8125rem; font-weight: 500; }
+.ui-positions th, .ui-positions td { padding: 0; text-align: right; }
+.ui-positions th:first-child { text-align: left; }
+.ui-positions tbody th, .ui-positions td { border-top: 1px solid var(--ui-border); height: 36px; font-weight: 500; }
+.ui-positions button { font: inherit; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ui-primary); cursor: pointer; }
+.ui-positions button:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 1px; }
+.ui-positions [data-change] { color: var(--ui-up); }
+.ui-positions [data-change^="-"] { color: var(--ui-down); }
+.ui-positions [data-change="0"] { color: var(--ui-muted); }
+.ui-book table { border-spacing: 0 3px; table-layout: fixed; }
+.ui-book th, .ui-book td { padding: 6px 4px; text-align: right; }
+.ui-book :is(td, th):nth-child(n+3), .ui-book :is(td, th):first-child { text-align: left; }
+.ui-book :is(td, th):last-child { text-align: right; }
+.ui-book tr {
+  background: linear-gradient(to left, color-mix(in srgb, var(--ui-up) 12%, transparent) var(--ui-bid), transparent var(--ui-bid)) left / 49% 100% no-repeat,
+              linear-gradient(to right, color-mix(in srgb, var(--ui-down) 12%, transparent) var(--ui-ask), transparent var(--ui-ask)) right / 49% 100% no-repeat;
+}
+.ui-book td:nth-child(2) { color: var(--ui-up); padding-right: 7px; font-weight: 600; }
+.ui-book td:nth-child(3) { color: var(--ui-down); padding-left: 7px; font-weight: 600; }
+
+/* 布局示例以容器宽度为准，可放进侧栏或独立页面。 */
+:where(.ui-masonry, .ui-feed, .ui-quick-grid, .ui-playlist, .ui-settings, .ui-carousel) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  color: var(--ui-text);
+  font: 400 var(--ui-text-sm)/1.45 var(--ui-font);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+:where(.ui-masonry, .ui-feed, .ui-playlist, .ui-settings, .ui-carousel) :is(button, select, summary) {
+  box-sizing: border-box;
+  min-height: 44px;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  background: none;
+  cursor: pointer;
+}
+:where(.ui-masonry, .ui-feed, .ui-playlist, .ui-settings, .ui-carousel) :focus-visible {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 2px;
+}
+.ui-masonry { container-type: inline-size; }
+.ui-masonry ul {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--ui-space-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+@container (min-width: 520px) {
+  .ui-masonry ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (min-width: 780px) {
+  .ui-masonry ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.ui-masonry ul[data-packed] { grid-auto-rows: 2px; }
+.ui-masonry li { padding-bottom: var(--ui-space-4); }
+.ui-masonry .ui-wallpaper {
+  aspect-ratio: 1.2;
+  border-radius: var(--ui-radius-md);
+  margin-bottom: var(--ui-space-2);
+}
+.ui-masonry li:nth-child(4n + 2) .ui-wallpaper { aspect-ratio: 1.65; }
+.ui-masonry li:nth-child(4n + 3) .ui-wallpaper { aspect-ratio: .91; }
+.ui-masonry li:nth-child(4n) .ui-wallpaper { aspect-ratio: 1.35; }
+.ui-masonry button {
+  display: block;
+  background: var(--ui-tint);
+  padding-inline: var(--ui-space-5);
+  border-radius: 999px;
+  margin-inline: auto;
+  font-weight: 600;
+  color: var(--ui-primary);
+}
+
+/* 壁纸用作独立的示例内容，色彩不承担 UI 状态语义。 */
+.ui-wallpaper[data-art="sea"] {
+  background: radial-gradient(ellipse 125% 92% at 2% 112%, #062290 10%, #039aff 63%, #a9fbff 78%, transparent 79%),
+              radial-gradient(ellipse 75% 140% at 112% -53%, #01178a 45%, #4678ff 78%, #95ecff 98%, transparent),
+              linear-gradient(32deg,#1263ff,#55e8ff 48%,#caffee 75%,#8fcaff);
+}
+.ui-wallpaper[data-art="glow"] {
+  background: radial-gradient(ellipse at 24% 22%,#fff9b4 3%, transparent 52%),
+              radial-gradient(ellipse at 94% 9%,#ff3b72 9%,transparent 59%),
+              linear-gradient(159deg,#ffb223 15%,#ff8b6f 49%,#ef69c3 77%,#a732c1);
+}
+.ui-wallpaper[data-art="lavender"] {
+  background: radial-gradient(ellipse 92% 128% at 126% 99%, #ffbbe2 14%,#a867ff 62%,#f7d4ff 70%,transparent 71%),
+              radial-gradient(ellipse 98% 102% at 2% -9%, #6528db,#7978ff 50%,#adf7ff 80%, transparent 81%),
+              linear-gradient(60deg,#ca9eff,#6241f2 68%,#ffa7e0);
+}
+.ui-wallpaper[data-art="mint"] {
+  background: radial-gradient(ellipse at 19% 80%,#35bbac 1%,transparent 62%),
+              radial-gradient(ellipse at 93% 8%,#75ebba,transparent 65%),
+              linear-gradient(144deg,#3da7de,#e2fc9c 58%,#4ddbbb);
+}
+.ui-wallpaper[data-art="blue"] {
+  background: repeating-radial-gradient(ellipse 72% 143% at -15% 109%, #080841 18%,#153dde 31%,#2ecbff 37%,#291ca1 37.5%,#080841 47%);
+}
+.ui-wallpaper[data-art="amber"] {
+  background: radial-gradient(ellipse 105% 114% at 80% 147%,#b43b00,#ff7600 73%,#ffcc55 74%,transparent),
+              radial-gradient(ellipse 65% 130% at 17% -30%,#ff6c00 0%,#ff9333 50%,#ffeb71 85%,transparent 86%),
+              linear-gradient(132deg,#ff8c40,#f64f15 60%,#ffe4aa);
+}
+.ui-wallpaper[data-art="rose"] {
+  background: radial-gradient(ellipse at 90% 88%,#fddb89 1%,transparent 67%),
+              repeating-radial-gradient(ellipse 85% 115% at 10% 108%,#8b057a 28%,#fa4094 42%,#ffbed8 59%,#c52c9d 60%,#8b057a 67%);
+}
+.ui-wallpaper[data-art="ice"] {
+  background: radial-gradient(ellipse 75% 99% at 100% 103%,#23cfdd,#b9fff0 82%,transparent 83%),
+              linear-gradient(54deg,#417edd,#8dcdf7 35%,#cefeff 75%,#d4d4ff);
+}
+.ui-wallpaper[data-art="dune"] { background: linear-gradient(16deg,#ed823c,#ffdda2 33%,#c94a2a 34%,#ffb265 59%,#fddbdd 60%,#a687ff); }
+.ui-wallpaper[data-art="cloud"] { background: radial-gradient(ellipse at 25% 34%,#e4ffe4 2%,#94d0ff 38%,#7751ee 87%); }
+.ui-wallpaper[data-art="iris"] {
+  background: radial-gradient(ellipse 95% 92% at -6% -2%,#6acaff,#6266ff 37%,#5832ec 78%,#dd67ff 96%,transparent),
+              linear-gradient(139deg,#b62cff,#ff9cde 43%,#683bfd 72%,#280792);
+}
+.ui-wallpaper[data-art="aqua"] { background: linear-gradient(25deg,#078296,#36d394 49%,#d2f2ae 50%,#43d8ed 66%,#107ac4); }
+
+.ui-feed details + details { border-top: 1px solid var(--ui-border); }
+.ui-feed summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-1);
+  border-radius: var(--ui-radius-sm);
+}
+.ui-feed summary::-webkit-details-marker { display: none; }
+.ui-feed summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 0 var(--ui-space-1);
+  border-right: 1.5px solid var(--ui-muted);
+  border-bottom: 1.5px solid var(--ui-muted);
+  transform: rotate(-45deg);
+}
+.ui-feed details[open] summary::after { transform: rotate(45deg); }
+.ui-feed p { color: var(--ui-muted); margin: 0 0 var(--ui-space-3); }
+.ui-feed small, .ui-playlist small { margin-inline-start: auto; color: var(--ui-muted); font-size: .875em; }
+
+.ui-quick-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--ui-space-2); }
+.ui-quick-grid > div { background: var(--ui-bg); border-radius: var(--ui-radius-md); padding: var(--ui-space-3); }
+.ui-quick-grid dt { display: flex; gap: var(--ui-space-1); align-items: center; color: var(--ui-muted); }
+.ui-quick-grid svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  color: var(--ui-primary);
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ui-quick-grid > div:first-child svg { color: var(--ui-success); }
+.ui-quick-grid > div:nth-child(2) svg { color: var(--ui-danger); fill: currentColor; }
+.ui-quick-grid > div:nth-child(3) svg { fill: currentColor; }
+.ui-quick-grid dd { margin: var(--ui-space-1) 0 0; font-size: var(--ui-text-lg); font-weight: 600; }
+.ui-quick-grid dd small { font-weight: 400; font-size: .62em; color: var(--ui-muted); }
+
+.ui-playlist, .ui-settings { display: grid; }
+.ui-playlist button, .ui-settings label {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  gap: var(--ui-space-2);
+  padding: 0 var(--ui-space-3);
+  text-align: start;
+}
+.ui-playlist button { border-radius: var(--ui-radius-md); }
+.ui-playlist .ui-wallpaper { flex: 0 0 36px; height: 36px; border-radius: var(--ui-radius-sm); }
+.ui-playlist button[aria-pressed="true"] { color: var(--ui-primary); font-weight: 600; background: var(--ui-tint); }
+.ui-playlist button[aria-pressed="true"]::after { content: "✓"; }
+.ui-settings { background: var(--ui-bg); border-radius: var(--ui-radius-md); }
+.ui-settings label + label { border-top: 1px solid var(--ui-border); }
+.ui-settings select {
+  margin-inline-start: auto;
+  padding-inline: var(--ui-space-2);
+  border-radius: var(--ui-radius-sm);
+  color: var(--ui-primary);
+}
+
+.ui-carousel { position: relative; border-radius: var(--ui-radius-lg); }
+.ui-carousel .ui-wallpaper:not([hidden]) {
+  display: flex;
+  box-sizing: border-box;
+  position: relative;
+  justify-content: space-between;
+  min-height: 176px;
+  border-radius: var(--ui-radius-lg);
+  align-items: flex-end;
+  padding: 100px var(--ui-space-4) var(--ui-space-3);
+  color: white;
+  box-shadow: inset 0 -80px 52px -34px rgb(0 0 0 / 75%);
+}
+.ui-carousel strong { font-size: var(--ui-text-lg); }
+.ui-carousel button {
+  position: absolute;
+  width: 44px;
+  top: calc(50% - 22px);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.ui-carousel button:first-of-type { left: var(--ui-space-1); }
+.ui-carousel button:last-of-type { right: var(--ui-space-1); }
+.ui-carousel button:focus-visible { outline-color: white; border-radius: 50%; }
+.ui-carousel svg {
+  width: 16px;
+  height: 16px;
+  box-sizing: content-box;
+  padding: var(--ui-space-2);
+  background: var(--ui-surface);
+  stroke: var(--ui-text);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  border-radius: 50%;
+}
+
+
+/* 导航 */
+:is(.ui-tabbar, .ui-breadcrumb, .ui-pagination, .ui-toolbar, .ui-steps, .ui-navbar) {
+  box-sizing: border-box;
+  width: min(100%, 300px);
+  min-width: 0;
+  color: var(--ui-text);
+  font: 400 var(--ui-text-sm)/1.45 var(--ui-font);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+:where(.ui-tabbar, .ui-breadcrumb, .ui-pagination, .ui-toolbar, .ui-steps, .ui-navbar) button {
+  box-sizing: border-box;
+  min-width: var(--ui-target);
+  min-height: var(--ui-target);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding: var(--ui-space-1);
+  cursor: pointer;
+}
+:where(.ui-tabbar, .ui-breadcrumb, .ui-pagination, .ui-toolbar, .ui-steps, .ui-navbar) button:focus-visible {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: -2px;
+}
+:where(.ui-tabbar, .ui-breadcrumb, .ui-pagination, .ui-toolbar, .ui-steps, .ui-navbar) button:not(:disabled):active { opacity: .7; }
+:where(.ui-tabbar, .ui-pagination, .ui-navbar) svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:is(.ui-tabbar, .ui-breadcrumb, .ui-pagination, .ui-steps) output { display: block; color: var(--ui-muted); }
+.ui-navbar [hidden], .ui-breadcrumb [hidden] { display: none; }
+
+.ui-tabbar > div, .ui-toolbar > div {
+  display: flex;
+  justify-content: center;
+  padding: var(--ui-space-1);
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  border-radius: 99px;
+  margin: var(--ui-space-4) auto 0;
+  box-shadow: var(--ui-shadow);
+}
+.ui-tabbar button {
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ui-space-1);
+  border-radius: 99px;
+  color: var(--ui-muted);
+}
+.ui-tabbar [aria-current], .ui-toolbar [aria-pressed="true"] { color: var(--ui-primary); background: var(--ui-tint); }
+.ui-tabbar [aria-current] { font-weight: 600; }
+
+.ui-breadcrumb > div { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
+.ui-breadcrumb button { color: var(--ui-primary); }
+.ui-breadcrumb div button + button::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-inline: var(--ui-space-1) var(--ui-space-4);
+  border: solid var(--ui-control-border);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.ui-breadcrumb [aria-current] { color: var(--ui-text); font-weight: 600; cursor: default; }
+.ui-breadcrumb > button { padding-inline: var(--ui-space-4); background: var(--ui-tint); }
+.ui-breadcrumb output, .ui-steps output { margin-top: var(--ui-space-3); }
+
+.ui-pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ui-space-1); }
+.ui-pagination button { border-radius: 50%; color: var(--ui-primary); font-size: var(--ui-text-base); }
+.ui-pagination [aria-current] { background: var(--ui-primary); color: var(--ui-on-primary); font-weight: 600; }
+.ui-pagination [aria-current]:focus-visible { outline-color: var(--ui-on-primary); outline-offset: -4px; }
+.ui-pagination :disabled { opacity: .4; cursor: not-allowed; }
+.ui-pagination output { width: 100%; margin-top: var(--ui-space-2); }
+
+.ui-toolbar p { margin: 0; font-size: var(--ui-text-lg); }
+.ui-toolbar:has([aria-pressed="true"] b) p { font-weight: 700; }
+.ui-toolbar:has([aria-pressed="true"] i) p { font-style: italic; }
+.ui-toolbar:has([aria-pressed="true"] u) p { text-decoration: underline; }
+.ui-toolbar:has([aria-pressed="true"] s) p { text-decoration: line-through; }
+.ui-toolbar:has([aria-pressed="true"] u):has([aria-pressed="true"] s) p { text-decoration: underline line-through; }
+.ui-toolbar > div { width: fit-content; gap: var(--ui-space-1); }
+.ui-toolbar button { font-size: var(--ui-text-lg); border-radius: 50%; }
+
+.ui-steps ol { display: flex; margin: 0; padding: 0; list-style: none; }
+.ui-steps li { flex: 1; position: relative; }
+.ui-steps li + li::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--ui-space-1) + 14px);
+  width: calc(100% - 40px);
+  right: calc(50% + 20px);
+  height: 2px;
+  background: var(--ui-border);
+  pointer-events: none;
+}
+.ui-steps li:has([data-done]) + li::before { background: var(--ui-primary); }
+.ui-steps button { flex-direction: column; gap: var(--ui-space-1); color: var(--ui-muted); }
+.ui-steps span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ui-bg); }
+.ui-steps [data-done] span { background: var(--ui-tint); color: var(--ui-primary); }
+.ui-steps [aria-current] { color: var(--ui-primary); font-weight: 600; }
+.ui-steps [aria-current] span { background: var(--ui-primary); color: var(--ui-on-primary); }
+
+.ui-navbar nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: var(--ui-target);
+  border-bottom: 1px solid var(--ui-border);
+}
+.ui-navbar strong { grid-column: 2; font-size: var(--ui-text-base); }
+.ui-navbar nav button { color: var(--ui-primary); justify-self: start; }
+.ui-navbar p, .ui-navbar > button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--ui-target);
+  margin: 0;
+  padding: var(--ui-space-2) var(--ui-space-3);
+  box-sizing: border-box;
+}
+.ui-navbar span, .ui-navbar > button svg { color: var(--ui-muted); }
+</style>
+  <style>
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body,h1,h2,h3,p,ul,pre { margin: 0; }
+body { background: var(--ui-bg); color: var(--ui-text); font: var(--ui-text-base)/1.55 var(--ui-font); }
+a { color: var(--ui-primary); text-decoration: none; }
+:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 3px; }
+.wrap { width: min(1160px,100% - 64px); margin-inline: auto; }
+.masthead { background: var(--ui-surface); }
+.bar,.brand,.tools,.bar nav,.catalog-bar,.results,.icon-btn,.grid > article > h2,footer { display: flex; align-items: center; }
+.bar,.catalog-bar,.results,footer { justify-content: space-between; }
+.bar { min-height: 68px; }
+.brand { gap: 10px; font-size: var(--ui-text-lg); font-weight: 700; letter-spacing: -.65px; color: var(--ui-text); }
+.bar nav { gap: var(--ui-space-8); }
+.bar nav a { display: grid; align-items: center; min-height: 44px; font-size: .9375rem; color: var(--ui-muted); }
+.bar nav a[aria-current], .bar nav a:hover { color: var(--ui-primary); }
+.bar nav a[aria-current] { font-weight: 600; }
+.icon-btn, #filters button,#market-colors { cursor: pointer; border: none; background: none; color: var(--ui-text); font: inherit; }
+.icon-btn { height: 44px; width: 44px; border-radius: 50%; justify-content: center; padding: 0; }
+.icon-btn:hover { background: var(--ui-fill); }
+.icon { width: 1.22em; height: 1.22em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.download { margin-left: 14px; min-height: 38px; font-size: .875rem; padding-inline: 16px; }
+.hero { background: var(--ui-surface) url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTMwMCAyNTAiIHdpZHRoPSIxMzAwIiBoZWlnaHQ9IjI1MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZhZGUiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNDgwIiB4Mj0iODY2Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4xNSIgc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iLjAyNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4yOCIgc3RvcC1jb2xvcj0id2hpdGUiIHN0b3Atb3BhY2l0eT0iLjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNDMiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9Ii4yOTMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNjciIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9Ii43NiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii44IiBzdG9wLWNvbG9yPSJ3aGl0ZSIgc3RvcC1vcGFjaXR5PSIuOTMzIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjkiIHN0b3AtY29sb3I9IndoaXRlIiBzdG9wLW9wYWNpdHk9Ii45ODUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSJ3aGl0ZSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxtYXNrIGlkPSJtaXN0Ij48cmVjdCB3aWR0aD0iMTMwMCIgaGVpZ2h0PSIyNTAiIGZpbGw9InVybCgjZmFkZSkiLz48L21hc2s+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDE9IjAiIHkxPSIxIiB4Mj0iMSIgeTI9IjAiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjOTZhM2ZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjM2IiBzdG9wLWNvbG9yPSIjY2NlNmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjYxIiBzdG9wLWNvbG9yPSIjOGZlM2ZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjgzIiBzdG9wLWNvbG9yPSIjNzU5Y2ZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2UwYTRmZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZGF3biIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSI5NzAiIHkxPSItMTAiIHgyPSIxMTAwIiB5Mj0iMTQ5Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iIzM0MjdjNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4yNiIgc3RvcC1jb2xvcj0iIzVkNWNmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NCIgc3RvcC1jb2xvcj0iI2M2OTlmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii43NSIgc3RvcC1jb2xvcj0iI2ZmYWFjNyIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii44OSIgc3RvcC1jb2xvcj0iI2ZmZGNhYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmRlZjUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxpbGFjIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjExNDUiIHkxPSI3IiB4Mj0iMTIxMiIgeTI9IjE0MyI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZmI3Y2IiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuMjEiIHN0b3AtY29sb3I9IiNmNGEzZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNjYiIHN0b3AtY29sb3I9IiM5ZTcxZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTIzNWRiIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJibHVlIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9Ijc0OCIgeTE9IjE1IiB4Mj0iODYyIiB5Mj0iMjA1Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2RjZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4xNiIgc3RvcC1jb2xvcj0iIzdkZWVmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4zNCIgc3RvcC1jb2xvcj0iIzNhYTdmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii42NSIgc3RvcC1jb2xvcj0iIzI4NWRmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii44OCIgc3RvcC1jb2xvcj0iIzJjMzJkOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyYzE3YWUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InBlYXJsIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcj0iMSIgY3g9IjAiIGN5PSIwIiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKDkxMyAyOCkgcm90YXRlKC0xNykgc2NhbGUoMTU3IDg5KSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IndoaXRlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjMyIiBzdG9wLWNvbG9yPSIjY2RmZmZmIiBzdG9wLW9wYWNpdHk9Ii44MSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2OWMwZmYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2F0aW4iIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNzkyIiB5MT0iMjEyIiB4Mj0iMTA2NSIgeTI9IjE3MiI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM4YTcwZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuMzIiIHN0b3AtY29sb3I9IiM0NDM5ZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNzEiIHN0b3AtY29sb3I9IiMzMTIwYjgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuODgiIHN0b3AtY29sb3I9IiM0ZTJhZmQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOWE4NWZmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ3YXZlIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjgxNyIgeTE9Ijk5IiB4Mj0iMTIzMCIgeTI9IjEzNyI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM0NWQ4ZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuMTkiIHN0b3AtY29sb3I9IiMxOTlmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuMzYiIHN0b3AtY29sb3I9IiMyNDZkZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTQiIHN0b3AtY29sb3I9IiM1OTRkZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNzIiIHN0b3AtY29sb3I9IiNhZDkyZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuODYiIHN0b3AtY29sb3I9IiNmZmRmZjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZlMGY3Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJzaGVlbiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIxMDU4IiB5MT0iMjUwIiB4Mj0iMTE2MCIgeTI9Ijg1Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iIzIzMTBhMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzY3NDZmZiIgc3RvcC1vcGFjaXR5PSIuNDYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNzciIHN0b3AtY29sb3I9IiNhODg0ZmYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iLjY1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJpY2UiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMTAxOCIgeTE9IjEyMSIgeDI9IjExMTQiIHkyPSIzMTUiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjNDMzZWZlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjQ3IiBzdG9wLWNvbG9yPSIjNTFhY2ZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjY3IiBzdG9wLWNvbG9yPSIjN2JlNWZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjc4IiBzdG9wLWNvbG9yPSIjOGRiOWZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzY1N2JmZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW5kaWdvIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjExNTUiIHkxPSIyNTYiIHgyPSIxMzAwIiB5Mj0iMTk4Ij4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmOTZlYSIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjYzlhN2ZmIiBzdG9wLW9wYWNpdHk9Ii42NiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii44MiIgc3RvcC1jb2xvcj0iIzY2NWNmZiIgc3RvcC1vcGFjaXR5PSIuOTIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDEzN2RiIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJ0aWRlIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcj0iMSIgY3g9IjAiIGN5PSIwIiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKDkwNCAxOTkpIHJvdGF0ZSgtNTgpIHNjYWxlKDE5NiA4MykiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjNmFkZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjQiIHN0b3AtY29sb3I9IiMxZDlhZmYiIHN0b3Atb3BhY2l0eT0iLjk2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE2NmFmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJoYWxvIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcj0iMSIgY3g9IjAiIGN5PSIwIiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMzIgNjgpIHJvdGF0ZSgyMCkgc2NhbGUoMTUyIDcwKSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iLjk2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjE2IiBzdG9wLWNvbG9yPSIjZjRmMWZmIiBzdG9wLW9wYWNpdHk9Ii44NiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iIzhkY2NmZiIgc3RvcC1vcGFjaXR5PSIuNjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOGRhY2ZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdsaW50IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcj0iMSIgY3g9IjAiIGN5PSIwIiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKDkyNSA2MSkgcm90YXRlKC0zMCkgc2NhbGUoMTg4IDc3KSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM4OWJhZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNDciIHN0b3AtY29sb3I9IiM2MTc2ZmYiIHN0b3Atb3BhY2l0eT0iLjY2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhhNmFmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJzcGFyayIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHI9IjEiIGN4PSIwIiBjeT0iMCIgZ3JhZGllbnRUcmFuc2Zvcm09InRyYW5zbGF0ZSgxMTgzIDIzMikgcm90YXRlKC0xNikgc2NhbGUoMTA1IDQwKSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNkYmZjZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiM2Y2ZmZmYiIHN0b3Atb3BhY2l0eT0iLjYyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhhZGJmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJlZGdlIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjcxNiIgeTE9IjI1MCIgeDI9Ijk1MSIgeTI9IjIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZiZjhmZiIgc3RvcC1vcGFjaXR5PSIuMTQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuMzEiIHN0b3AtY29sb3I9IiNlZmNhZmYiIHN0b3Atb3BhY2l0eT0iLjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIuMTIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuODgiIHN0b3AtY29sb3I9IiNmZmU1ZjciIHN0b3Atb3BhY2l0eT0iLjA1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzk3YjlmZiIgc3RvcC1vcGFjaXR5PSIuMzkiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InBldGFsIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcj0iMSIgY3g9IjAiIGN5PSIwIiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKDExMTUgMTYxKSByb3RhdGUoNDMpIHNjYWxlKDIwNiA2NikiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZTlkYmZmIiBzdG9wLW9wYWNpdHk9Ii44NiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii42IiBzdG9wLWNvbG9yPSIjYzhkMWZmIiBzdG9wLW9wYWNpdHk9Ii41NiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjMmQzZmYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxwYXRoIGlkPSJzaGFkb3ciIGQ9Ik01MTEgMjk4IEM4OTEgMjg4IDc4OSAzNCA5NjQgMjIgQzEwODIgMTQgMTA1MyAzMjEgMTMyMCAxNzEgTDEzMjAgMjk5WiIvPgogICAgPHBhdGggaWQ9InBlYWsiIGQ9Ik00NTUgMjI0IEM3NDYgMjYzIDc0MCAzNSA5NTQgMjIgQzEwOTEgMTQgMTA2MyAzMTIgMTMwOSAyMjcgTDEzMDkgMjg1IEg0NTVaIi8+CiAgICA8cGF0aCBpZD0ic3dlbGwiIGQ9Ik03NjYgMzA3IEM5MDAgMzA2IDg5MSA4MyA5NzMgNTcgQzEwNTkgMzAgMTA5NCAxOTUgMTMxNSAxNjQgTDEzMTUgMzEyIFoiLz4KICAgIDxwYXRoIGlkPSJjcmVzdCIgZD0iTTg5OCAyODggQzExMDIgMjEyIDEyMjMgMzE0IDEzMTEgNTUgVjMwNSBIODk4WiIvPgogIDwvZGVmcz4KICA8ZyBtYXNrPSJ1cmwoI21pc3QpIj4KICAgIDxwYXRoIGQ9Ik00NzAgMEgxMzAwVjI1MEg0NzBaIiBmaWxsPSJ1cmwoI3NreSkiLz4KICAgIDxwYXRoIGQ9Ik03NDcgMjcyQzg4NiAxNjUgODc2IC0zIDExNDUgLTE1SDEzMjRWMjc0WiIgZmlsbD0idXJsKCNkYXduKSIvPgogICAgPHBhdGggZD0iTTc1OCAyODhDMTAyMCA1MyAxMDk1IDE3MyAxMzE0IC00NlYyODhaIiBmaWxsPSJ1cmwoI2xpbGFjKSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9Ii4zNSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjcGVhayIgZmlsbD0idXJsKCNibHVlKSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjcGVhayIgZmlsbD0idXJsKCNwZWFybCkiIHN0cm9rZT0iI2YzZmZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii42NiIvPgogICAgPHVzZSB4bGluazpocmVmPSIjc2hhZG93IiBmaWxsPSJ1cmwoI3NhdGluKSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjc2hhZG93IiBmaWxsPSJ1cmwoI2dsaW50KSIvPgogICAgPHBhdGggZD0iTTUxMSAyOTggQzg5MSAyODggNzg5IDM0IDk2NCAyMiBDNzk1IDQyIDkyNiAyOTcgNTExIDI5OFoiIGZpbGw9InVybCgjZWRnZSkiLz4KICAgIDxwYXRoIGQ9Ik01MTEgMjk4IEM4OTEgMjg4IDc4OSAzNCA5NjQgMjIiIHN0cm9rZT0iI2M3ZWVmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4zNCIvPgogICAgPHVzZSB4bGluazpocmVmPSIjc3dlbGwiIGZpbGw9InVybCgjd2F2ZSkiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI3N3ZWxsIiBmaWxsPSJ1cmwoI3NoZWVuKSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjc3dlbGwiIGZpbGw9InVybCgjdGlkZSkiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI3N3ZWxsIiBmaWxsPSJ1cmwoI2hhbG8pIiBzdHJva2U9IndoaXRlIiBzdHJva2Utb3BhY2l0eT0iLjQ4Ii8+CiAgICA8cGF0aCBkPSJNOTczIDU3IEMxMDYwIDQ1IDEwOTAgMjExIDEzMTUgMjI4IFYxNjQgQzEwOTQgMTk1IDEwNTkgMzAgOTczIDU3WiIgZmlsbD0idXJsKCNwZXRhbCkiIG9wYWNpdHk9Ii42NyIvPgogICAgPHVzZSB4bGluazpocmVmPSIjY3Jlc3QiIGZpbGw9InVybCgjaWNlKSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjY3Jlc3QiIGZpbGw9InVybCgjaW5kaWdvKSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjY3Jlc3QiIGZpbGw9InVybCgjc3BhcmspIiBzdHJva2U9IiNmZGRhZmYiIHN0cm9rZS1vcGFjaXR5PSIuNzIiLz4KICA8L2c+Cjwvc3ZnPgo=") center/100% 100% no-repeat; }
+.hero .wrap { padding-block: 38px 40px; }
+h1 { font-size: clamp(2.125rem,3.85vw,3.125rem); line-height: 1.16; letter-spacing: -.04em; }
+.hero p { margin: 10px 0 22px; color: var(--ui-muted); font-size: 1rem; }
+#prompt { color: var(--ui-surface); background: var(--ui-text); font-size: var(--ui-text-sm); }
+.panel { padding: 28px 0 48px; }
+.catalog-bar { gap: 12px; }
+#filters { display: flex; flex-wrap: wrap; gap: 3px; }
+#filters button { color: var(--ui-muted); padding: 0 16px; border-radius: 999px; min-height: 40px; font-size: .9375rem; font-weight: 500; }
+#filters button:hover { color: var(--ui-text); background: var(--ui-fill); }
+#filters button[aria-pressed=true] { background: var(--ui-text); color: var(--ui-surface); }
+.search { display: flex; align-items: center; position: relative; width: clamp(190px,22vw,252px); flex: none; }
+.search svg { position: absolute; left: 14px; color: var(--ui-muted); pointer-events: none; }
+.search input { padding-left: 41px; min-height: 40px; border-color: var(--ui-border); font-size: var(--ui-text-sm); border-radius: 100px; }
+.results { font-size: .8125rem; color: var(--ui-muted); margin-block: 8px; min-height: 32px; }
+#market-colors { color: var(--ui-muted); padding: 6px 0; }
+#market-colors:hover { color: var(--ui-primary); }
+.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+.grid > article {
+  display: flex; flex-direction: column; gap: 16px; min-width: 0;
+  background: var(--ui-surface); border-radius: var(--ui-radius-lg);
+  padding: 20px 24px 24px; box-shadow: 0 2px 8px #10182805, 0 1px 2px #10182805;
+}
+.grid > article > h2 { gap: 10px; font-size: 1.0625rem; flex-wrap: wrap; }
+.grid small { font-size: .8125rem; color: var(--ui-muted); font-weight: 400; }
+.source { margin: -6px -10px -6px auto; color: var(--ui-muted); font-size: 16px; }
+.sample { flex: 1; display: grid; grid-template-columns: minmax(0,1fr); align-content: center; min-height: 156px; }
+.grid > [data-id=masonry] { grid-column: 1 / -1; }
+#tokens h2,#guide h2,#source-dialog h2 { font-size: 1.25rem; }
+.guidelines { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit,minmax(min(280px,100%),1fr)); margin-bottom: 24px; }
+.guidelines div { padding: 24px; background: var(--ui-surface); border-radius: 20px; }
+.guidelines p { font-size: 1rem; color: var(--ui-muted); margin-top: 10px; }
+#values h3 { margin: 24px 0 12px; }
+.list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,254px),1fr)); gap: 12px; }
+.token { display: flex; align-items: center; gap: 12px; padding: 16px; background: var(--ui-surface); border: none; color: inherit; text-align: left; border-radius: 12px; font: var(--ui-text-sm) var(--ui-font); cursor: pointer; }
+.token:hover { background: var(--ui-tint); }
+.token i { flex: none; width: 46px; height: 40px; border-radius: 8px; border: 1px solid var(--ui-border); }
+.token small { display: block; color: var(--ui-muted); margin-top: 4px; }
+#guide > .ui-stack { max-width: 48rem; line-height: 1.85; }
+#guide .ui-notice { line-height: 1.85; font-size: 1rem; padding: 20px; }
+#guide h2 { margin-top: 16px; }
+#toast:not(:empty) {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 36px; width: max-content; max-width: 90%;
+  background: var(--ui-text); color: var(--ui-surface); padding: 10px 18px;
+  border-radius: 14px; font-size: var(--ui-text-sm);
+}
+#source-dialog { width: min(91%,44rem); }
+#source-dialog pre { max-height: 48vh; overflow: auto; }
+footer { padding-block: 24px; font-size: var(--ui-text-sm); border-top: 1px solid var(--ui-border); color: var(--ui-muted); }
+@media (max-width: 1090px) {
+  #filters button { padding-inline: 12px; }
+  .grid > article { padding-inline: 18px; }
+  .grid { gap: 14px; }
+}
+@media (max-width: 959px) {
+  .wrap { width: calc(100% - 48px); }
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .bar nav { gap: 16px; }
+  .hero p { max-width: 42%; }
+  .catalog-bar { flex-wrap: wrap; }
+  .search { width: 100%; order: -1; }
+  .bar .download span { display: none; }
+  .download { padding: 0; width: 40px; margin-left: 4px; }
+}
+@media (max-width: 639px) {
+  .wrap { width: calc(100% - 32px); }
+  .grid { grid-template-columns: minmax(0,1fr); }
+  .bar { flex-wrap: wrap; padding-top: 8px; }
+  .brand { font-size: 1.0625rem; gap: 6px; }
+  .brand svg { width: 28px; }
+  .bar nav { order: 3; width: 100%; gap: 28px; }
+  .tools .icon-btn { width: 36px; }
+  .hero { background-size: 140% 100%; background-position: left center; }
+  .hero .wrap { padding-block: 24px; }
+  .hero p { max-width: 63%; font-size: .875rem; margin-bottom: 16px; }
+  .panel { padding-block: 18px 32px; }
+  #filters { width: 100%; display: grid; grid-template-columns: repeat(5,1fr); }
+  #filters button { padding: 0; font-size: var(--ui-text-sm); }
+  .grid > article { padding: 16px 20px 20px; gap: 12px; }
+  .sample { min-height: 110px; }
+  .search input { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+  <svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.4 1.4m13.2 13.2L20 20M4 20l1.4-1.4M18.6 5.4 20 4"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="#library">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <defs><linearGradient id="logo" x2=".35" y2="1"><stop stop-color="#49c5ff"/><stop offset="1" stop-color="#3d4dff"/></linearGradient></defs>
+          <rect width="34" height="34" rx="10" fill="url(#logo)"/>
+          <path d="m6 14 11-6 11 6-11 6z" fill="white"/>
+          <path d="m6 18 11 6 11-6M6 22l11 6 11-6" fill="none" stroke="white" opacity=".86" stroke-linejoin="round" stroke-width="1.6"/>
+        </svg>AI UI Guidelines
+      </a>
+      <nav aria-label="文档">
+        <a href="#library" aria-current="page">组件库</a>
+        <a href="#variables">设计规范</a>
+        <a href="#rules">AI 接入</a>
+      </nav>
+      <div class="tools">
+        <button type="button" id="theme" class="icon-btn" aria-label="切换到深色主题" title="切换到深色主题">
+          <svg class="icon" aria-hidden="true"><use href="#moon"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/qascw159/ai-ui-guidelines" aria-label="GitHub 仓库" title="GitHub 仓库">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.5.5.2 5.8.2 12.4c0 5.2 3.4 9.7 8.1 11.3.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6a11.9 11.9 0 0 0-4-23.2Z"/></svg>
+        </a>
+        <a class="ui-button download" aria-label="下载组件库 ZIP" href="https://github.com/qascw159/ai-ui-guidelines/archive/refs/heads/main.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span>下载组件库</span></a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <h1>界面组件库</h1>
+        <p id="intro">以 Apple 设计原则为基础，提供 54 个可复用组件。</p>
+        <button class="ui-button" id="prompt" type="button"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>复制 AI 提示词</button>
+      </div>
+    </div>
+    <section class="wrap panel" id="components" aria-label="组件库">
+      <div class="catalog-bar">
+        <div id="filters" role="group" aria-label="按类别筛选"></div>
+        <label class="search">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5-5-5"/></svg>
+          <input class="ui-input" id="search" type="search" placeholder="搜索组件" aria-label="搜索组件">
+        </label>
+      </div>
+      <div class="results"><span role="status" id="count"></span><button type="button" id="market-colors" title="切换金融涨跌色">涨跌配色 · 红涨绿跌 ⇄</button></div>
+      <p hidden id="empty">未找到相关组件。<button type="button" class="ui-action">清除筛选</button></p>
+      <noscript>开启 JavaScript 可使用筛选、复制和其他交互。</noscript>
+      <div class="grid">
+<article data-id="button">
+<div class="sample">
+<!-- component {"id": "button", "name": "按钮", "category": "基础", "usage": "单个操作区只突出一个主要操作。点击体验示例反馈。", "states": ["正常", "按下", "禁用"]} -->
+<div class="ui-stack ui-compact ui-center"><div class="ui-row ui-center"><button type="button" class="ui-button" data-demo-action>主要按钮</button><button type="button" class="ui-button ui-button--secondary" data-demo-action>次要按钮</button></div><div class="ui-row ui-center"><button type="button" class="ui-button ui-button--plain" data-demo-action>文字按钮</button><button type="button" class="ui-button ui-button--secondary" disabled>已禁用</button></div><output class="ui-caption" data-demo-status></output></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="market">
+<div class="sample">
+<!-- component {"id": "market", "name": "行情走势", "category": "金融", "usage": "相对昨收展示模拟日内走势，切换市场配色保留方向。", "states": ["红涨绿跌", "绿涨红跌"]} -->
+<div class="ui-stack ui-compact ui-data"><div class="ui-between"><strong>云杉科技</strong><span class="ui-caption">模拟数据 · CNY</span></div><div class="ui-between"><strong class="ui-title">128.00</strong><span class="ui-up">+3.00 (+2.40%)</span></div><div role="img" aria-label="今日震荡上涨，从 125 元收至 128 元"><svg viewBox="0 0 300 76" class="ui-spark" preserveAspectRatio="none" aria-hidden="true" style="color:var(--ui-up)"><defs><linearGradient id="stock-area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="currentColor" stop-opacity=".24"/><stop offset="1" stop-color="currentColor" stop-opacity=".01"/></linearGradient></defs><path d="M0 64 9 59 18 62 27 48 35 53 47 44 55 48 66 42 73 33 85 31 96 42 106 35 117 38 130 28 142 32 151 28 161 36 169 48 179 43 189 47 201 33 210 37 222 29 231 30 244 15 253 20 263 13 276 18 284 9 292 12 300 4V76H0Z" fill="url(#stock-area)"/><path d="M0 64 9 59 18 62 27 48 35 53 47 44 55 48 66 42 73 33 85 31 96 42 106 35 117 38 130 28 142 32 151 28 161 36 169 48 179 43 189 47 201 33 210 37 222 29 231 30 244 15 253 20 263 13 276 18 284 9 292 12 300 4" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div><p class="ui-caption">较昨收 125.00 · 今日 09:30–15:00 北京时间</p></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="switch">
+<div class="sample">
+<!-- component {"id": "switch", "name": "开关", "category": "表单", "usage": "适用于即时生效的二元设置。点击整行或用空格键切换。", "states": ["开", "关"]} -->
+<div class="ui-stack ui-compact"><label class="ui-choice"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13Q16 3 27 13M9 17Q16 10 23 17M13 21Q16 18 19 21" stroke="white" fill="none" stroke-width="2.8" stroke-linecap="round"/><circle cx="16" cy="24" r="1.5" fill="white"/></svg>无线局域网<input type="checkbox" role="switch" checked></label><label class="ui-choice"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#ff9500"/><path d="M4 14l7 1 8-10h3l-4 10h7q5 1 0 3h-7l4 9h-3l-8-9-7 1 2-3Z" fill="white"/></svg>飞行模式<input type="checkbox" role="switch" ></label></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="type">
+<div class="sample">
+<!-- component {"id": "type", "name": "文字层级", "category": "排版", "usage": "页面标题、分区标题、正文和说明使用连续的语义层级。", "states": ["默认"]} -->
+<div class="ui-stack ui-compact"><div class="ui-between"><strong class="ui-title">大标题</strong><span class="ui-caption">34 px</span></div><div class="ui-between"><strong class="ui-heading">分区标题</strong><span class="ui-caption">20 px</span></div><div class="ui-between"><span class="ui-body">正文内容</span><span class="ui-caption">17 px</span></div><div class="ui-between"><span class="ui-hint">辅助说明</span><span class="ui-caption">14 px</span></div></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="allocation">
+<div class="sample">
+<!-- component {"id": "allocation", "name": "环形图", "category": "图表", "usage": "分项之和等于总体，图例标明每项占比。", "states": ["默认"]} -->
+<div class="ui-allocation"><div class="ui-ring"><strong>资产</strong></div><div class="ui-stack ui-compact"><div class="ui-legend" style="--series:var(--ui-blue)">股票<b>55%</b></div><div class="ui-legend" style="--series:var(--ui-purple)">基金<b>30%</b></div><div class="ui-legend" style="--series:var(--ui-teal)">现金<b>15%</b></div></div><p class="ui-caption">模拟数据 · 月末资产占比</p></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="segment">
+<div class="sample">
+<!-- component {"id": "segment", "name": "分段控制器", "category": "基础", "usage": "在同层级的互斥视图之间切换。", "states": ["选中", "未选中"]} -->
+<div class="ui-stack ui-compact"><div class="ui-segment" role="group" aria-label="汇总周期"><button type="button" aria-pressed="true" data-total="今日 · 6,285 步">日</button><button type="button" aria-pressed="false" data-total="本周 · 42,712 步">周</button><button type="button" aria-pressed="false" data-total="本月 · 183,924 步">月</button></div><output class="ui-hint">今日 · 6,285 步</output></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="candlestick">
+<div class="sample">
+<!-- component {"id": "candlestick", "name": "K 线图", "category": "金融", "usage": "拖动图表或用方向键选择分钟，查看该分钟的开盘、最高、最低与收盘价。", "states": ["默认", "选择分钟", "键盘焦点"]} -->
+<div class="ui-candles">
+  <div class="ui-tape">
+    <strong>云海科技 · 1 分钟</strong>
+    <span>模拟数据 · CNY</span>
+  </div>
+  <div class="ui-plot" data-ohlc="[[98,104,95,102],[102,106,98,100],[100,101,92,94],[94,100,93,99],[99,108,98,106],[106,109,103,104],[104,111,102,109],[109,115,108,113],[113,116,106,108],[108,109,101,103],[103,110,102,108],[108,114,106,112],[112,117,109,115],[115,116,110,112],[112,119,111,117]]">
+    <svg viewBox="0 0 300 102" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <input type="range" aria-label="选择分钟，查看开高低收" min="0" max="14" value="14">
+  </div>
+  <div class="ui-tape"><span>09:30</span><span>北京时间</span><span>09:44</span></div>
+  <output>09:44　开 112　高 119　低 111　收 117</output>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="bars">
+<div class="sample">
+<!-- component {"id": "bars", "name": "柱状图", "category": "图表", "usage": "以零为起点，点击或聚焦单柱查看当日数值。", "states": ["选中", "聚焦"]} -->
+<div class="ui-stack ui-compact"><output class="ui-hint">周四 · 86 单</output><div class="ui-bars"><button type="button" data-count-label="周一 · 36 单" aria-label="周一 36 单" aria-pressed="false" style="--bar:25.71%">一</button><button type="button" data-count-label="周二 · 55 单" aria-label="周二 55 单" aria-pressed="false" style="--bar:39.29%">二</button><button type="button" data-count-label="周三 · 44 单" aria-label="周三 44 单" aria-pressed="false" style="--bar:31.43%">三</button><button type="button" data-count-label="周四 · 86 单" aria-label="周四 86 单" aria-pressed="true" style="--bar:61.43%">四</button><button type="button" data-count-label="周五 · 52 单" aria-label="周五 52 单" aria-pressed="false" style="--bar:37.14%">五</button><button type="button" data-count-label="周六 · 73 单" aria-label="周六 73 单" aria-pressed="false" style="--bar:52.14%">六</button><button type="button" data-count-label="周日 · 59 单" aria-label="周日 59 单" aria-pressed="false" style="--bar:42.14%">日</button></div><p class="ui-caption">模拟数据 · 本周订单量（单）</p></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="positions">
+<div class="sample">
+<!-- component {"id": "positions", "name": "持仓明细", "category": "金融", "usage": "展示持仓市值及相对昨收的日涨跌幅。点击涨跌幅表头切换排序。", "states": ["默认", "升序", "降序", "持平"]} -->
+<table class="ui-positions">
+  <caption>模拟数据 · 15:00 北京时间</caption>
+  <thead>
+    <tr><th scope="col">标的</th><th scope="col">市值 (CNY)</th><th scope="col" aria-sort="none"><button type="button">较昨收 <span aria-hidden="true">↕</span></button></th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">云海科技</th><td>23,400.00</td><td data-change="1.74">+1.74%</td></tr>
+    <tr><th scope="row">远山能源</th><td>16,230.00</td><td data-change="-0.92">−0.92%</td></tr>
+    <tr><th scope="row">溪流制造</th><td>8,120.00</td><td data-change="0">持平</td></tr>
+  </tbody>
+</table>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="masonry">
+<div class="sample">
+<!-- component {"id": "masonry", "name": "瀑布流", "category": "布局", "usage": "按容器宽度自动分列，追加不同高度的壁纸时沿用原排序。", "states": ["自适应分列", "展开更多", "收起"]} -->
+<div class="ui-masonry">
+  <ul aria-label="抽象壁纸">
+    <li><div class="ui-wallpaper" data-art="sea"></div> 海盐</li>
+    <li><div class="ui-wallpaper" data-art="glow"></div> 暮光</li>
+    <li><div class="ui-wallpaper" data-art="lavender"></div> 云雾</li>
+    <li><div class="ui-wallpaper" data-art="mint"></div> 薄荷</li>
+    <li><div class="ui-wallpaper" data-art="blue"></div> 午夜</li>
+    <li><div class="ui-wallpaper" data-art="amber"></div> 琥珀</li>
+    <li><div class="ui-wallpaper" data-art="rose"></div> 蔷薇</li>
+    <li><div class="ui-wallpaper" data-art="ice"></div> 冰原</li>
+    <li hidden><div class="ui-wallpaper" data-art="dune"></div> 沙丘</li>
+    <li hidden><div class="ui-wallpaper" data-art="cloud"></div> 云端</li>
+    <li hidden><div class="ui-wallpaper" data-art="iris"></div> 鸢尾</li>
+    <li hidden><div class="ui-wallpaper" data-art="aqua"></div> 水影</li>
+  </ul>
+  <button type="button" aria-expanded="false">再看 4 张</button>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="badge">
+<div class="sample">
+<!-- component {"id": "badge", "name": "状态标签", "category": "基础", "usage": "用文字和颜色共同表示状态。", "states": ["审核中", "成功", "失败"]} -->
+<div class="ui-row ui-center"><span class="ui-badge">审核中</span><span class="ui-badge ui-badge--success">已通过</span><span class="ui-badge ui-badge--danger">未通过</span></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="avatars">
+<div class="sample">
+<!-- component {"id": "avatars", "name": "头像组", "category": "基础", "usage": "优先显示关键成员，用加号表达剩余人数。", "states": ["默认", "超出"]} -->
+<div class="ui-stack ui-compact ui-center"><div class="ui-avatars" role="img" aria-label="小林、安然、小陈及另外三位成员"><span>林</span><span>安</span><span>陈</span><span>+3</span></div><p class="ui-caption">设计团队 · 6 位成员</p></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="card">
+<div class="sample">
+<!-- component {"id": "card", "name": "内容卡片", "category": "基础", "usage": "把可以独立理解的内容组织在同一表面。", "states": ["默认"]} -->
+<div class="ui-stack ui-compact ui-card"><div class="ui-between"><strong>春季产品计划</strong><span class="ui-badge">进行中</span></div><progress class="ui-meter" max="12" value="9" aria-label="任务完成进度"></progress><p class="ui-caption">已完成 9 / 12 项任务</p></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="disclosure">
+<div class="sample">
+<!-- component {"id": "disclosure", "name": "折叠面板", "category": "基础", "usage": "按需展开详细说明，保留用户阅读位置。", "states": ["展开", "折叠"]} -->
+<div><details class="ui-details" open><summary>组件支持深色模式吗？</summary><p class="ui-caption">支持，在根元素设置 data-theme="dark"。</p></details><details class="ui-details"><summary>需要安装依赖吗？</summary><p class="ui-caption">运行组件只需浏览器，无需构建。</p></details></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="input">
+<div class="sample">
+<!-- component {"id": "input", "name": "输入框", "category": "表单", "usage": "可见标签与输入框关联。输入后移开焦点，查看格式校验。", "states": ["默认", "聚焦", "错误", "成功"]} -->
+<div class="ui-field"><label for="email">邮箱地址</label><input class="ui-input" id="email" name="email" type="email" data-email placeholder="name@example.com" aria-describedby="email-note"><p class="ui-hint" id="email-note" aria-live="polite">用于接收通知</p></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="slider">
+<div class="sample">
+<!-- component {"id": "slider", "name": "滑块", "category": "表单", "usage": "调节连续数值。显示当前刻度和单位。", "states": ["默认", "拖动", "键盘"]} -->
+<div class="ui-stack ui-compact"><div class="ui-between"><label for="volume">音量</label><output for="volume">60%</output></div><input class="ui-range" id="volume" type="range" min="0" max="100" value="60"></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="checkbox">
+<div class="sample">
+<!-- component {"id": "checkbox", "name": "复选框", "category": "表单", "usage": "多项选择，保留其他选项状态。", "states": ["已选", "未选"]} -->
+<div class="ui-stack ui-compact" role="group" aria-label="复选框示例"><label class="ui-choice"><input type="checkbox" name="checkbox-group" value="0" checked>产品更新</label><label class="ui-choice"><input type="checkbox" name="checkbox-group" value="1" >每周摘要</label><label class="ui-choice"><input type="checkbox" name="checkbox-group" value="2" >活动提醒</label></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="radio">
+<div class="sample">
+<!-- component {"id": "radio", "name": "单选框", "category": "表单", "usage": "每组只能选择一项。", "states": ["已选", "未选"]} -->
+<div class="ui-stack ui-compact" role="group" aria-label="单选框示例"><label class="ui-choice"><input type="radio" name="radio-group" value="0" checked>所有人可见</label><label class="ui-choice"><input type="radio" name="radio-group" value="1" >团队可见</label><label class="ui-choice"><input type="radio" name="radio-group" value="2" >仅自己可见</label></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="select">
+<div class="sample">
+<!-- component {"id": "select", "name": "下拉选择", "category": "表单", "usage": "使用系统原生选择菜单。", "states": ["默认", "展开", "选择"]} -->
+<label class="ui-field">排序方式<select class="ui-input"><option>最近更新</option><option>创建时间</option><option>按名称</option></select></label>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="textarea">
+<div class="sample">
+<!-- component {"id": "textarea", "name": "多行文本框", "category": "表单", "usage": "限制长度时显示实时计数。", "states": ["空", "输入", "上限"]} -->
+<label class="ui-field">个人简介<textarea class="ui-input" maxlength="80" rows="2" placeholder="介绍一下自己" data-count></textarea></label><output class="ui-caption">0 / 80</output>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="stepper">
+<div class="sample">
+<!-- component {"id": "stepper", "name": "步进器", "category": "表单", "usage": "在 1 至 10 范围内按整数调整人数，到达边界时禁用相应操作。", "states": ["默认", "最小", "最大"]} -->
+<div class="ui-between"><output class="ui-data">2 人</output><div class="ui-stepper"><button type="button" class="ui-action" aria-label="减少人数">−</button><button type="button" class="ui-action" aria-label="增加人数">+</button></div></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="date">
+<div class="sample">
+<!-- component {"id": "date", "name": "日期选择", "category": "表单", "usage": "复用浏览器的原生选择器与本地格式。", "states": ["默认", "选择"]} -->
+<label class="ui-field">出发日期<input class="ui-input" type="date" value="2026-08-15"></label>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="time">
+<div class="sample">
+<!-- component {"id": "time", "name": "时间选择", "category": "表单", "usage": "复用浏览器的原生选择器与本地格式。", "states": ["默认", "选择"]} -->
+<label class="ui-field">提醒时间<input class="ui-input" type="time" value="09:30"></label>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="search">
+<div class="sample">
+<!-- component {"id": "search", "name": "搜索框", "category": "表单", "usage": "输入关键词立即筛选，可清空并恢复。", "states": ["默认", "结果", "空"]} -->
+<div class="ui-stack ui-compact"><label class="ui-field">查找城市<input class="ui-input" type="search" data-cities placeholder="输入城市名"></label><output class="ui-hint">北京、上海、广州、深圳</output></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="rating">
+<div class="sample">
+<!-- component {"id": "rating", "name": "星级评分", "category": "表单", "usage": "点选或用键盘给出 1 至 5 星评分。", "states": ["默认", "已评分"]} -->
+<div class="ui-stack ui-compact ui-center"><div class="ui-stars" role="group" aria-label="服务评分"><button type="button" class="ui-action" aria-label="1 星" aria-pressed="true">★</button><button type="button" class="ui-action" aria-label="2 星" aria-pressed="true">★</button><button type="button" class="ui-action" aria-label="3 星" aria-pressed="true">★</button><button type="button" class="ui-action" aria-label="4 星" aria-pressed="true">★</button><button type="button" class="ui-action" aria-label="5 星" aria-pressed="false">☆</button></div><output class="ui-hint">4 / 5 星</output></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="numeric">
+<div class="sample">
+<!-- component {"id": "numeric", "name": "数字排版", "category": "排版", "usage": "使用等宽数字和右对齐，统一币种、精度与小数位。", "states": ["默认"]} -->
+<table class="ui-funds"><thead><tr><th>项目</th><th>金额 (CNY)</th></tr></thead><tbody><tr><td>小计</td><td>12,456.00</td></tr><tr><td>优惠</td><td>−86.00</td></tr><tr><td>合计</td><td><b>12,370.00</b></td></tr></tbody></table>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="quote">
+<div class="sample">
+<!-- component {"id": "quote", "name": "引用文字", "category": "排版", "usage": "用边线和缩进区分引文与作者。", "states": ["默认"]} -->
+<blockquote class="ui-quote ui-stack"><p class="ui-body">行到水穷处，坐看云起时。</p><cite class="ui-hint">王维《终南别业》</cite></blockquote>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="article">
+<div class="sample">
+<!-- component {"id": "article", "name": "文章摘要", "category": "排版", "usage": "内容标题保留换行，正文使用适合中文的行高。", "states": ["默认"]} -->
+<div class="ui-stack ui-compact"><strong class="ui-heading">海岸线上的清晨</strong><p class="ui-caption">阅读约 3 分钟</p><p class="ui-body">潮水刚退，细沙上留下一道道水纹。日光越过山脊，远处的渔船开始返航。</p></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="ellipsis">
+<div class="sample">
+<!-- component {"id": "ellipsis", "name": "文本省略", "category": "排版", "usage": "长文本可主动展开查看全文。", "states": ["收起", "展开"]} -->
+<div class="ui-stack ui-compact"><p class="ui-body ui-ellipsis">沿着海边的步道一直往南，经过白色灯塔，就能看见开满雏菊的小花园。</p><button class="ui-action" type="button" data-expand aria-expanded="false">展开全文</button></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="code">
+<div class="sample">
+<!-- component {"id": "code", "name": "代码块", "category": "排版", "usage": "展示代码时保留缩进并允许长字符串断行。", "states": ["默认"]} -->
+<pre class="ui-code"><code>.title {
+  color: var(--ui-text);
+  font-size: var(--ui-text-xl);
+}</code></pre>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="progress">
+<div class="sample">
+<!-- component {"id": "progress", "name": "进度环", "category": "图表", "usage": "同时提供可读百分比及具体分母。", "states": ["默认"]} -->
+<div class="ui-stack ui-compact ui-center"><div class="ui-ring" role="img" aria-label="训练进度 75%" style="--value:75%"><strong>75%</strong></div><p class="ui-caption">本周训练 · 已完成 3 / 4 次</p></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="rank">
+<div class="sample">
+<!-- component {"id": "rank", "name": "条形图", "category": "图表", "usage": "长标签使用横向条形，比较同一尺度下的数量。", "states": ["默认"]} -->
+<div class="ui-stack ui-compact"><div class="ui-between ui-hint">自然搜索<b>95 人</b></div><span class="ui-rank" style="--value:95%;--series:var(--ui-blue)"></span><div class="ui-between ui-hint">直接访问<b>62 人</b></div><span class="ui-rank" style="--value:62%;--series:var(--ui-purple)"></span><div class="ui-between ui-hint">邮件推荐<b>32 人</b></div><span class="ui-rank" style="--value:32%;--series:var(--ui-teal)"></span><p class="ui-caption">模拟数据 · 昨日访客来源（0–100 人）</p></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="heatmap">
+<div class="sample">
+<!-- component {"id": "heatmap", "name": "热力图", "category": "图表", "usage": "显示连续 14 日的活动频次，格内同时显示数值。", "states": ["默认"]} -->
+<div class="ui-stack ui-compact"><strong>每日练习时长</strong><div class="ui-heat"><span style="--volume:10%" aria-label="1 日 10 分钟">10</span><span style="--volume:25%" aria-label="2 日 25 分钟">25</span><span style="--volume:30%" aria-label="3 日 30 分钟">30</span><span style="--volume:20%" aria-label="4 日 20 分钟">20</span><span style="--volume:5%" aria-label="5 日 5 分钟">5</span><span style="--volume:36%" aria-label="6 日 36 分钟">36</span><span style="--volume:48%" aria-label="7 日 48 分钟">48</span><span style="--volume:38%" aria-label="8 日 38 分钟">38</span><span style="--volume:24%" aria-label="9 日 24 分钟">24</span><span style="--volume:43%" aria-label="10 日 43 分钟">43</span><span style="--volume:15%" aria-label="11 日 15 分钟">15</span><span style="--volume:10%" aria-label="12 日 10 分钟">10</span><span style="--volume:32%" aria-label="13 日 32 分钟">32</span><span style="--volume:41%" aria-label="14 日 41 分钟">41</span></div><p class="ui-caption">模拟数据 · 6 月 1–14 日 · 分钟</p></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="trend">
+<div class="sample">
+<!-- component {"id": "trend", "name": "面积图", "category": "图表", "usage": "简化趋势图辅以起止值与关键数据。", "states": ["默认"]} -->
+<div class="ui-stack ui-compact"><div class="ui-between"><strong>本周每日访问量</strong><span class="ui-badge">周日较周一 +150%</span></div><svg viewBox="0 0 300 76" class="ui-spark" preserveAspectRatio="none" aria-hidden="true" style="color:var(--ui-blue)"><defs><linearGradient id="trend-area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="currentColor" stop-opacity=".24"/><stop offset="1" stop-color="currentColor" stop-opacity=".01"/></linearGradient></defs><path d="M0 64 50 52 100 60 150 32 200 44 250 12 300 4V76H0Z" fill="url(#trend-area)"/><path d="M0 64 50 52 100 60 150 32 200 44 250 12 300 4" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><p class="ui-caption">模拟数据 · 周一至周日（次）</p><p class="ui-caption">100 · 130 · 110 · 180 · 150 · 230 · 250</p></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="balance">
+<div class="sample">
+<!-- component {"id": "balance", "name": "资产余额", "category": "金融", "usage": "可切换金额可见性，仅用于视觉遮蔽。", "states": ["显示", "隐藏"]} -->
+<div class="ui-stack ui-compact ui-data"><div class="ui-between"><span>总资产 (CNY)</span><button class="ui-action" type="button" data-private aria-pressed="false">隐藏金额</button></div><strong class="ui-title" data-money="86,230.45">86,230.45</strong><span class="ui-down" data-money="较昨日 −238.60">较昨日 −238.60</span><p class="ui-caption">模拟数据 · 北京时间 15:00</p></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="performance">
+<div class="sample">
+<!-- component {"id": "performance", "name": "区间收益", "category": "金融", "usage": "用文字标签、符号与颜色区分不同时间窗口的累计收益率。", "states": ["上涨", "下跌", "持平"]} -->
+<div class="ui-stack ui-compact"><table class="ui-funds"><thead><tr><th>期限</th><th>组合</th><th>基准</th></tr></thead><tbody><tr><td>近 1 月</td><td class="ui-up">+2.80%</td><td class="ui-up">+1.20%</td></tr><tr><td>近 3 月</td><td class="ui-down">−0.56%</td><td>持平</td></tr><tr><td>近 1 年</td><td class="ui-up">+9.16%</td><td class="ui-up">+5.42%</td></tr></tbody></table><p class="ui-caption">模拟数据 · 截至 6 月末 · 基准为宽基指数</p></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="modal">
+<div class="sample">
+<!-- component {"id": "modal", "name": "对话框", "category": "反馈", "usage": "使用原生模态层管理焦点，支持 Esc 和取消。", "states": ["关闭", "打开", "取消", "确认"]} -->
+<div class="ui-stack ui-compact ui-center"><button type="button" class="ui-button ui-button--secondary" data-open>删除草稿</button><dialog class="ui-dialog" aria-label="删除草稿" ><form method="dialog" class="ui-stack ui-center"><strong class="ui-heading">删除草稿</strong><p class="ui-caption">示例操作，不会更改真实数据。</p><div class="ui-row"><button class="ui-button ui-button--secondary" value="取消" autofocus>取消</button><button class="ui-button ui-button--danger" value="删除">删除</button></div></form></dialog><output class="ui-hint"></output></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="sheet">
+<div class="sample">
+<!-- component {"id": "sheet", "name": "底部操作表", "category": "反馈", "usage": "使用原生模态层管理焦点，支持 Esc 和取消。", "states": ["关闭", "打开", "取消", "确认"]} -->
+<div class="ui-stack ui-compact ui-center"><button type="button" class="ui-button ui-button--secondary" data-open>分享方式</button><dialog class="ui-dialog" aria-label="分享方式" data-sheet><form method="dialog" class="ui-stack ui-center"><strong class="ui-heading">分享方式</strong><p class="ui-caption">请选择分享渠道，演示不会发送。</p><div class="ui-row"><button class="ui-button ui-button--secondary" value="取消" autofocus>取消</button><button class="ui-button " value="分享至团队">分享至团队</button></div></form></dialog><output class="ui-hint"></output></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="notice">
+<div class="sample">
+<!-- component {"id": "notice", "name": "提示信息", "category": "反馈", "usage": "提示当前操作的范围或影响。", "states": ["默认"]} -->
+<p class="ui-notice">预览模式下的修改只对当前页面生效。</p>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="empty">
+<div class="sample">
+<!-- component {"id": "empty", "name": "空状态", "category": "反馈", "usage": "解释空白原因并提供恢复入口。", "states": ["无结果", "恢复"]} -->
+<div class="ui-stack ui-compact ui-center"><strong>没有匹配的项目</strong><p class="ui-caption">试试移除当前筛选条件。</p><button type="button" class="ui-button ui-button--secondary" data-filter-reset>清除筛选</button></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="skeleton">
+<div class="sample">
+<!-- component {"id": "skeleton", "name": "加载占位", "category": "反馈", "usage": "加载时保留内容的空间，完成后替换占位元素。", "states": ["加载", "成功"]} -->
+<div class="ui-stack ui-compact"><div class="ui-stack ui-compact" data-placeholder aria-label="加载占位"><div class="ui-skeleton"></div><div class="ui-skeleton"></div><div class="ui-skeleton"></div></div><button class="ui-action" data-load type="button">模拟加载</button></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="retry">
+<div class="sample">
+<!-- component {"id": "retry", "name": "失败与重试", "category": "反馈", "usage": "模拟失败后恢复，等待期间防止重复请求。", "states": ["失败", "加载", "成功"]} -->
+<div class="ui-stack ui-compact ui-center"><output class="ui-error">网络连接中断，未能刷新列表。</output><button type="button" class="ui-button ui-button--secondary" data-retry>重新加载</button></div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="orderbook">
+<div class="sample">
+<!-- component {"id": "orderbook", "name": "盘口深度", "category": "金融", "usage": "并排展示买卖各三档限价和委托量。条形长度表示本档股数占六档最大单档股数的比例。", "states": ["默认"]} -->
+<div class="ui-book">
+  <div class="ui-tape"><strong>云海科技 · 三档</strong><span>模拟数据 · CNY</span></div>
+  <table aria-label="买卖三档，每股价格单位人民币元">
+    <thead><tr><th scope="col">股数</th><th scope="col">买价</th><th scope="col">卖价</th><th scope="col">股数</th></tr></thead>
+    <tbody>
+      <tr style="--ui-bid:80%;--ui-ask:55%"><td>1,600</td><td>117.00</td><td>117.01</td><td>1,100</td></tr>
+      <tr style="--ui-bid:40%;--ui-ask:95%"><td>800</td><td>116.99</td><td>117.02</td><td>1,900</td></tr>
+      <tr style="--ui-bid:100%;--ui-ask:65%"><td>2,000</td><td>116.98</td><td>117.03</td><td>1,300</td></tr>
+    </tbody>
+  </table>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="feed">
+<div class="sample">
+<!-- component {"id": "feed", "name": "动态列表", "category": "布局", "usage": "按时间倒序排列更新，展开单条动态查看详情。", "states": ["折叠", "展开"]} -->
+<div class="ui-feed">
+  <details open>
+    <summary><b>安然</b> 上传了新版本 <small>刚刚</small></summary>
+    <p>已补充深色主题下的按钮样式。</p>
+  </details>
+  <details>
+    <summary><b>小林</b> 添加了评论 <small>8 分钟前</small></summary>
+    <p>确认按钮与底部操作栏已经对齐。</p>
+  </details>
+  <details>
+    <summary><b>许宁</b> 创建了项目 <small>昨天</small></summary>
+    <p>项目「春日旅行」已加入团队空间。</p>
+  </details>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="grid">
+<div class="sample">
+<!-- component {"id": "grid", "name": "快捷网格", "category": "布局", "usage": "把同级数据按两列排列，便于横向比较。", "states": ["默认", "窄屏换行"]} -->
+<dl class="ui-quick-grid">
+  <div>
+    <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>步数</dt>
+    <dd>6,420 <small>步</small></dd>
+  </div>
+  <div>
+    <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 4 13C-3 5 7 0 12 7 17 0 27 5 20 13Z"/></svg>心率</dt>
+    <dd>72 <small>次/分</small></dd>
+  </div>
+  <div>
+    <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 4a9 9 0 1 0 10 10Z"/></svg>睡眠</dt>
+    <dd>7.5 <small>小时</small></dd>
+  </div>
+  <div>
+    <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7 8 5 11 5 14a7 7 0 1 0 14 0c0-3-2-6-7-12Z"/></svg>饮水</dt>
+    <dd>1,280 <small>毫升</small></dd>
+  </div>
+</dl>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="playlist">
+<div class="sample">
+<!-- component {"id": "playlist", "name": "媒体列表", "category": "布局", "usage": "缩略图、标题和时长保持列对齐，点击切换选中的曲目。", "states": ["未选", "已选"]} -->
+<div class="ui-playlist" role="group" aria-label="选择曲目">
+  <button type="button" aria-pressed="true">
+    <span class="ui-wallpaper" data-art="iris"></span>夏夜漫步 <small>03:12</small>
+  </button>
+  <button type="button" aria-pressed="false">
+    <span class="ui-wallpaper" data-art="glow"></span>落日之前 <small>04:08</small>
+  </button>
+  <button type="button" aria-pressed="false">
+    <span class="ui-wallpaper" data-art="blue"></span>远方的海 <small>02:56</small>
+  </button>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="settings">
+<div class="sample">
+<!-- component {"id": "settings", "name": "分组设置", "category": "布局", "usage": "把相关偏好并列在一个分组里，使用原生选择器就地修改。", "states": ["默认", "选择", "已更改"]} -->
+<div class="ui-settings" role="group" aria-label="提醒偏好">
+  <label>通知方式
+    <select><option>横幅</option><option>仅角标</option><option>关闭</option></select>
+  </label>
+  <label>提醒频率
+    <select><option>每天</option><option>每周</option><option>每月</option></select>
+  </label>
+  <label>声音
+    <select><option>风铃</option><option>海浪</option><option>静音</option></select>
+  </label>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="carousel">
+<div class="sample">
+<!-- component {"id": "carousel", "name": "轮播", "category": "布局", "usage": "用上一个和下一个按钮手动浏览，保留当前位置提示。", "states": ["首张", "切换", "循环"]} -->
+<div class="ui-carousel" role="region" aria-label="壁纸精选" aria-roledescription="轮播">
+  <div aria-live="polite">
+    <div class="ui-wallpaper" data-art="sea"><strong>清晨海岸</strong><span>1 / 3</span></div>
+    <div class="ui-wallpaper" data-art="amber" hidden><strong>金色时刻</strong><span>2 / 3</span></div>
+    <div class="ui-wallpaper" data-art="iris" hidden><strong>梦幻岛屿</strong><span>3 / 3</span></div>
+  </div>
+  <button type="button" aria-label="上一张"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></button>
+  <button type="button" aria-label="下一张"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="tabbar">
+<div class="sample">
+<!-- component {"id": "tabbar", "name": "标签栏", "category": "导航", "usage": "在平级视图之间切换，保留图标和文字，当前项使用 aria-current。", "states": ["当前视图", "未选择"]} -->
+<nav class="ui-tabbar" aria-label="照片浏览">
+  <output>照片图库 · 328 张</output>
+  <div>
+    <button type="button" aria-current="page" data-summary="照片图库 · 328 张">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-4 3 2 5-6 4 4"/></svg>图库
+    </button>
+    <button type="button" data-summary="个人相簿 · 12 本">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="3"/><path d="M5 5h14M8 2h8"/></svg>相簿
+    </button>
+    <button type="button" data-summary="个人收藏 · 36 张">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 4 13C-2 6 7 0 12 6 17 0 26 6 20 13Z"/></svg>收藏
+    </button>
+  </div>
+</nav>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="breadcrumb">
+<div class="sample">
+<!-- component {"id": "breadcrumb", "name": "面包屑", "category": "导航", "usage": "展示当前文件夹的层级，选择上级返回，选择下方文件夹重新进入。", "states": ["根目录", "上级目录", "当前位置"]} -->
+<nav class="ui-breadcrumb" aria-label="文件路径">
+  <div>
+    <button type="button">文稿</button>
+    <button type="button">旅行</button>
+    <button type="button" aria-current="location" disabled>京都</button>
+  </div>
+  <button type="button" hidden>京都</button>
+  <output>京都 · 6 个文件</output>
+</nav>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="pagination">
+<div class="sample">
+<!-- component {"id": "pagination", "name": "分页", "category": "导航", "usage": "页数较少时提供直接跳页，首尾页禁用不可用的方向键。", "states": ["第一页", "中间页", "最后一页"]} -->
+<nav class="ui-pagination" aria-label="照片分页">
+  <button type="button" aria-label="上一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button type="button" aria-label="第 1 页">1</button>
+  <button type="button" aria-label="第 2 页" aria-current="page">2</button>
+  <button type="button" aria-label="第 3 页">3</button>
+  <button type="button" aria-label="下一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  <output>第 11–20 张，共 26 张</output>
+</nav>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="toolbar">
+<div class="sample">
+<!-- component {"id": "toolbar", "name": "工具栏", "category": "导航", "usage": "聚合同组编辑操作。用左右方向键移动焦点，空格切换格式，允许多个选项同时启用。", "states": ["未启用", "已启用", "组合格式"]} -->
+<div class="ui-toolbar">
+  <p>旅行手记</p>
+  <div role="toolbar" aria-label="文字格式">
+    <button type="button" aria-label="加粗" aria-pressed="true"><b>B</b></button>
+    <button type="button" aria-label="斜体" aria-pressed="false" tabindex="-1"><i>I</i></button>
+    <button type="button" aria-label="下划线" aria-pressed="false" tabindex="-1"><u>U</u></button>
+    <button type="button" aria-label="删除线" aria-pressed="false" tabindex="-1"><s>S</s></button>
+  </div>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="steps">
+<div class="sample">
+<!-- component {"id": "steps", "name": "步骤条", "category": "导航", "usage": "把已知流程拆成有序阶段，选择阶段查看对应任务。实际流程应先校验输入再允许前进。", "states": ["已完成", "当前步骤", "未开始"]} -->
+<div class="ui-steps">
+  <ol aria-label="活动报名">
+    <li><button type="button" data-summary="选择参加活动的日期" data-done><span>1</span>时间</button></li>
+    <li><button type="button" data-summary="填写联系人和手机号码" aria-current="step"><span>2</span>信息</button></li>
+    <li><button type="button" data-summary="核对报名信息"><span>3</span>确认</button></li>
+  </ol>
+  <output>填写联系人和手机号码</output>
+</div>
+<!-- /component -->
+</div>
+</article>
+
+<article data-id="navbar">
+<div class="sample">
+<!-- component {"id": "navbar", "name": "导航栏", "category": "导航", "usage": "逐级打开详情，返回键标明上一级名称。下钻和返回时把焦点移到新视图中的可操作项。", "states": ["上一级", "详情", "返回"]} -->
+<div class="ui-navbar">
+  <nav aria-label="设置导航">
+    <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>设置</button>
+    <strong aria-live="polite">通用</strong>
+  </nav>
+  <button type="button" hidden>通用<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  <p>语言与地区 <span>简体中文</span></p>
+</div>
+<!-- /component -->
+</div>
+</article>
+      </div>
+    </section>
+    <section class="wrap panel" id="tokens" aria-label="设计规范" hidden>
+      <div class="guidelines">
+        <div><h2>内容优先</h2><p>使用系统字体与语义颜色。每项任务保留一个主操作，分组优先使用留白。</p></div>
+        <div><h2>响应式布局</h2><p>以 4 px 为间距单位。640 px 以下单列，960 px 起可分三列，操作目标至少 44 px。</p></div>
+        <div><h2>信息可读</h2><p>金额标明币种与精度。使用正负号表达涨跌，图表同时提供数值或文字摘要。</p></div>
+      </div>
+      <div class="ui-row"><a href="https://github.com/qascw159/ai-ui-guidelines/blob/main/DESIGN.md">阅读完整视觉规范 ↗</a><span class="ui-hint">点击下方任一变量，复制 CSS 用法。</span></div>
+      <div id="values"></div>
+    </section>
+    <section class="wrap panel" id="guide" aria-label="AI 接入" hidden>
+      <div class="ui-stack">
+        <h2>1. 获取规范与组件</h2>
+        <p>把 JSON 文件交给 AI，或解压组件库并让编程助手读取 AGENTS.md 与 DESIGN.md。文件包含示例行为，接入时替换为你的实际数据和业务逻辑。</p>
+        <div class="ui-row">
+          <a class="ui-button" href="https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/ui.json" download>下载 ui.json</a>
+          <a class="ui-button ui-button--secondary" href="https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/llms.txt">查看 llms.txt</a>
+        </div>
+        <h2>2. 复制提示词并补充任务</h2>
+        <blockquote id="prompt-text" class="ui-notice">请读取 https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/llms.txt 指向的 AGENTS.md、DESIGN.md 和 ui.json。若已提供 ui.json，直接读取其中的 guidelines 和同版代码即可。根据页面需求选择组件 ID，直接复用 components 中的 HTML 和 styles 中的 CSS，依次加载 tokens.css、components.css，在 DOM 就绪后接入 javascript 或等价框架事件。保留语义、视觉变量和可访问性，替换演示数据。检查深浅主题、键盘操作与 360、768、1440 px 布局，列出使用的组件和未验证项。我的页面需求是：</blockquote>
+        <h2>3. 核对交付结果</h2>
+        <p>按 ID 搜索组件，对照相同主题和状态检查布局、间距、字号、颜色及操作反馈。涉及金额和图表时，再核对单位、精度、时间区间与无数据状态。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>AI UI Guidelines · 1.0.0</span><a href="#top">返回顶部 ↑</a></footer>
+  <div role="status" id="toast"></div>
+  <dialog aria-labelledby="dialog-title" class="ui-dialog" id="source-dialog">
+    <div class="ui-stack">
+      <h2 id="dialog-title">示例代码</h2>
+      <p class="ui-hint" id="usage"></p>
+      <pre class="ui-code" tabindex="0"><code></code></pre>
+      <p class="ui-hint" id="dependencies">先引入 tokens.css 与 components.css，交互示例另需 behaviors.js。</p>
+      <form method="dialog" class="ui-row">
+        <button class="ui-button" type="button" id="copy-source">复制代码</button>
+        <button class="ui-button ui-button--secondary">关闭</button>
+        <span role="status"></span>
+      </form>
+    </div>
+  </dialog>
+<script>
+const $ = selector => document.querySelector(selector);
+const root = document.documentElement;
+const dialog = $("#source-dialog");
+const articles = [...document.querySelectorAll(".grid > article[data-id]")];
+let timer;
+
+function notify(message) {
+  clearTimeout(timer);
+  $("#toast").textContent = message;
+  timer = setTimeout(() => { $("#toast").textContent = ""; }, 2400);
+}
+
+function showCode(title, text, usage = "") {
+  $("#usage").textContent = usage;
+  $("#usage").hidden = !usage;
+  $("#dependencies").hidden = !usage;
+  $("#dialog-title").textContent = title;
+  $("#source-dialog code").textContent = text;
+  $("#source-dialog [role=status]").textContent = "";
+  if (!dialog.open) dialog.showModal();
+}
+
+async function copy(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    if (dialog.open) $("#source-dialog [role=status]").textContent = "已复制";
+    else notify("已复制到剪贴板");
+  } catch {
+    showCode("请手动复制", text);
+    const range = document.createRange();
+    range.selectNodeContents($("#source-dialog code"));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    $("#source-dialog [role=status]").textContent = "请使用系统复制功能";
+  }
+}
+$("#copy-source").onclick = () => copy($("#source-dialog code").textContent);
+$("#prompt").onclick = () => copy($("#prompt-text").textContent.trim());
+
+const labels = { type: "Typography", market: "Market", segment: "Segmented Control", bars: "Bar Chart", allocation: "Donut Chart", numeric: "Numbers", code: "Code Block", rank: "Bar Ranking", trend: "Area Chart", modal: "Dialog", sheet: "Action Sheet", heatmap: "Heatmap", candlestick: "Candlestick", avatars: "Avatar Group" };
+const categories = ["全部", "基础", "表单", "排版", "图表", "金融", "布局", "导航", "反馈"];
+const search = $("#search");
+let currentCategory = "全部";
+
+for (const article of articles) {
+  const sample = article.querySelector(".sample");
+  const metadata = [...sample.childNodes].find(node => node.nodeType === Node.COMMENT_NODE);
+  const info = JSON.parse(metadata.data.trim().slice("component".length));
+  const html = sample.innerHTML.replace(/<!--[\s\S]*?-->/g, "").trim();
+  const heading = document.createElement("h2");
+  heading.textContent = info.name;
+  const label = document.createElement("small");
+  label.textContent = labels[info.id] || info.id[0].toUpperCase() + info.id.slice(1);
+  const button = document.createElement("button");
+  button.className = "icon-btn source";
+  button.type = "button";
+  button.setAttribute("aria-label", "查看" + info.name + "代码");
+  button.title = "查看代码";
+  button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#code"/></svg>';
+  button.onclick = () => showCode(info.name + " · " + info.id, html, info.usage + "  状态 · " + info.states.join(" / "));
+  article.dataset.category = info.category;
+  article.dataset.search = [info.name, info.category, info.id, label.textContent].join(" ").toLowerCase();
+  heading.append(label, button);
+  article.prepend(heading);
+}
+
+function filter() {
+  const query = search.value.toLowerCase().replace(/\s/g, "");
+  for (const article of articles) {
+    const match = currentCategory === "全部" || currentCategory === article.dataset.category;
+    article.hidden = !(match && article.dataset.search.replace(/\s/g, "").includes(query));
+  }
+  const count = articles.filter(article => !article.hidden).length;
+  $("#count").textContent = count + " 个组件";
+  $("#empty").hidden = count > 0;
+  $("#market-colors").hidden = !articles.some(a => !a.hidden && a.dataset.category === "金融");
+  for (const item of $("#filters").children) {
+    item.setAttribute("aria-pressed", String(item.dataset.category === currentCategory));
+  }
+}
+for (const category of categories) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.category = category;
+  button.textContent = category;
+  button.onclick = () => { currentCategory = category; filter(); };
+  $("#filters").append(button);
+}
+search.oninput = filter;
+$("#empty button").onclick = () => {
+  currentCategory = "全部";
+  search.value = "";
+  filter();
+  search.focus();
+};
+$("#market-colors").onclick = () => {
+  const global = root.dataset.market !== "global";
+  root.dataset.market = global ? "global" : "cn";
+  $("#market-colors").textContent = "涨跌配色 · " + (global ? "绿涨红跌" : "红涨绿跌") + " ⇄";
+};
+filter();
+
+const groups = {
+  "颜色": ["bg", "surface", "text", "muted", "border", "control-border", "primary", "on-primary", "tint", "danger", "on-danger", "danger-bg", "success", "success-bg", "fill", "red", "green", "blue", "purple", "orange", "teal"],
+  "字号": ["text-sm", "text-base", "text-lg", "text-xl"],
+  "间距": Array.from({ length: 8 }, (_, i) => "space-" + (i + 1)),
+  "圆角": ["radius-sm", "radius-md", "radius-lg"]
+};
+function renderTokens() {
+  const styles = getComputedStyle(root);
+  const values = $("#values");
+  values.replaceChildren();
+  for (const [group, names] of Object.entries(groups)) {
+    const title = document.createElement("h3");
+    title.textContent = group;
+    const list = document.createElement("div");
+    list.className = "list";
+    for (const name of names) {
+      const token = "--ui-" + name;
+      const value = styles.getPropertyValue(token).trim();
+      const item = document.createElement("button");
+      item.className = "token";
+      item.title = "复制 var(" + token + ")";
+      item.onclick = () => copy("var(" + token + ")");
+      const icon = document.createElement("i");
+      if (group === "颜色") icon.style.background = value;
+      else if (group === "字号") {
+        icon.style.cssText = "text-align:center;line-height:38px;font-style:normal;font-size:var(" + token + ")";
+        icon.textContent = "Aa";
+      } else {
+        icon.style.background = "var(--ui-primary)";
+        if (group === "间距") icon.style.width = value;
+        else icon.style.borderRadius = value;
+      }
+      const label = document.createElement("span");
+      const detail = document.createElement("small");
+      detail.textContent = value;
+      label.append(token, detail);
+      item.append(icon, label);
+      list.append(item);
+    }
+    values.append(title, list);
+  }
+}
+
+const theme = $("#theme");
+theme.onclick = () => {
+  const dark = root.dataset.theme !== "dark";
+  root.dataset.theme = dark ? "dark" : "light";
+  theme.title = dark ? "切换到浅色主题" : "切换到深色主题";
+  theme.setAttribute("aria-label", theme.title);
+  theme.querySelector("use").setAttribute("href", dark ? "#sun" : "#moon");
+  renderTokens();
+};
+
+function navigate() {
+  const panels = new Map([["#library", "components"], ["#variables", "tokens"], ["#rules", "guide"]]);
+  if (location.hash === "#top") { window.scrollTo(0,0); return; }
+  const route = panels.has(location.hash) ? location.hash : "#library";
+  const titles = {
+    "#library": ["界面组件库", "以 Apple 设计原则为基础，提供 " + articles.length + " 个可复用组件。"],
+    "#variables": ["设计规范", "统一配色、文字层级、间距和交互反馈。"],
+    "#rules": ["AI 接入", "把视觉规范、组件代码和验收要求交给 AI。"]
+  };
+  [$("h1").textContent, $("#intro").textContent] = titles[route];
+  document.title = titles[route][0] + " · AI UI Guidelines";
+  window.scrollTo(0,0);
+  for (const link of document.querySelectorAll(".masthead nav a")) {
+    if (link.hash === route) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  for (const [key, id] of panels) document.getElementById(id).hidden = route !== key;
+}
+$("footer a").onclick = event => {event.preventDefault(); window.scrollTo(0,0); $(".brand").focus();};
+window.addEventListener("hashchange", navigate);
+renderTokens();
+navigate();
+</script>
+<script>
+// 示例交互只作用于本页，不执行网络请求。
+(() => {
+  const setup = (selector, init) => document.querySelectorAll(selector).forEach(init);
+  setup("[data-demo-action]", button => {
+    button.onclick = () => {
+      const message = button.closest(".ui-stack").querySelector("[data-demo-status]");
+      message.textContent = "已点击" + button.textContent;
+    };
+  });
+  setup(".ui-segment", group => {
+    const choices = group.querySelectorAll("button");
+    choices.forEach(choice => choice.onclick = () => {
+      choices.forEach(item => item.setAttribute("aria-pressed", String(choice === item)));
+      group.nextElementSibling.textContent = choice.dataset.total;
+    });
+  });
+  setup("[data-email]", input => {
+    const hint = input.nextElementSibling;
+    const initial = hint.textContent;
+    function check() {
+      const invalid = input.validity.typeMismatch;
+      input.setAttribute("aria-invalid", String(invalid));
+      hint.className = invalid ? "ui-error" : "ui-hint";
+      hint.textContent = invalid ? "邮箱格式有误，请输入完整地址。" : input.value ? "邮箱格式正确" : initial;
+    }
+    input.onblur = check;
+    input.oninput = () => {
+      if (input.getAttribute("aria-invalid") === "true") check();
+      else hint.textContent = initial;
+    };
+  });
+  setup(".ui-range", slider => {
+    slider.oninput = () => slider.parentNode.querySelector("output").textContent = slider.value + "%";
+  });
+  setup("textarea[data-count]", field => {
+    field.oninput = () => field.parentNode.nextElementSibling.textContent = field.value.length + " / " + field.maxLength;
+  });
+  setup(".ui-stepper", stepper => {
+    const [minus, plus] = stepper.querySelectorAll("button");
+    const count = stepper.previousElementSibling;
+    function step(delta) {
+      const n = Math.min(10, Math.max(1, parseInt(count.textContent, 10) + delta));
+      count.textContent = n + " 人";
+      minus.disabled = n === 1;
+      plus.disabled = n === 10;
+    }
+    minus.onclick = () => step(-1);
+    plus.onclick = () => step(1);
+    step(0);
+  });
+  setup("[data-cities]", input => {
+    const result = input.parentNode.nextElementSibling;
+    const cities = result.textContent.split("、");
+    input.oninput = () => result.textContent = cities.filter(s => s.includes(input.value.trim())).join("、") || "未找到城市";
+  });
+  setup(".ui-stars", stars => {
+    const items = [...stars.children];
+    items.forEach((star, i) => star.onclick = () => {
+      items.forEach((item,j) => {
+        item.setAttribute("aria-pressed", String(j <= i));
+        item.textContent = j <= i ? "★" : "☆";
+      });
+      stars.nextElementSibling.textContent = (i + 1) + " / 5 星";
+    });
+  });
+  setup("[data-expand]", button => {
+    button.onclick = () => {
+      const truncated = button.previousElementSibling.classList.toggle("ui-ellipsis");
+      button.textContent = truncated ? "展开全文" : "收起全文";
+      button.setAttribute("aria-expanded", String(!truncated));
+    };
+  });
+  setup(".ui-bars", group => {
+    const bars = [...group.children];
+    bars.forEach(bar => bar.onclick = bar.onfocus = () => {
+      bars.forEach(item => item.setAttribute("aria-pressed", String(item === bar)));
+      group.previousElementSibling.textContent = bar.dataset.countLabel;
+    });
+  });
+  setup("[data-private]", button => {
+    button.onclick = () => {
+      const hide = button.getAttribute("aria-pressed") !== "true";
+      button.setAttribute("aria-pressed", String(hide));
+      button.textContent = hide ? "显示金额" : "隐藏金额";
+      button.closest(".ui-stack").querySelectorAll("[data-money]").forEach(node => {
+        node.textContent = hide ? "••••••" : node.dataset.money;
+      });
+    };
+  });
+  setup("[data-open]", button => {
+    const popup = button.nextElementSibling;
+    button.onclick = () => { popup.returnValue = ""; popup.showModal(); };
+    popup.onclose = () => popup.nextElementSibling.textContent = "模拟操作 · " + (popup.returnValue || "取消");
+  });
+  setup("[data-filter-reset]", button => {
+    const [title,note] = button.parentNode.children;
+    button.onclick = () => {
+      const cleared = button.toggleAttribute("data-cleared");
+      title.textContent = cleared ? "春季产品计划" : "没有匹配的项目";
+      note.textContent = cleared ? "找到 1 个项目" : "试试移除当前筛选条件。";
+      button.textContent = cleared ? "恢复筛选" : "清除筛选";
+    };
+  });
+  setup("[data-retry], [data-load]", button => {
+    const retry = button.hasAttribute("data-retry");
+    const display = button.previousElementSibling;
+    const initial = display.cloneNode(true);
+    const label = button.textContent;
+    button.onclick = () => {
+      if (button.hasAttribute("data-finished")) {
+        display.replaceChildren(...initial.cloneNode(true).childNodes);
+        display.className = initial.className;
+        button.removeAttribute("data-finished");
+        button.textContent = label;
+        return;
+      }
+      button.disabled = true;
+      button.textContent = "正在加载…";
+      display.setAttribute("aria-busy", "true");
+      if (retry) display.textContent = "";
+      setTimeout(() => {
+        display.removeAttribute("aria-busy");
+        display.className = "ui-hint";
+        display.textContent = retry ? "列表已刷新，共 3 项" : "已加载 · 春季产品计划";
+        button.textContent = "重置示例";
+        button.disabled = false;
+        button.setAttribute("data-finished", "");
+      }, 850);
+    };
+  });
+})();
+
+
+;(() => {
+  for (const plot of document.querySelectorAll('.ui-plot[data-ohlc]')) {
+    const bars = JSON.parse(plot.dataset.ohlc);
+    const slider = plot.querySelector('input');
+    const svg = plot.querySelector('svg');
+    const output = plot.parentElement.querySelector('output');
+    if (!bars.length) {
+      output.textContent = '暂无数据';
+      slider.disabled = true;
+      continue;
+    }
+    const low = Math.min(...bars.map(row => row[2]));
+    const high = Math.max(...bars.map(row => row[1]));
+    const y = price => high === low ? 51 : 98 - (price - low) * 94 / (high - low);
+    const step = 300 / bars.length;
+    const x = i => (i + .5) * step;
+    function draw(tag, attrs) {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+      svg.append(node);
+      return node;
+    }
+    svg.replaceChildren();
+    draw('path', { d: 'M0 4H300M0 51H300M0 98H300', stroke: 'var(--ui-border)', 'stroke-dasharray': '3 3' });
+    const marker = draw('rect', { y: 0, width: step, height: 102, rx: 4, fill: 'var(--ui-primary)', opacity: .12 });
+    bars.forEach(([open, high, low, close], i) => {
+      const color = open === close ? 'var(--ui-muted)' : close > open ? 'var(--ui-up)' : 'var(--ui-down)';
+      draw('line', { x1: x(i), x2: x(i), y1: y(high), y2: y(low), stroke: color, 'stroke-width': 1.5 });
+      draw('rect', { x: x(i) - step * .28, width: step * .56, y: Math.min(y(open), y(close)),
+        height: Math.max(1.5, Math.abs(y(open) - y(close))), fill: color, rx: 1.5 });
+    });
+    slider.max = bars.length - 1;
+    function selectBar() {
+      const i = slider.valueAsNumber;
+      const minutes = 570 + i;
+      const time = [Math.floor(minutes / 60), minutes % 60].map(n => String(n).padStart(2, '0')).join(':');
+      const [open, high, low, close] = bars[i];
+      marker.setAttribute('x', i * step);
+      output.textContent = time + '　开 ' + open + '　高 ' + high + '　低 ' + low + '　收 ' + close;
+      slider.setAttribute('aria-valuetext', output.textContent + ' 元');
+    }
+    slider.addEventListener('input', selectBar);
+    selectBar();
+  }
+
+  for (const table of document.querySelectorAll('.ui-positions')) {
+    const header = table.querySelector('[aria-sort]');
+    const button = header.querySelector('button');
+    const body = table.tBodies[0];
+    const change = row => Number(row.querySelector('[data-change]').dataset.change);
+    button.addEventListener('click', () => {
+      const ascending = header.getAttribute('aria-sort') === 'descending';
+      const sorted = [...body.rows].sort((a, b) => (ascending ? 1 : -1) * (change(a) - change(b)));
+      body.append(...sorted);
+      header.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
+      button.querySelector('span').textContent = ascending ? '↑' : '↓';
+    });
+  }
+})();
+
+(() => {
+  document.querySelectorAll(".ui-masonry").forEach(gallery => {
+    const list = gallery.querySelector("ul");
+    const toggle = gallery.querySelector("button");
+    const extras = list.querySelectorAll("[hidden]");
+    // Grid 为每个条目寻找下一个空位；只调整行跨度，保留阅读顺序。
+    if ("ResizeObserver" in window) {
+      list.dataset.packed = "";
+      const resize = new ResizeObserver(entries => {
+        for (const entry of entries) {
+          const height = entry.target.getBoundingClientRect().height;
+          if (height) entry.target.style.gridRowEnd = "span " + Math.ceil(height / 2);
+        }
+      });
+      for (const item of list.children) resize.observe(item);
+    }
+    if (!toggle) return;
+    const label = toggle.textContent;
+    toggle.addEventListener("click", () => {
+      const expand = toggle.getAttribute("aria-expanded") === "false";
+      extras.forEach(item => { item.hidden = !expand; });
+      toggle.setAttribute("aria-expanded", String(expand));
+      toggle.textContent = expand ? "收起" : label;
+    });
+  });
+
+  document.querySelectorAll(".ui-playlist").forEach(list => {
+    const buttons = list.querySelectorAll("button");
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      });
+    }
+  });
+
+  document.querySelectorAll(".ui-carousel").forEach(carousel => {
+    const slides = [...carousel.querySelector("[aria-live]").children];
+    let current = slides.findIndex(slide => !slide.hidden);
+    carousel.querySelectorAll("button").forEach((button, i) => {
+      button.addEventListener("click", () => {
+        current = (current + (i ? 1 : -1) + slides.length) % slides.length;
+        slides.forEach((slide, index) => { slide.hidden = index !== current; });
+      });
+    });
+  });
+})();
+
+
+// 导航示例只切换本地视图，不修改宿主页面的地址。
+(() => {
+  const buttons = node => [...node.querySelectorAll("button")];
+  function current(items, target, type) {
+    for (const item of items) {
+      if (item === target) item.setAttribute("aria-current", type);
+      else item.removeAttribute("aria-current");
+    }
+  }
+
+  document.querySelectorAll(".ui-tabbar, .ui-steps").forEach(view => {
+    const items = buttons(view);
+    const steps = view.matches(".ui-steps");
+    items.forEach((item, index) => item.addEventListener("click", () => {
+      current(items, item, steps ? "step" : "page");
+      if (steps) items.forEach((button, i) => button.toggleAttribute("data-done", i < index));
+      view.querySelector("output").textContent = item.dataset.summary;
+    }));
+  });
+
+  document.querySelectorAll(".ui-breadcrumb").forEach(view => {
+    const path = buttons(view.querySelector("div"));
+    const child = view.querySelector(":scope > button");
+    const summary = view.querySelector("output");
+    let level = path.length - 1;
+    function visit(index) {
+      level = index;
+      current(path, path[level], "location");
+      path.forEach((item, i) => {
+        item.hidden = i > level;
+        item.disabled = i === level;
+      });
+      child.hidden = level === path.length - 1;
+      if (!child.hidden) child.textContent = "打开" + path[level + 1].textContent;
+      summary.hidden = !child.hidden;
+      (child.hidden ? path[level - 1] : child).focus();
+    }
+    path.forEach((item, index) => item.addEventListener("click", () => visit(index)));
+    child.addEventListener("click", () => visit(level + 1));
+  });
+
+  document.querySelectorAll(".ui-pagination").forEach(view => {
+    const items = buttons(view);
+    const previous = items.shift();
+    const next = items.pop();
+    const pageSize = 10;
+    const total = 26;
+    let page = items.findIndex(item => item.hasAttribute("aria-current"));
+    function go(index) {
+      if (!items[index]) return;
+      page = index;
+      current(items, items[page], "page");
+      previous.disabled = page === 0;
+      next.disabled = page === items.length - 1;
+      const first = page * pageSize + 1;
+      const last = Math.min((page + 1) * pageSize, total);
+      view.querySelector("output").textContent = `第 ${first}–${last} 张，共 ${total} 张`;
+      items[page].focus();
+    }
+    previous.addEventListener("click", () => go(page - 1));
+    next.addEventListener("click", () => go(page + 1));
+    items.forEach((item, index) => item.addEventListener("click", () => go(index)));
+  });
+
+  document.querySelectorAll(".ui-toolbar").forEach(view => {
+    const items = buttons(view);
+    items.forEach((item, index) => {
+      item.addEventListener("click", () => {
+        item.setAttribute("aria-pressed", String(item.getAttribute("aria-pressed") !== "true"));
+      });
+      item.addEventListener("focus", () => items.forEach(button => {
+        button.tabIndex = button === item ? 0 : -1;
+      }));
+      item.addEventListener("keydown", event => {
+        const targets = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: items.length - 1 };
+        if (!Object.hasOwn(targets, event.key)) return;
+        event.preventDefault();
+        items[(targets[event.key] + items.length) % items.length].focus();
+      });
+    });
+  });
+
+  document.querySelectorAll(".ui-navbar").forEach(view => {
+    const [back, open] = buttons(view);
+    function navigate(detail) {
+      back.hidden = !detail;
+      open.hidden = detail;
+      view.querySelector("p").hidden = !detail;
+      view.querySelector("strong").textContent = detail ? open.textContent : back.textContent;
+      (detail ? back : open).focus();
+    }
+    back.addEventListener("click", () => navigate(false));
+    open.addEventListener("click", () => navigate(true));
+  });
+})();
+</script>
+</body>
+</html>
