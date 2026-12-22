@@ -1,18 +1,27 @@
 # AI UI Guidelines
 
-> 以 Apple Human Interface Guidelines 为主要参考的独立 Web 组件库。用同一版本的 CSS 和 HTML 复用视觉与结构，用业务代码补齐实际交互。
+> 以 Apple Human Interface Guidelines 为主要参考的跨平台前端设计规范。80 个 HTML、CSS 和 JavaScript 参考示例可在浏览器中运行。仓库未提供各平台的原生组件包。
 
 ## 快速检索 / Quick lookup
 
 - [轻量清单 / Component registry](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/components/registry.json) 只含元数据。先按 id、label、group、usage 和 states 选组件。按 categories[category] 找到目录，读取 components/<目录>/<id>.html，或用 npm 的 getComponent(id) 获取含资源的 HTML。
 - [English guide](https://github.com/qascw159/ai-ui-guidelines/blob/main/README.en.md) Start with components/registry.json to select a component without loading images. Use ui.json for a self-contained copy with the matching HTML, CSS, scripts and guidelines.
 
+## 先确认目标平台 / Choose the target platform
+
+- [设计变量 / Design tokens](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/tokens.json) 应用可读取 tokens.json，按目标平台映射主题、单位和字号缩放。跨端保持信息层级、状态语义、图表口径与无障碍要求。
+- Web 复用 HTML、CSS 和交互脚本。混合应用仅在 WebView 内复用这套实现，在宿主中验证安全区、软键盘、返回和文件访问。
+- 原生 iOS、Android 使用系统控件。Flutter、React Native 使用框架组件和主题。按本端方式实现导航、状态和读屏语义。
+- 桌面客户端按渲染方式选择 Web 实现或原生控件，测试窗口缩放、焦点和快捷键。小程序使用宿主模板、样式及事件 API，核对绘图和导出能力。
+
 ## 获取
 
 - [完整 ZIP](https://github.com/qascw159/ai-ui-guidelines/archive/refs/heads/main.zip) 下载后解压，打开 index.html 预览。需要可重复构建时固定 Git 提交并使用该版本下的全部文件。
-- [单文件预览](https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/preview.html) 保存为 HTML 后用浏览器打开。
+- [中文离线预览](https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/preview.html) 任一离线预览或 index.html 均可从右上角切换语言，保留筛选和分组。通过 HTTP(S) 访问 index.html?lang=en#web/data 可直达英文数据管理示例。
+- [English offline catalog](https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/preview.en.html) Copy English HTML from the code dialog and set `<html lang="en">` for English interaction messages. Both offline catalogs ship in the npm package. The examples in ui.json and the npm API remain in Chinese, as does DESIGN.md.
+- [English usage notes and states](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/locales/en/metadata.json) Look up a component by ID and use the registry’s label for the English name.
 - [AI 执行步骤](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/AGENTS.md) 从任务拆分到验收。
-- [页面视觉规范](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/DESIGN.md) 页面布局、交互反馈与检查清单。
+- [前端设计规范](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/DESIGN.md) 页面布局、交互反馈与检查清单。
 - [文字、图表与金融数据](https://github.com/qascw159/ai-ui-guidelines/blob/main/DESIGN.md#文字图表与金融数据) 图表标注摘要和单位，金融数据标明币种和比较基准。默认 data-market="cn" 红涨绿跌，data-market="global" 绿涨红跌。演示标明「模拟数据」。
 - [科研绘图](https://github.com/qascw159/ai-ui-guidelines/blob/main/DESIGN.md#科研绘图) 共 9 类 80 个组件。18 个图表中有 12 个科研绘图示例，打开本地 index.html#research 可查看模拟数据表、下载独立 SVG。
 
@@ -28,11 +37,11 @@
 - 单组与双组构成用 pie 和 compare-pie。配对观测用 scatter。单变量分布用 histogram，等宽分箱左闭右开，最后一箱含右端点。
 - 使用真实数据时核对单位、样本量、缺失值和比较基准。按表格复算统计量，独立打开 SVG 验证图例、标注与图形一致。
 
-## 单文件接入
+## Web 单文件接入
 
 下载 [ui.json](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/ui.json)。组件清单和视觉变量之外，还包含 styles["tokens.css"]、styles["components.css"] 与 javascript。按上述顺序将两个 CSS 字符串写入本地样式文件，按需移植交互代码。若已采用单文件接入，无需重复下载样式和脚本。
 
-## 按源文件接入
+## Web 按源文件接入
 
 1. [机器可读清单](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/ui.json) 读取 guidelines、tokens 与 components。按 usage 选择组件，保留 id、html 的语义结构与类名，按 states 检查状态。
 2. [视觉变量](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/styles/tokens.css) 首先引入。根元素使用 data-theme="light" 或 data-theme="dark"。

@@ -39,6 +39,11 @@ try {
   const kit = require(name + "/ui.json");
   const registry = require(name + "/components/registry.json");
   assert.deepEqual(kit.components.map(({ html, ...meta }) => meta), registry.components);
+  const portable = require(name + "/tokens.json");
+  assert.equal(portable.shared["space-4"].$value.value, 16);
+  assert.equal(portable.light.primary.$type, "color");
+  const descriptions = require(name + "/locales/en/metadata.json");
+  assert.deepEqual(Object.keys(descriptions).sort(), kit.components.map(item => item.id).sort());
   const api = require(name);
   assert.equal(kit.version, version);
   for (const key of ["components", "tokens", "styles"]) assert.deepEqual(api[key], kit[key]);
@@ -59,7 +64,7 @@ try {
   `);
   execFileSync(process.execPath, ["consumer.mjs"], { cwd: work, stdio: "inherit" });
 
-  const files = ["ui.json", "preview.html", "AGENTS.md", "DESIGN.md", "llms.txt",
+  const files = ["ui.json", "tokens.json", "locales/en/metadata.json", "preview.html", "preview.en.html", "AGENTS.md", "DESIGN.md", "llms.txt",
     "README.md", "README.en.md", "CHANGELOG.md", "CONTRIBUTING.md", "components/registry.json", "styles/behaviors.js", "styles/tokens.css", "styles/components.css"];
   for (const path of files) {
     const body = readFileSync(require.resolve(name + "/" + path), "utf8");

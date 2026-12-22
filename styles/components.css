@@ -592,7 +592,7 @@
   font: 500 var(--ui-text-sm)/1.5 var(--ui-font); background: transparent; box-sizing: border-box;
 }
 .ui-figure summary { padding: 12px 0; }
-.ui-figure button { float: right; padding: 12px 0; }
+.ui-figure button { float: right; margin-top: 9px; padding: 12px 0; }
 .ui-figure summary:focus-visible, .ui-figure button:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 1px; }
 .ui-figure table { width: 100%; border-collapse: collapse; font-size: .8125rem; }
 .ui-figure caption { color: var(--ui-muted); text-align: left; padding: 6px 0; }
@@ -758,6 +758,7 @@
 }
 .ui-web-board strong span { color: var(--ui-muted); font-size: var(--ui-text-sm); font-weight: 400; }
 .ui-web-board ul { padding: 0; margin: 0; list-style: none; }
+.ui-web-board:lang(en) ul:empty::before { content: "No tasks"; }
 .ui-web-board ul:empty::before { content: "暂无任务"; display: block; color: var(--ui-muted); padding-block: var(--ui-space-5); }
 .ui-web-board li { padding: var(--ui-space-4) 0 var(--ui-space-2); border-bottom: 1px solid var(--ui-border); }
 .ui-web-board li span, .ui-web-board li div { color: var(--ui-muted); font-size: .8125rem; }
@@ -925,8 +926,8 @@
 .ui-web-table [data-state]::before {
   content: ""; width: 10px; height: 10px; border: 1.5px solid var(--ui-control-border); border-radius: 50%;
 }
-.ui-web-table [data-state="进行中"]::before { border-color: var(--ui-primary); background: linear-gradient(to right, var(--ui-primary) 50%,transparent 50%); }
-.ui-web-table [data-state="已完成"]::before { border-color: var(--ui-text); background: var(--ui-text); }
+.ui-web-table :is([data-state="进行中"],[data-state="In progress"])::before { border-color: var(--ui-primary); background: linear-gradient(to right, var(--ui-primary) 50%,transparent 50%); }
+.ui-web-table :is([data-state="已完成"],[data-state="Completed"])::before { border-color: var(--ui-text); background: var(--ui-text); }
 .ui-web-table progress {
   width: clamp(68px, 10cqi, 120px); height: 4px; margin-right: var(--ui-space-3); vertical-align: middle;
   appearance: none; background: var(--ui-fill); border: 0; border-radius: 999px; accent-color: var(--ui-text);
@@ -944,6 +945,12 @@
 @container (max-width: 600px) {
   .ui-web-table [data-controls] label { flex-basis: 100%; }
   .ui-web-table [data-controls] button { padding-inline: var(--ui-space-2); }
+  .ui-web-table:lang(en) [data-controls] button { font-size: .8125rem; }
+}
+@container (max-width: 320px) {
+  .ui-web-table:lang(en) [data-status-filter] { width: 100%; }
+  .ui-web-table:lang(en) select { width: 100%; }
+  .ui-web-table:lang(en) [data-reset] { margin-inline: 0 auto; }
 }
 
 /* 文件树 */

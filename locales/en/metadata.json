@@ -1,0 +1,632 @@
+{
+  "button": {
+    "usage": "Highlight a single primary action in each group. Click a button to see its feedback.",
+    "states": [
+      "Default",
+      "Pressed",
+      "Disabled"
+    ]
+  },
+  "market": {
+    "usage": "Show simulated intraday prices relative to the previous close. Switching color conventions preserves the direction of each change.",
+    "states": [
+      "Red gains, green losses",
+      "Green gains, red losses"
+    ]
+  },
+  "switch": {
+    "usage": "Use for settings that take effect immediately. Click anywhere on the row or press Space to toggle.",
+    "states": [
+      "On",
+      "Off"
+    ]
+  },
+  "type": {
+    "usage": "Use a clear semantic hierarchy for page titles, section headings, body text and captions.",
+    "states": [
+      "Default"
+    ]
+  },
+  "allocation": {
+    "usage": "Use slices that add up to the whole. Show each percentage in the legend.",
+    "states": [
+      "Default"
+    ]
+  },
+  "segment": {
+    "usage": "Switch between mutually exclusive views at the same level.",
+    "states": [
+      "Selected",
+      "Unselected"
+    ]
+  },
+  "candlestick": {
+    "usage": "Drag across the chart or use the arrow keys to select a minute and inspect its open, high, low and close prices.",
+    "states": [
+      "Default",
+      "Minute selected",
+      "Keyboard focus"
+    ]
+  },
+  "bars": {
+    "usage": "Start the axis at zero. Click or focus a bar to see the value for that day.",
+    "states": [
+      "Selected",
+      "Focused"
+    ]
+  },
+  "positions": {
+    "usage": "Show each holding’s market value and percentage change from the previous close. Click the change column header to reverse the sort order.",
+    "states": [
+      "Default",
+      "Ascending",
+      "Descending",
+      "Unchanged"
+    ]
+  },
+  "web-product": {
+    "usage": "Feature one product with a clear image, a name, a category and one primary action. Press Esc or the close button to leave the specifications. Replace the sample image, alt text, model and specifications with your own.",
+    "states": [
+      "Side by side",
+      "Stacked on narrow screens",
+      "Specifications open",
+      "Closed"
+    ]
+  },
+  "web-editorial": {
+    "usage": "Feature a lead story on a magazine or publication homepage. Place the image and headline in separate columns that stack on narrow screens. Open short pieces in place and link to a dedicated page for longer articles.",
+    "states": [
+      "Side by side",
+      "Stacked on narrow screens",
+      "Full article",
+      "Back to preview"
+    ]
+  },
+  "web-workspace": {
+    "usage": "Choose a project group in the sidebar and search by project name or owner. The totals below the list update with the results. Click a star to add or remove a favorite.",
+    "states": [
+      "All projects",
+      "Sidebar collapsed",
+      "My projects",
+      "Favorites",
+      "Search results",
+      "No results"
+    ]
+  },
+  "web-split": {
+    "usage": "Select an email to read it. Resize the list with the width buttons, drag the divider or focus it and use the left and right arrows, Home or End. The panes stack on narrow screens.",
+    "states": [
+      "Selected",
+      "Dragging",
+      "Keyboard resize",
+      "Stacked on narrow screens"
+    ]
+  },
+  "web-kanban": {
+    "usage": "Group tasks by stage. Use the arrow buttons to move a task to an adjacent stage. Counts update and focus follows the task. Stages stack on narrow screens.",
+    "states": [
+      "To do",
+      "In progress",
+      "Completed",
+      "Empty column",
+      "Move confirmed"
+    ]
+  },
+  "web-table": {
+    "usage": "Search by project or owner, filter by status and sort by progress or last update. Select rows across pages to mark them complete together. Changing filters clears the selection. Reset restores all sample records.",
+    "states": [
+      "Default",
+      "Filtered",
+      "Ascending",
+      "Descending",
+      "Partially selected",
+      "Current page selected",
+      "Selection across pages",
+      "Batch completed",
+      "No results",
+      "Page changed"
+    ]
+  },
+  "web-tree": {
+    "usage": "Browse project files with the up and down arrows. Press Right to expand a folder or enter it, and Left to collapse it or return to its parent. The details pane shows the selected item’s path, type and size.",
+    "states": [
+      "Expanded",
+      "Collapsed",
+      "File selected",
+      "Folder selected",
+      "Keyboard focus"
+    ]
+  },
+  "web-transfer": {
+    "usage": "Choose which fields to show in a photo list. The right pane includes sample values. Select one, several or all fields on either side and move them in either direction. Both counts update after a move.",
+    "states": [
+      "Available",
+      "Selected",
+      "Partially checked",
+      "All checked",
+      "Moving fields",
+      "Empty list"
+    ]
+  },
+  "web-upload": {
+    "usage": "Drag files here or click to choose them. Remove files individually. The demo lists file names and sizes locally without reading or uploading file contents.",
+    "states": [
+      "Default",
+      "Dragging over target",
+      "Files selected",
+      "File removed",
+      "No usable files"
+    ]
+  },
+  "web-drawer": {
+    "usage": "Click Edit to open the drawer on the right. Changes last only until the page reloads. Cancel or press Esc to discard edits.",
+    "states": [
+      "Default",
+      "Open",
+      "Validation error",
+      "Saved",
+      "Canceled"
+    ]
+  },
+  "web-combobox": {
+    "usage": "Type to search. Use the up and down arrows to navigate, Enter to toggle a choice and Esc to close the list. Click a tag to remove it, or press Backspace in an empty field to remove the last tag.",
+    "states": [
+      "Default",
+      "Expanded",
+      "Searching",
+      "Multiple selections",
+      "Tag removed",
+      "No results"
+    ]
+  },
+  "web-range": {
+    "usage": "Select a start and end date to count calendar days and matching tickets. The end date must be on or after the start date.",
+    "states": [
+      "Default",
+      "Filtered",
+      "Error",
+      "No matches",
+      "Reset"
+    ]
+  },
+  "web-command": {
+    "usage": "Open the palette and type to search for a command. Use the arrow keys to navigate, Enter to run it and Esc to close the palette.",
+    "states": [
+      "Closed",
+      "Searching",
+      "No matches",
+      "Command executed"
+    ]
+  },
+  "web-menu": {
+    "usage": "Click the menu button or right-click the file. Navigate with the up and down arrows, Home or End. Press Esc to close the menu.",
+    "states": [
+      "Collapsed",
+      "Expanded",
+      "Added to favorites",
+      "Archived"
+    ]
+  },
+  "grouped-bar": {
+    "usage": "Compare measurements from different methods under the same conditions.",
+    "states": [
+      "Default",
+      "Data table",
+      "SVG export"
+    ]
+  },
+  "multi-line": {
+    "usage": "Compare several series on a shared timeline. Distinguish them with line styles and marker shapes.",
+    "states": [
+      "Default",
+      "Data table",
+      "SVG export"
+    ]
+  },
+  "pie": {
+    "usage": "Use mutually exclusive categories to show parts of a whole. State the total and identify the denominator for each percentage.",
+    "states": [
+      "Default",
+      "Data table",
+      "SVG export"
+    ]
+  },
+  "error-bar": {
+    "usage": "Bar height shows the arithmetic mean. Error bars extend one sample standard deviation above and below the mean.",
+    "states": [
+      "Default",
+      "Data table",
+      "SVG export"
+    ]
+  },
+  "interval-line": {
+    "usage": "The solid line shows the mean. The shaded band spans the minimum and maximum at each time point.",
+    "states": [
+      "Default",
+      "Data table",
+      "SVG export"
+    ]
+  },
+  "compare-pie": {
+    "usage": "Compare category shares across two groups. Normalize each group separately and show its sample size.",
+    "states": [
+      "Default",
+      "Data table",
+      "SVG export"
+    ]
+  },
+  "stacked-bar": {
+    "usage": "Use the same unit for every segment to compare individual contributions and totals.",
+    "states": [
+      "Default",
+      "Data table",
+      "SVG export"
+    ]
+  },
+  "percent-bar": {
+    "usage": "Divide each segment by its column total to compare category shares within groups.",
+    "states": [
+      "Default",
+      "Data table",
+      "SVG export"
+    ]
+  },
+  "histogram": {
+    "usage": "Group continuous measurements into equal-width bins. Include the lower bound of each bin and the upper bound of the final bin only.",
+    "states": [
+      "Default",
+      "Data table",
+      "SVG export"
+    ]
+  },
+  "line": {
+    "usage": "Space points according to their x-values. Leave gaps at missing observations and break the line there.",
+    "states": [
+      "Default",
+      "Data table",
+      "SVG export"
+    ]
+  },
+  "step-line": {
+    "usage": "For discrete changes, hold each observed value until the next reading.",
+    "states": [
+      "Default",
+      "Data table",
+      "SVG export"
+    ]
+  },
+  "scatter": {
+    "usage": "Plot paired observations to show their distribution. Correlation alone does not establish causation.",
+    "states": [
+      "Default",
+      "Data table",
+      "SVG export"
+    ]
+  },
+  "masonry": {
+    "usage": "Let the container width determine the number of columns. Keep the original order when adding wallpapers of different heights.",
+    "states": [
+      "Responsive columns",
+      "Show more",
+      "Collapsed"
+    ]
+  },
+  "badge": {
+    "usage": "Pair a text label with color to indicate status.",
+    "states": [
+      "In review",
+      "Success",
+      "Failure"
+    ]
+  },
+  "avatars": {
+    "usage": "Show key members first. Use a plus sign and a count for the remaining members.",
+    "states": [
+      "Default",
+      "Overflow"
+    ]
+  },
+  "card": {
+    "usage": "Group content that makes sense on its own in a single card.",
+    "states": [
+      "Default"
+    ]
+  },
+  "disclosure": {
+    "usage": "Reveal additional details on demand without losing the reader’s place.",
+    "states": [
+      "Expanded",
+      "Collapsed"
+    ]
+  },
+  "input": {
+    "usage": "Associate a visible label with the input. Enter a value and leave the field to check its format.",
+    "states": [
+      "Default",
+      "Focused",
+      "Error",
+      "Success"
+    ]
+  },
+  "slider": {
+    "usage": "Adjust a continuous value and show the current reading with its unit.",
+    "states": [
+      "Default",
+      "Dragging",
+      "Keyboard control"
+    ]
+  },
+  "checkbox": {
+    "usage": "Let users select multiple options independently.",
+    "states": [
+      "Checked",
+      "Unchecked"
+    ]
+  },
+  "radio": {
+    "usage": "Allow a single selection per group.",
+    "states": [
+      "Selected",
+      "Unselected"
+    ]
+  },
+  "select": {
+    "usage": "Use the system’s native selection menu.",
+    "states": [
+      "Default",
+      "Expanded",
+      "Selected"
+    ]
+  },
+  "textarea": {
+    "usage": "Show a live character count when a length limit applies.",
+    "states": [
+      "Empty",
+      "Typing",
+      "Limit reached"
+    ]
+  },
+  "stepper": {
+    "usage": "Adjust the number of people in whole steps from 1 to 10. Disable the corresponding button at each limit.",
+    "states": [
+      "Default",
+      "Minimum",
+      "Maximum"
+    ]
+  },
+  "date": {
+    "usage": "Use the browser’s native date picker and local date format.",
+    "states": [
+      "Default",
+      "Date selected"
+    ]
+  },
+  "time": {
+    "usage": "Use the browser’s native time picker and local time format.",
+    "states": [
+      "Default",
+      "Time selected"
+    ]
+  },
+  "search": {
+    "usage": "Filter results as the user types. Clear the query to restore the full list.",
+    "states": [
+      "Default",
+      "Results",
+      "No results"
+    ]
+  },
+  "rating": {
+    "usage": "Click or use the keyboard to give a rating from 1 to 5 stars.",
+    "states": [
+      "Default",
+      "Rated"
+    ]
+  },
+  "numeric": {
+    "usage": "Right-align tabular figures. Keep the currency, precision and number of decimal places consistent.",
+    "states": [
+      "Default"
+    ]
+  },
+  "quote": {
+    "usage": "Use a border and indentation to distinguish the quotation from its attribution.",
+    "states": [
+      "Default"
+    ]
+  },
+  "article": {
+    "usage": "Let the headline wrap. Use comfortable line spacing for the language of the article, especially for Chinese text.",
+    "states": [
+      "Default"
+    ]
+  },
+  "ellipsis": {
+    "usage": "Let readers expand truncated text to read it in full.",
+    "states": [
+      "Collapsed",
+      "Expanded"
+    ]
+  },
+  "code": {
+    "usage": "Preserve indentation and allow long strings to wrap.",
+    "states": [
+      "Default"
+    ]
+  },
+  "progress": {
+    "usage": "Show a readable percentage alongside the completed count and the total.",
+    "states": [
+      "Default"
+    ]
+  },
+  "rank": {
+    "usage": "Use horizontal bars for long labels and a common scale for comparisons.",
+    "states": [
+      "Default"
+    ]
+  },
+  "heatmap": {
+    "usage": "Show activity over 14 consecutive days. Include the count in each cell.",
+    "states": [
+      "Default"
+    ]
+  },
+  "trend": {
+    "usage": "Pair a compact trend chart with its starting and ending values and key figures.",
+    "states": [
+      "Default"
+    ]
+  },
+  "balance": {
+    "usage": "Toggle the visibility of monetary amounts. Masking only hides the values on screen.",
+    "states": [
+      "Visible",
+      "Hidden"
+    ]
+  },
+  "performance": {
+    "usage": "Use labels, signs and color to distinguish cumulative returns across time periods.",
+    "states": [
+      "Gain",
+      "Loss",
+      "Unchanged"
+    ]
+  },
+  "modal": {
+    "usage": "Use a native modal to manage focus. Support both Esc and Cancel.",
+    "states": [
+      "Closed",
+      "Open",
+      "Canceled",
+      "Confirmed"
+    ]
+  },
+  "sheet": {
+    "usage": "Use a native modal to manage focus. Support both Esc and Cancel.",
+    "states": [
+      "Closed",
+      "Open",
+      "Canceled",
+      "Confirmed"
+    ]
+  },
+  "notice": {
+    "usage": "Explain the scope or consequences of the current action.",
+    "states": [
+      "Default"
+    ]
+  },
+  "empty": {
+    "usage": "Explain why the view is empty and offer a way to recover.",
+    "states": [
+      "No results",
+      "Restored"
+    ]
+  },
+  "skeleton": {
+    "usage": "Reserve space for content while it loads, then replace the placeholders with the content.",
+    "states": [
+      "Loading",
+      "Loaded"
+    ]
+  },
+  "retry": {
+    "usage": "Simulate recovery from a failed request and prevent duplicate requests while waiting.",
+    "states": [
+      "Failed",
+      "Loading",
+      "Success"
+    ]
+  },
+  "orderbook": {
+    "usage": "Show the top three bid and ask prices and order sizes side by side. Scale each bar to the largest share count across all six levels.",
+    "states": [
+      "Default"
+    ]
+  },
+  "feed": {
+    "usage": "List updates from newest to oldest. Expand an individual post to see its details.",
+    "states": [
+      "Collapsed",
+      "Expanded"
+    ]
+  },
+  "grid": {
+    "usage": "Place comparable items in two columns for side-by-side comparison.",
+    "states": [
+      "Default",
+      "Wrapped on narrow screens"
+    ]
+  },
+  "playlist": {
+    "usage": "Align thumbnails, titles and durations in columns. Click a track to select it.",
+    "states": [
+      "Unselected",
+      "Selected"
+    ]
+  },
+  "settings": {
+    "usage": "Group related preferences and edit them in place with native controls.",
+    "states": [
+      "Default",
+      "Selecting",
+      "Changed"
+    ]
+  },
+  "carousel": {
+    "usage": "Use the previous and next buttons to browse manually. Keep the current position visible.",
+    "states": [
+      "First slide",
+      "Changing slides",
+      "Wraparound"
+    ]
+  },
+  "tabbar": {
+    "usage": "Switch between views at the same level. Keep icons and text visible and mark the active view with aria-current.",
+    "states": [
+      "Current view",
+      "Unselected"
+    ]
+  },
+  "breadcrumb": {
+    "usage": "Show the path to the current folder. Select an ancestor to go back or use the folder button below to return to a child folder.",
+    "states": [
+      "Root folder",
+      "Parent folder",
+      "Current folder"
+    ]
+  },
+  "pagination": {
+    "usage": "Offer direct page links for short page lists. Disable Previous on the first page and Next on the last.",
+    "states": [
+      "First page",
+      "Middle page",
+      "Last page"
+    ]
+  },
+  "toolbar": {
+    "usage": "Group related editing actions. Use the left and right arrows to move focus and Space to toggle formatting. Multiple formats can be active at once.",
+    "states": [
+      "Off",
+      "On",
+      "Combined formatting"
+    ]
+  },
+  "steps": {
+    "usage": "Divide a known workflow into ordered stages. Select a stage to see its task. In a live workflow, validate input before allowing users to advance.",
+    "states": [
+      "Completed",
+      "Current step",
+      "Not started"
+    ]
+  },
+  "navbar": {
+    "usage": "Open details one level at a time. Label the back button with the parent view’s name. Move focus to an available action in the new view in both directions.",
+    "states": [
+      "Parent view",
+      "Details",
+      "Back"
+    ]
+  }
+}

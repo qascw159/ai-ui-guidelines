@@ -1,3 +1,4 @@
+const { english, text: t, en, prepareSample, changeLanguage } = window.catalogLocale;
 const $ = selector => document.querySelector(selector);
 const root = document.documentElement;
 const dialog = $("#source-dialog");
@@ -15,7 +16,7 @@ function showCode(title, text, usage = "") {
   // 内嵌图片只在阅读视图折叠，复制与手动复制均得到完整片段。
   if (usage && text.includes('src="data:image/')) {
     text = text.replace(/(src="data:image\/[^;]+;base64,)[^"]+/g, "$1…");
-    usage += " 图片数据已折叠，复制时会包含完整图片。";
+    usage += t(" 图片数据已折叠，复制时会包含完整图片。", " Image data is collapsed here. Copying includes the full image.");
   }
   $("#usage").textContent = usage;
   $("#usage").hidden = !usage;
@@ -29,16 +30,16 @@ function showCode(title, text, usage = "") {
 async function copy(text) {
   try {
     await navigator.clipboard.writeText(text);
-    if (dialog.open) $("#source-dialog [role=status]").textContent = "已复制";
-    else notify("已复制到剪贴板");
+    if (dialog.open) $("#source-dialog [role=status]").textContent = t("已复制", "Copied");
+    else notify(t("已复制到剪贴板", "Copied to clipboard"));
   } catch {
-    showCode("请手动复制", text);
+    showCode(t("请手动复制", "Copy manually"), text);
     const range = document.createRange();
     range.selectNodeContents($("#source-dialog code"));
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    $("#source-dialog [role=status]").textContent = "请使用系统复制功能";
+    $("#source-dialog [role=status]").textContent = t("请使用系统复制功能", "Use your device’s copy command");
   }
 }
 $("#copy-source").onclick = () => copy(sourceText);
@@ -65,30 +66,37 @@ const search = $("#search");
 let currentCategory = "全部";
 let currentGroup = "全部";
 
+const headings = [];
 for (const article of articles) {
-  const sample = article.querySelector(".sample");
   const info = metadata.get(article.dataset.id);
-  const html = sample.innerHTML.trim();
+  const source = prepareSample(article.querySelector(".sample"), info.category);
   const heading = document.createElement("h2");
-  heading.textContent = info.name;
+  const name = document.createTextNode("");
   const label = document.createElement("small");
   label.textContent = info.label;
   const button = document.createElement("button");
   button.className = "icon-btn source";
   button.type = "button";
-  button.setAttribute("aria-label", "查看" + info.name + "代码");
-  button.title = "查看代码";
   button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#code"/></svg>';
-  button.onclick = () => showCode(info.name + " · " + info.id, html, info.usage + "  状态 · " + info.states.join(" / "));
+  if (article.hasAttribute("data-web")) button.append(document.createElement("span"));
+  button.onclick = () => {
+    const details = english() ? en.metadata[info.id] : info;
+    showCode(name.data + " · " + info.id, source(),
+      details.usage + t("  状态 · ", "  States · ") + details.states.join(" / "));
+  };
+  headings.push(() => {
+    name.data = t(info.name, info.label);
+    label.hidden = english();
+    button.setAttribute("aria-label", t("查看" + info.name + "代码", "View code for " + info.label));
+    button.title = t("查看代码", "View code");
+    const caption = button.querySelector("span");
+    if (caption) caption.textContent = button.title;
+  });
   article.dataset.category = info.category;
   if (info.group) article.dataset.group = info.group;
-  article.dataset.search = [info.name, info.category, info.group, info.id, article.hasAttribute("data-research") ? "科研绘图" : "", label.textContent].join(" ").toLowerCase();
-  if (article.hasAttribute("data-web")) {
-    const caption = document.createElement("span");
-    caption.textContent = "查看代码";
-    button.append(caption);
-  }
-  heading.append(label, button);
+  article.dataset.search = [info.name, info.label, info.id, info.category, en.shell[info.category],
+    info.group, en.shell[info.group], article.hasAttribute("data-research") ? "科研绘图 Research" : ""].join(" ").toLowerCase();
+  heading.append(name, label, button);
   article.prepend(heading);
 }
 
@@ -102,7 +110,7 @@ function filter() {
     article.hidden = !(match && article.dataset.search.replace(/\s/g, "").includes(query));
   }
   const count = articles.filter(article => !article.hidden).length;
-  $("#count").textContent = count + " 个组件";
+  $("#count").textContent = t(count + " 个组件", count + (count === 1 ? " component" : " components"));
   $("#empty").hidden = count > 0;
   $("#market-colors").hidden = !articles.some(a => !a.hidden && a.dataset.category === "金融");
   for (const item of $("#web-filters").children) {
@@ -122,7 +130,6 @@ for (const [hash, group] of webGroups) {
   const button = document.createElement("button");
   button.type = "button";
   button.dataset.group = group;
-  button.textContent = group;
   button.onclick = () => selectWebGroup(hash);
   $("#web-filters").append(button);
 }
@@ -132,7 +139,7 @@ for (const category of ["全部", ...Object.keys(registry.categories)]) {
   button.type = "button";
   button.dataset.category = category;
   button.innerHTML = '<svg viewBox="0 0 36 36" aria-hidden="true">' + icon + '</svg>';
-  button.append(category);
+  button.append(document.createTextNode(""));
   button.onclick = () => { currentCategory = category; filter(); };
   $("#filters").append(button);
 }
@@ -147,8 +154,12 @@ $("#empty button").onclick = () => {
 $("#market-colors").onclick = () => {
   const global = root.dataset.market !== "global";
   root.dataset.market = global ? "global" : "cn";
-  $("#market-colors").textContent = "涨跌配色 · " + (global ? "绿涨红跌" : "红涨绿跌") + " ⇄";
+  renderMarket();
 };
+
+function renderMarket() {
+  $("#market-colors").textContent = t(root.dataset.market === "global" ? "涨跌配色 · 绿涨红跌 ⇄" : "涨跌配色 · 红涨绿跌 ⇄");
+}
 
 const groups = {
   "颜色": ["bg", "surface", "text", "muted", "border", "control-border", "primary", "on-primary", "tint", "danger", "on-danger", "danger-bg", "success", "success-bg", "fill", "red", "green", "blue", "purple", "orange", "teal"],
@@ -156,13 +167,19 @@ const groups = {
   "间距": Array.from({ length: 8 }, (_, i) => "space-" + (i + 1)),
   "圆角": ["radius-sm", "radius-md", "radius-lg"]
 };
+$("#platform").onchange = event => {
+  document.querySelectorAll("[data-adapter]").forEach((note, index) => {
+    note.hidden = index !== event.target.selectedIndex;
+  });
+};
+
 function renderTokens() {
   const styles = getComputedStyle(root);
   const values = $("#values");
   values.replaceChildren();
   for (const [group, names] of Object.entries(groups)) {
     const title = document.createElement("h3");
-    title.textContent = group;
+    title.textContent = t(group);
     const list = document.createElement("div");
     list.className = "list";
     for (const name of names) {
@@ -170,7 +187,7 @@ function renderTokens() {
       const value = styles.getPropertyValue(token).trim();
       const item = document.createElement("button");
       item.className = "token";
-      item.title = "复制 var(" + token + ")";
+      item.title = t("复制", "Copy") + " var(" + token + ")";
       item.onclick = () => copy("var(" + token + ")");
       const icon = document.createElement("i");
       if (group === "颜色") icon.style.background = value;
@@ -197,15 +214,53 @@ const theme = $("#theme");
 theme.onclick = () => {
   const dark = root.dataset.theme !== "dark";
   root.dataset.theme = dark ? "dark" : "light";
-  theme.title = dark ? "切换到浅色主题" : "切换到深色主题";
+  renderTheme();
+  renderTokens();
+};
+function renderTheme() {
+  const dark = root.dataset.theme === "dark";
+  theme.title = t(dark ? "切换到浅色主题" : "切换到深色主题");
   theme.setAttribute("aria-label", theme.title);
   theme.querySelector("use").setAttribute("href", dark ? "#sun" : "#moon");
+}
+
+function renderPageTitle() {
+  const view = root.dataset.view;
+  const titles = {
+    research: t("科研绘图", "Research charts"), web: t("Web 组件", "Web components"),
+    library: t("组件库"), variables: t("前端设计规范", "Frontend design guidelines"), rules: t("AI 接入")
+  };
+  $("h1").textContent = titles[view];
+  $("#components").setAttribute("aria-label", titles[view]);
+  document.title = titles[view] + " · AI UI Guidelines";
+  search.placeholder = t(view === "research" ? "搜索图表" : "搜索组件");
+  search.setAttribute("aria-label", search.placeholder);
+}
+
+const language = $("#language");
+function renderLanguage() {
+  language.lang = t("en", "zh-CN");
+  language.setAttribute("aria-label", t("Switch to English", "切换到中文"));
+  language.firstElementChild.textContent = t("English", "中文");
+  language.lastElementChild.textContent = t("EN", "中文");
+  for (const render of headings) render();
+  for (const button of $("#web-filters").children) button.textContent = t(button.dataset.group);
+  for (const button of $("#filters").children) button.lastChild.data = t(button.dataset.category);
+  renderTheme();
+  renderMarket();
   renderTokens();
+}
+language.onclick = () => {
+  changeLanguage(t("en", "zh-CN"));
+  $("#toast").textContent = "";
+  renderLanguage();
+  renderPageTitle();
+  filter();
 };
 
 function navigate() {
   const panels = new Map([["#library", "components"], ["#variables", "tokens"], ["#rules", "guide"]]);
-  if (location.hash === "#top") { window.scrollTo(0,0); return; }
+  if (location.hash === "#top" && root.dataset.view) { window.scrollTo(0,0); return; }
   const hash = webGroups.has(location.hash) ? "#web" : location.hash;
   const section = ["#web", "#research"].includes(hash);
   const route = section || panels.has(hash) ? hash : "#library";
@@ -213,17 +268,11 @@ function navigate() {
   $("#filters").hidden = section;
   $("#web-filters").hidden = route !== "#web";
   $(".search").hidden = !section && route !== "#library";
-  search.placeholder = route === "#research" ? "搜索图表" : "搜索组件";
   search.value = "";
   currentCategory = "全部";
   currentGroup = webGroups.get(location.hash) || "全部";
   filter();
-  const titles = {
-    "#research": "科研绘图", "#web": "Web 组件", "#library": "组件库",
-    "#variables": "设计规范", "#rules": "AI 接入"
-  };
-  $("h1").textContent = titles[route];
-  document.title = titles[route] + " · AI UI Guidelines";
+  renderPageTitle();
   window.scrollTo(0,0);
   for (const link of document.querySelectorAll(".masthead nav a")) {
     if (link.hash === route) link.setAttribute("aria-current", "page");
@@ -233,5 +282,5 @@ function navigate() {
 }
 $("footer a").onclick = event => {event.preventDefault(); window.scrollTo(0,0); $(".brand").focus();};
 window.addEventListener("hashchange", navigate);
-renderTokens();
+renderLanguage();
 navigate();

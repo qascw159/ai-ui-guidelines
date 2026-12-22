@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="styles/components.css">
   <link rel="stylesheet" href="demo/catalog.css">
   <script type="application/json" id="registry">{{registry}}</script>
+  <script type="application/json" id="english">{{english}}</script>
+  <script defer src="demo/locale.js"></script>
   <script defer src="demo/catalog.js"></script>
   <script defer src="styles/behaviors.js"></script>
 </head>
@@ -35,6 +37,9 @@
         <a href="#rules">AI 接入</a>
       </nav>
       <div class="tools">
+        <button type="button" id="language" class="icon-btn" lang="en" aria-label="Switch to English">
+          <span>English</span><span aria-hidden="true">EN</span>
+        </button>
         <button type="button" id="theme" class="icon-btn" aria-label="切换到深色主题" title="切换到深色主题">
           <svg class="icon" aria-hidden="true"><use href="#moon"/></svg>
         </button>
@@ -70,6 +75,20 @@
       </div>
     </section>
     <section class="wrap panel" id="tokens" aria-label="设计规范" hidden>
+      <div class="platforms">
+        <div>
+          <h2>开关在不同平台的用法</h2>
+          <select id="platform" aria-label="选择目标平台"><option value="0">iOS / iPadOS</option><option value="1">Android</option><option value="2">Web / WebView</option><option value="3">Flutter / React Native</option><option value="4">桌面客户端</option><option value="5">小程序</option></select>
+        </div>
+        <p>更改设置后立即生效。读屏软件应读出设置名称和当前状态。</p>
+        <p data-adapter>用 SwiftUI Toggle 或 UIKit UISwitch。使用动态字体，触控区域至少 44 × 44 pt。</p>
+        <p data-adapter hidden>用 Compose Switch。布局用 dp，文字用 sp，触控区域至少 48 × 48 dp。</p>
+        <p data-adapter hidden>用带标签的原生复选框和 switch 语义。用空格键切换，检查缩放、触控和键盘焦点。</p>
+        <p data-adapter hidden>用框架的 Switch 绑定同一状态。保留系统字号缩放，分别检查 iOS 和 Android 的读屏反馈。</p>
+        <p data-adapter hidden>使用平台的开关或复选框。保留键盘焦点、快捷操作和系统高对比度外观。</p>
+        <p data-adapter hidden>用宿主的 switch 组件和状态变更事件。真机检查触控热区、安全区和读屏名称。</p>
+        <a href="https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/tokens.json" download>下载设计变量 tokens.json ↓</a>
+      </div>
       <div class="guidelines">
         <div><h2>产品与目录</h2><p>用简短的页名、轻量导航和清晰的产品图组织页面。首屏保留一个最重要的操作。</p><a href="https://www.apple.com.cn/mac/">Apple Mac ↗</a></div>
         <div><h2>专题与图文</h2><p>一栏放标题和导语，另一栏展示题图。容器收窄后按阅读顺序排列，文字可缩放。</p><a href="https://design.google/">Google Design ↗</a></div>
@@ -86,16 +105,17 @@
     <section class="wrap panel" id="guide" aria-label="AI 接入" hidden>
       <div class="ui-stack">
         <h2>1. 获取规范与组件</h2>
-        <p>也可以通过 npm 从 GitHub 安装。安装后在项目中读取 ai-ui-guidelines/ui.json。</p>
+        <p>先确定目标平台。下载 ui.json 获取完整规范与浏览器示例，或从 GitHub 安装后读取 ai-ui-guidelines/ui.json。</p>
         <pre class="ui-code" id="install-command">npm install https://codeload.github.com/qascw159/ai-ui-guidelines/tar.gz/main --ignore-scripts</pre>
         <div><button type="button" class="ui-button ui-button--secondary" id="install">复制安装命令</button></div>
-        <p>把 JSON 文件交给 AI，或解压组件库并让编程助手读取 AGENTS.md 与 DESIGN.md。文件包含示例行为，接入时替换为你的实际数据和业务逻辑。</p>
+        <p>原生和跨端项目可直接读取组件清单和 tokens.json，将颜色、字体和间距映射到平台主题。可运行示例使用 HTML、CSS 和 JavaScript。</p>
         <div class="ui-row">
           <a class="ui-button" href="https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/ui.json" download>下载 ui.json</a>
+          <a class="ui-button ui-button--secondary" href="https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/tokens.json" download>下载 tokens.json</a>
           <a class="ui-button ui-button--secondary" href="https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/llms.txt">查看 llms.txt</a>
         </div>
         <h2>2. 复制提示词并补充任务</h2>
-        <blockquote id="prompt-text" class="ui-notice">请读取 https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/llms.txt 指向的 AGENTS.md、DESIGN.md 和 ui.json。若已提供 ui.json，直接读取其中的 guidelines 和同版代码即可。按场景选择组件。官网优先 web-product 或 web-editorial，工作区优先 web-workspace 或 web-table。先排标题、主要内容和操作，去掉无关渐变横幅、口号、虚构指标卡和多层边框。直接复用 components 中的 HTML 和 styles 中的 CSS，依次加载 tokens.css、components.css，在 DOM 就绪后接入 javascript 或等价框架事件。保留语义、视觉变量和可访问性，替换演示数据。检查深浅主题、键盘操作与 360、768、1440 px 布局，列出使用的组件和未验证项。我的页面需求是：</blockquote>
+        <blockquote id="prompt-text" class="ui-notice">从 https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/llms.txt 获取 AGENTS.md、DESIGN.md、组件清单和 tokens.json。如果已提供 ui.json，先读 guidelines、tokens 和 components。明确目标平台，沿用现有技术栈与接口。根据使用说明和状态选择组件，保持信息层级、视觉变量、交互结果和无障碍语义一致。浏览器项目可复用 HTML、CSS 和 JavaScript。原生和跨端项目使用平台控件与主题，适配系统字体、输入方式和返回操作。用实际业务数据替换示例，检查不同窗口、深浅主题、文字放大和关键状态。列出使用的组件、适配方式和未验证项。我的需求是</blockquote>
         <h2>3. 核对交付结果</h2>
         <p>按 ID 搜索组件，对照相同主题和状态检查布局、间距、字号、颜色及操作反馈。涉及金额和图表时，再核对单位、精度、时间区间与无数据状态。</p>
       </div>

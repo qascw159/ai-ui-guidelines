@@ -66,3 +66,14 @@ class RegistryTest(unittest.TestCase):
                     continue
                 with self.subTest(path=path, link=href):
                     self.assertTrue((build.ROOT / href.split("#")[0]).exists())
+
+    def test_translations_cover_markup_and_chart_inputs(self):
+        dictionary = {"标题": "Title", "样本": "Sample"}
+        with self.assertRaisesRegex(ValueError, "标题"):
+            build.TranslationCheck({}, "demo").feed('<div aria-label="标题"></div>')
+        with self.assertRaisesRegex(ValueError, "缺少"):
+            build.TranslationCheck(dictionary, "demo").feed(
+                """<figure data-series='{"title":"标题","labels":["样本","缺少"]}'></figure>""")
+        checker = build.TranslationCheck(dictionary, "demo")
+        checker.feed("""<figure data-series='{"title":"标题","labels":["样本",123]}'> 标题 </figure>""")
+        checker.close()

@@ -1,8 +1,37 @@
-# Web 页面视觉规范
+# 前端设计规范
 
-以 [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) 为主要参考。让内容决定层级，交互贴近操作对象，系统字体与明暗配色随环境变化。这是独立的 Web 适配，以下数值和组合方式由本项目定义，未经 Apple 官方认证。
+以 [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) 为主要参考。让内容决定层级，交互贴近操作对象，系统字体与明暗配色随环境变化。本项目独立制定视觉变量和布局规则。HTML、CSS 和 JavaScript 提供可运行的参考实现。其他技术栈沿用信息层级、交互状态、语义和验收条件，使用目标平台的控件。
 
 辅助参考只用于补充具体场景。[Google Material 3](https://m3.material.io/) 提供交互状态的设计思路，[阿里巴巴 Ant Design](https://ant.design/) 用于梳理表单与密集数据，[抖音前端团队 Semi Design](https://semi.design/) 用于参考内容产品中的反馈方式。所有场景使用本库同一套视觉变量。
+
+## 跨平台适配
+
+先确认运行平台、窗口可用空间、输入方式、系统字号与辅助功能。用 [组件清单](components/registry.json) 的 `id`、`usage` 和 `states` 对齐同一任务。跨端保持用户能看到的信息、可以执行的操作和结果反馈一致。控件外观、返回手势、菜单和键盘行为遵循目标平台惯例。
+
+| 平台 | 布局与输入 | 字体与交互目标 | 在目标环境检查 |
+| --- | --- | --- | --- |
+| 浏览器、WebView | 使用语义元素、容器宽度和系统焦点，处理安全区与软键盘 | `rem` 跟随缩放，本库以 44 × 44 CSS px 为触控目标 | 键盘和触控、浏览器缩放、宿主返回与文件操作 |
+| iOS、iPadOS | 使用 SwiftUI 或 UIKit，按可用空间在导航栈与分栏间切换 | Dynamic Type 文本样式，常用触控目标至少 44 × 44 pt | VoiceOver、辅助功能字号、横竖屏和分屏 |
+| Android | Compose 或 Views，处理窗口边衬和系统返回 | 布局用 dp，文字用 sp，常用触控目标至少 48 × 48 dp | TalkBack、字体放大、系统返回、多窗口 |
+| Flutter、React Native | 把语义色和间距接入框架主题，使用对应控件及语义节点 | 采用框架逻辑尺寸，保留系统文字缩放，触控热区随宿主平台调整 | 两端分别检查焦点、读屏、输入法遮挡与手势冲突 |
+| 桌面客户端 | 优先系统菜单、快捷键、可调整分栏与窗口约束，提供鼠标和键盘入口 | 使用系统字体和逻辑尺寸，可点击区域适配指针精度 | 多显示器缩放、窗口最小宽度、Tab 顺序和快捷键冲突 |
+| 小程序 | 采用宿主模板、控件和事件。按可用宽度布局，处理导航栏与底部安全区 | 根据宿主换算逻辑尺寸，保留文字放大能力 | 真机检查输入法、长列表、图表绘制与导出权限 |
+
+### 从同一份设计变量生成主题
+
+[tokens.json](tokens.json) 按 [Design Tokens 格式](https://www.designtokens.org/tr/2025.10/format/) 导出 `light`、`dark` 与 `shared`。例如，`light.primary` 和 `dark.primary` 是同一操作色的两个主题值，`shared.space-4` 是间距，`shared.text-base` 是正文字号。每项记录类型与带单位的值。Web 的 CSS 变量在名称前加 `--ui-`。
+
+1. 用系统明暗模式选择同一组前景和背景色。按 sRGB 分量和透明度生成目标平台颜色，检查禁用态、焦点及高对比度模式。
+2. 用默认根字号 16 px 理解示例中的 `rem` 比例。原生端将字号对应到可缩放的系统文本样式。布局间距对应到逻辑尺寸，避免把 CSS 像素当作物理像素。命中区域取目标平台建议值。
+3. 把变量接入平台主题。iOS 可生成颜色资源和尺寸常量，Android 可生成颜色资源和 Compose 主题，跨端项目可生成主题对象。保留语义键，避免在每个页面重新抄写色值。
+
+### 在不同平台实现项目状态筛选
+
+[数据表格](components/web/web-table.html) 在宽屏展示项目名、负责人、状态、进度和更新时间。窄屏原生端可改成列表与详情。列表保留项目名和状态，次要字段在详情中完整显示。筛选使用 Web 的 `select`、SwiftUI 的 `Picker` 或 Compose 的下拉菜单。
+
+- 以稳定的状态 ID 保存筛选条件，显示「全部状态」「进行中」「待启动」「已完成」的本地化文案。选择后更新结果数，先筛选、再排序、最后分页。
+- 放大文字时先给标签和指示图标留出足够宽度，工具栏可以换行。让辅助技术读出控件名称、当前值和选项。
+- 切换语言或改变窗口大小保留筛选、排序和已选项目。无结果时保留查询条件，提供清除入口。批量操作前清楚显示作用范围和数量。
 
 ## 先选页面模板
 
@@ -19,7 +48,7 @@
 
 ## 从变量构建页面
 
-按顺序加载 [视觉变量](styles/tokens.css) 和 [组件样式](styles/components.css)。使用 [ui.json](ui.json) 查找 HTML 和可用状态。具体变量值、结构与样式以同一版本的代码为准。
+在 Web 项目中，按顺序加载 [视觉变量](styles/tokens.css) 和 [组件样式](styles/components.css)。使用 [ui.json](ui.json) 查找 HTML 和可用状态。具体变量值、结构与样式以同一版本的代码为准。
 
 | 用途 | 变量 | 默认选择 |
 | --- | --- | --- |
@@ -32,11 +61,11 @@
 | 间距 | `--ui-space-1` 到 `--ui-space-8` | 4 px 递增。标签到控件 8，同组操作 12，字段间 16，分区间 24–32 px。 |
 | 圆角 | `--ui-radius-sm`、`--ui-radius-md`、`--ui-radius-lg` | 8、12、20 px。胶囊和滑块等特殊形状继承组件样式。 |
 
-在 `<html>` 设置 `data-theme="light"` 或 `data-theme="dark"`。直接使用本库的语义色对，不要用反色滤镜生成深色主题。装饰和半透明背景不得干扰阅读，必要时使用不透明表面。
+Web 在 `<html>` 设置 `data-theme="light"` 或 `data-theme="dark"`。直接使用本库的语义色对，不要用反色滤镜生成深色主题。装饰和半透明背景不得干扰阅读，必要时使用不透明表面。
 
 ## 响应式布局
 
-以下是普通内容页的起点。单一表单保持单列，多列用于互相独立的内容。保持 DOM 顺序与阅读顺序一致。
+以下断点以 Web 普通内容页为例。其他平台根据窗口和组件可用空间调整列数。单一表单保持单列，多列用于互相独立的内容。保持阅读顺序、键盘焦点顺序和辅助功能遍历顺序一致。
 
 | 视口宽度 | 每侧最小留白 | 内容布局 |
 | --- | --- | --- |
@@ -173,6 +202,8 @@
 | --- | --- |
 | [Apple 中国 Mac 页面](https://www.apple.com.cn/mac/) | 参考轻量的全局导航、简短页名和产品索引的层级。用内容本身区分条目，给主要产品留出完整展示空间。 |
 | [Google Design](https://design.google/) | 参考首页主打文章的双栏布局，标题、简短导读与独立大图形成阅读入口。 |
+| Apple HIG [可访问性](https://developer.apple.com/design/human-interface-guidelines/accessibility)、[字体排印](https://developer.apple.com/design/human-interface-guidelines/typography) | iOS 和 iPadOS 使用动态字体，扩大触控热区，验证辅助技术下的操作路径。 |
+| Android [无障碍应用](https://developer.android.com/guide/topics/ui/accessibility/apps)、[屏幕密度](https://developer.android.com/training/multiscreen/screendensities) | 文字和布局按不同单位缩放，保留至少 48 dp 的触控目标。 |
 | Apple HIG [macOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos)、[布局](https://developer.apple.com/design/human-interface-guidelines/layout)、[侧边栏](https://developer.apple.com/design/human-interface-guidelines/sidebars) | 按实际窗口空间重新排布，支持键盘和指针。导航使用简短标签，层级过深时改用列表与详情分栏。 |
 | Google [典型自适应布局](https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts)、[Web 输入方式](https://web.dev/learn/design/interaction) | 借鉴列表与详情的单栏和并排切换。用 pointer 与 hover 能力区分输入方式，避免按屏幕宽度推断有没有鼠标。 |
 | Microsoft [Fluent 2 Drawer](https://fluent2.microsoft.design/components/web/react/core/drawer/usage) | 需要对照主内容时使用并列面板。编辑短任务可使用覆盖抽屉，确认操作使用对话框，避免多层阻塞。 |
@@ -185,6 +216,8 @@
 
 ## 操作与反馈
 
+各端都需要清晰的控件名称、状态、反馈与恢复路径。下列 CSS 与 ARIA 写法用于 Web。原生控件通过系统可访问性 API 表达相同信息。
+
 - **交互目标**。链接用于跳转，按钮用于动作。可点击区域以至少 44 × 44 CSS px 为目标，小图标可扩充内边距或关联可点击的文字标签。保留可见焦点和按下反馈。触屏用户无需悬停即可发现主要功能。
 - **输入**。每个控件都有关联的可见标签。校验失败时设置 `aria-invalid="true"`，用 `aria-describedby` 指向帮助和错误文本。修正后移除错误关联，保留帮助文本。
 - **异步操作**。等待期间说明正在执行的动作，防止重复提交。成功后通过 `role="status"` 报告结果。失败时保留上下文，提供可执行的恢复操作。没有服务端的演示应明确说明数据不会保存。
@@ -193,8 +226,9 @@
 
 ## 验收清单
 
-- [ ] 按组件 ID 对照 [预览](index.html)，用相同主题、浏览器和控件状态比较字号、行高、填充、圆角、前景色与背景色。记录与规范不同的项目及原因。
-- [ ] 分别在 360、768、1440 px 检查深浅主题。长标题、空值、长单词和按钮组不遮挡，无意外整页横向滚动。放大到 200% 后仍可完成任务。
+- [ ] 在目标运行环境验证操作。原生和跨端应用覆盖系统字体放大、读屏、返回、软键盘及安全区，桌面端覆盖窗口缩放和键盘导航。
+- [ ] 按组件 ID 对照 [预览](index.html)，用相同主题和控件状态比较字号、行高、填充、圆角、前景色与背景色。记录与规范不同的项目及原因。
+- [ ] Web 分别在 360、768、1440 px 检查深浅主题。长标题、空值、长单词和按钮组不遮挡，无意外整页横向滚动。放大到 200% 后仍可完成任务。
 - [ ] 普通文字对比度至少 4.5∶1，大字和必要的控件标识至少 3∶1。关闭颜色信息后仍可辨认错误与选择状态。
 - [ ] 只用键盘走通主要流程，检查焦点顺序、控件名称、触控区域和对话框焦点恢复。减少动效时仍能判断结果。
 - [ ] 覆盖适用的加载、空数据、成功、错误、重试、禁用状态。连续点击不会重复提交，出错后仍保留输入。

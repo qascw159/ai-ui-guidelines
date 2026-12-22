@@ -1,4 +1,4 @@
-"""从组件清单与片段生成 index.html、ui.json 和 preview.html。仅使用 Python 标准库。"""
+"""生成组件目录、中英双语预览、AI 文件和跨平台设计变量。仅使用 Python 标准库。"""
 import argparse
 import base64
 import json
@@ -6,9 +6,14 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 
+if __package__:
+    from .design_tokens import export_tokens
+else:
+    from design_tokens import export_tokens
+
 ROOT = Path(__file__).resolve().parents[1]
 STYLES = ("styles/tokens.css", "styles/components.css", "demo/catalog.css")
-SCRIPTS = ("demo/catalog.js", "styles/behaviors.js")
+SCRIPTS = ("demo/locale.js", "demo/catalog.js", "styles/behaviors.js")
 IMAGES = {"svg": "svg+xml", "webp": "webp", "jpg": "jpeg", "jpeg": "jpeg", "png": "png"}
 
 
@@ -175,12 +180,64 @@ def standalone(html, files):
     return html.replace("</body>", "\n".join(scripts) + "\n</body>")
 
 
+class TranslationCheck(HTMLParser):
+    """Require an English equivalent for authored copy, including SVG chart inputs."""
+
+    def __init__(self, dictionary, source):
+        super().__init__()
+        self.dictionary = dictionary
+        self.source = source
+
+    def handle_data(self, value):
+        if isinstance(value, dict):
+            for field in value.values():
+                self.handle_data(field)
+        elif isinstance(value, list):
+            for field in value:
+                self.handle_data(field)
+        elif isinstance(value, str) and re.search(r"[一-鿿]", value):
+            require(value.strip() in self.dictionary, f"{self.source} 缺少英译 {value.strip()}")
+
+    def handle_starttag(self, tag, attrs):
+        for name, value in attrs:
+            self.handle_data(json.loads(value) if name == "data-series" else value)
+
+
+def english_catalog(template, registry, components):
+    data = {scope: json.loads(read(f"locales/en/{scope}.json"))
+            for scope in ("common", "web", "charts", "shell", "metadata")}
+    for scope, dictionary in data.items():
+        if scope != "metadata":
+            require(all(nonempty(v) for v in dictionary.values()), f"{scope} 英译不可为空")
+    checker = TranslationCheck(data["shell"], "shell")
+    checker.feed(template)
+    checker.close()
+    for label in [*registry["categories"], *registry["webGroups"].values()]:
+        checker.handle_data(label)
+    require(data["metadata"].keys() == {c["id"] for c in components}, "英文元数据与组件 ID 不一致")
+    for item in components:
+        key = item["id"]
+        meta = data["metadata"][key]
+        states = meta.get("states")
+        require(nonempty(meta.get("usage")) and isinstance(states, list)
+                and len(states) == len(item["states"]) and all(map(nonempty, states)),
+                f"{key} 的英文用法或状态缺失")
+        scope = {"Web": "web", "图表": "charts", "金融": "charts"}.get(item["category"], "common")
+        check = TranslationCheck(data[scope], key)
+        check.feed(item["html"])
+        check.close()
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+
+
 def build():
     version = json.loads(read("package.json"))["version"]
     registry = json.loads(read("components/registry.json"))
     files = {path: read(path) for path in STYLES + SCRIPTS}
-    html, components = render_catalog(read("demo/index.template.html"), registry,
-                                      files["styles/components.css"], version)
+    template = read("demo/index.template.html")
+    html, components = render_catalog(template, registry, files["styles/components.css"], version)
+    require(template.count("{{english}}") == 1, "模板需要且仅需一个 english 插槽")
+    html = html.replace("{{english}}", english_catalog(template, registry, components), 1)
+    preview = standalone(html, files)
     kit = {
         "version": version,
         "guidelines": {path: read(path) for path in ("AGENTS.md", "DESIGN.md")},
@@ -191,8 +248,12 @@ def build():
     }
     return {
         "index.html": html,
+        "tokens.json": json.dumps(export_tokens(kit["tokens"]), ensure_ascii=False, indent=2) + "\n",
         "ui.json": json.dumps(kit, ensure_ascii=False, indent=2) + "\n",
-        "preview.html": standalone(html, files),
+        "preview.html": preview,
+        "preview.en.html": preview.replace('<html lang="zh-CN"', '<html lang="en"', 1)
+                                  .replace("<title>AI UI Guidelines · 组件库</title>",
+                                           "<title>AI UI Guidelines · Components</title>", 1),
     }
 
 

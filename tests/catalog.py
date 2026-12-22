@@ -6,6 +6,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from shutil import which
 from threading import Thread
+from time import monotonic, sleep
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -96,9 +97,11 @@ def check_catalog(page):
 
 def check_figures(page, export=False):
     figures = page.locator(".ui-figure:visible")
+    english = page.locator("html").get_attribute("lang") == "en"
     expect(figures).to_have_count(len(RESEARCH_IDS))
     ids = figures.evaluate_all("items => items.map(el => el.closest('[data-id]').dataset.id)")
     assert set(ids) == RESEARCH_IDS, ids
+    next_download = 0
     for figure in figures.all():
         svg = figure.locator('svg[role="img"]')
         expect(svg).to_be_visible()
@@ -111,13 +114,19 @@ def check_figures(page, export=False):
         summary.click()
         expect(details.locator("table tbody")).to_be_hidden()
         if export:
-            with page.expect_download() as event:
+            # Pace successive user downloads on fast runners. Chromium throttles bursts.
+            sleep(max(0, next_download - monotonic()))
+            with page.expect_download(timeout=15000) as event:
                 figure.locator("button[data-export]").click()
             download = event.value
+            next_download = monotonic() + 0.15
             assert download.suggested_filename.lower().endswith(".svg")
             # 既检查下载操作，也确保导出的是能独立打开的矢量图。
             root = ET.parse(download.path()).getroot()
             assert root.tag == "{http://www.w3.org/2000/svg}svg" and len(root) > 0
+            if english:
+                assert "Sample data" in root.attrib["aria-label"]
+                assert "Sample data" in list(root.itertext())
 
 
 def check_research(page):
@@ -416,6 +425,122 @@ def check_samples(page):
     expect(pager.locator("output")).to_contain_text("21–26")
 
 
+def check_english(page):
+    expect(page.locator("html")).to_have_attribute("lang", "en")
+    expect(page.locator(CARDS + " .source")).to_have_count(len(COMPONENTS))
+    # 同步检查每个真实的代码弹窗。用 template 解析片段，避免加载折叠的内嵌图片。
+    issues = page.evaluate(r"""() => {
+        const errors = [];
+        const dialog = document.querySelector("#source-dialog");
+        const template = document.createElement("template");
+        const attrs = ["alt", "title", "placeholder", "aria-label", "aria-roledescription",
+            "aria-valuetext", "data-series", "data-count-label", "data-summary", "data-total",
+            "data-money", "data-kind", "data-state"];
+        function inspect(root, id) {
+            for (const el of root.querySelectorAll("*")) {
+                if (el.closest("#language, script, style, noscript, #source-dialog code")) continue;
+                const values = [...el.childNodes].filter(n => n.nodeType === Node.TEXT_NODE).map(n => n.data);
+                for (const attr of attrs) if (el.hasAttribute(attr)) values.push(el.getAttribute(attr));
+                for (const text of values) {
+                    if (/\p{Script=Han}/u.test(text)) errors.push([id, el.tagName, text.slice(0, 100)]);
+                }
+            }
+        }
+        inspect(document, "catalog");
+        for (const card of document.querySelectorAll("article[data-id]")) {
+            const id = card.dataset.id;
+            card.querySelector(".source").click();
+            template.innerHTML = dialog.querySelector("code").textContent;
+            if (!dialog.open || !dialog.querySelector("h2").textContent.endsWith(id) ||
+                !dialog.querySelector("#usage").textContent.includes("States") || !template.content.firstElementChild) {
+                errors.push([id, "Missing source or metadata"]);
+            }
+            inspect(template.content, id);
+            inspect(dialog, id);
+            dialog.close();
+        }
+        return errors;
+    }""")
+    assert not issues, issues[:10]
+    button = page.locator('article[data-id="button"]')
+    button.locator("[data-demo-action]").first.click()
+    expect(button.locator("output")).to_have_text("Clicked Primary")
+    button.locator(".source").click()
+    code = page.locator("#source-dialog code").text_content()
+    assert "<button" in code and ">Primary</button>" in code
+    page.locator("#copy-source").click()
+    check_clipboard(page, code)
+    page.keyboard.press("Escape")
+
+    route(page, "research")
+    figure = page.locator(".ui-figure:visible").first
+    figure.locator("summary").click()
+    for lang, label, response in (("zh-CN", "查看数据", "已点击主要按钮"), ("en", "View data", "Clicked Primary")):
+        page.locator("#language").click()
+        expect(page.locator("html")).to_have_attribute("lang", lang)
+        expect(figure.locator("summary")).to_have_text(label)
+        expect(figure.locator("table")).to_be_visible()
+        expect(button.locator("output")).to_have_text(response)
+    check_figures(page, export=True)
+
+    route(page, "variables")
+    platform = page.locator("#platform")
+    note = page.locator("[data-adapter]:visible")
+    for index, term in enumerate(("SwiftUI", "Compose", "checkbox", "Switch", "keyboard", "host")):
+        platform.select_option(index=index)
+        expect(note).to_have_count(1)
+        expect(note).to_contain_text(term)
+    page.locator("#language").click()
+    expect(platform.locator("option:checked")).to_have_text("小程序")
+    expect(note).to_contain_text("宿主")
+    page.locator("#language").click()
+    route(page, "rules")
+    page.locator("#prompt").click()
+    prompt = page.locator("#prompt-text").text_content().strip()
+    assert "target platform" in prompt and "tokens.json" in prompt
+    check_clipboard(page, prompt)
+
+
+def check_english_link(page, url):
+    page.goto(url + "?lang=en#web/data")
+    expect(page.locator("html")).to_have_attribute("lang", "en")
+    group = page.locator("#web-filters [aria-pressed=true]")
+    expect(group).to_have_text("Data")
+    page.locator("#search").fill("web-table")
+    table = page.locator(".ui-web-table")
+    rows = table.locator("tbody tr:visible")
+    search = table.get_by_role("searchbox")
+    search.fill("Lin Yue")
+    table.locator("select").select_option(label="In progress")
+    table.locator("[data-sort=progress]").click()
+    expect(rows.locator("th")).to_have_text(["Component docs update", "Mobile homepage redesign"])
+    rows.first.locator("input").check()
+    page.locator("#language").click()
+    assert page.url.endswith("#web/data")
+    expect(group).to_have_text("数据管理")
+    expect(page.locator("#search")).to_have_value("web-table")
+    expect(search).to_have_value("Lin Yue")
+    expect(table.locator("select")).to_have_value("进行中")
+    expect(rows.locator("th")).to_have_text(["组件文档更新", "移动端首页改版"])
+    expect(rows.first.locator("input")).to_be_checked()
+    table.locator("[data-batch]").click()
+    page.locator("#language").click()
+    expect(table.locator("output")).to_contain_text("1 item updated")
+    table.locator("select").select_option(label="Completed")
+    expect(rows.locator("th")).to_have_text(["Component docs update"])
+    expect(rows.locator("[data-state]")).to_have_attribute("data-state", "Completed")
+
+    # 英文初始化、中文重置，再切回英文，确保新建的行同样支持本地化。
+    page.locator("#language").click()
+    table.locator("[data-reset]").click()
+    expect(rows.first.locator("th")).to_have_text("移动端首页改版")
+    page.locator("#language").click()
+    expect(search).to_have_value("")
+    expect(rows).to_have_count(5)
+    expect(rows.first.locator("th")).to_have_text("Mobile homepage redesign")
+    expect(rows.nth(3).locator("[data-state]")).to_have_text("In progress")
+
+
 def check_page(browser, url):
     page = browser.new_page(permissions=["clipboard-read", "clipboard-write"], reduced_motion="reduce")
     page.set_default_timeout(5000)
@@ -423,18 +548,23 @@ def check_page(browser, url):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("response", lambda r: errors.append(f"{r.status} {r.url}") if r.status >= 400 else None)
     # 单文件预览在没有任何相对路径资源的情况下也必须正常工作。
-    if url.endswith("/preview.html"):
+    if url.endswith(("/preview.html", "/preview.en.html")):
         page.route("**/*", lambda request: request.continue_() if request.request.url == url else request.abort())
     page.on("requestfailed", lambda request: errors.append(request.url))
     try:
         page.goto(url)
         expect(page.locator(CARDS)).to_have_count(len(COMPONENTS))
         check_layout(page)
-        check_catalog(page)
-        check_finance(page)
-        check_samples(page)
-        check_web(page)
-        check_research(page)
+        if url.endswith("/preview.en.html"):
+            check_english(page)
+        else:
+            check_catalog(page)
+            check_finance(page)
+            check_samples(page)
+            check_web(page)
+            check_research(page)
+            if url.endswith("/index.html"):
+                check_english_link(page, url)
         assert not errors, errors
         print(f"{url} 通过")
     finally:
@@ -480,7 +610,7 @@ def main():
         Thread(target=server.serve_forever, daemon=True).start()
         try:
             browser = runner.chromium.launch(executable_path=which("chromium"))
-            for filename in ("index.html", "preview.html"):
+            for filename in ("index.html", "preview.html", "preview.en.html"):
                 check_page(browser, f"http://127.0.0.1:{server.server_port}/{filename}")
             check_bundle(browser)
             browser.close()

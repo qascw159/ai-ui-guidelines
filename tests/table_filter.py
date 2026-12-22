@@ -9,6 +9,10 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+STATUS_LABELS = {
+    "zh-CN": ("项目状态", ["全部状态", "进行中", "待启动", "已完成"]),
+    "en": ("Project status", ["All statuses", "In progress", "Not started", "Completed"]),
+}
 
 # 原生 select 不公开其内部排版。用相同字体量取选项，检查内容区和箭头预留区。
 MEASURE = """select => {
@@ -37,16 +41,18 @@ MEASURE = """select => {
 }"""
 
 
-def check(page, url):
+def check(page, url, language):
     page.goto(url + "#web/data")
+    expect(page.locator("html")).to_have_attribute("lang", language)
+    label, options = STATUS_LABELS[language]
     table = page.locator(".ui-web-table")
     field = table.locator("[data-controls] [data-status-filter]")
-    status = field.get_by_role("combobox", name="项目状态")
+    status = field.get_by_role("combobox", name=label, exact=True)
     icon = field.locator('svg[aria-hidden="true"]')
     expect(icon).to_be_visible()
     expect(icon).to_have_css("pointer-events", "none")
     expect(status).to_have_css("appearance", "none")
-    expect(status.locator("option")).to_have_text(["全部状态", "进行中", "待启动", "已完成"])
+    expect(status.locator("option")).to_have_text(options)
 
     for width, scale, theme in [(1440, 100, "light"), (360, 100, "dark"), (320, 150, "light")]:
         page.set_viewport_size({"width": width, "height": 900})
@@ -56,7 +62,7 @@ def check(page, url):
         }""", [scale, theme])
         table.get_by_role("searchbox").press("Tab")
         expect(status).to_be_focused()
-        for index in range(4):
+        for index in range(len(options)):
             value, = status.select_option(index=index)
             metrics = status.evaluate(MEASURE)
             context = (url, width, scale, theme, value, metrics)
@@ -80,8 +86,12 @@ def main():
             executable = which("chromium") if engine == "chromium" else None
             browser = getattr(runner, engine).launch(executable_path=executable)
             page = browser.new_page()
-            for filename in ("index.html", "preview.html"):
-                check(page, f"http://127.0.0.1:{server.server_port}/{filename}")
+            for filename, language in (
+                ("index.html", "zh-CN"),
+                ("preview.html", "zh-CN"),
+                ("preview.en.html", "en"),
+            ):
+                check(page, f"http://127.0.0.1:{server.server_port}/{filename}", language)
                 print(f"{engine} {filename} 状态筛选通过")
             browser.close()
         finally:

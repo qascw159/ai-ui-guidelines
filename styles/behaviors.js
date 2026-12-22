@@ -1,32 +1,46 @@
 // 示例交互只作用于本页，不执行网络请求。
 (() => {
+  const t = (zh, en) => document.documentElement.lang === "en" ? en : zh;
+  const onLanguage = update => document.addEventListener("ui:language", update);
+  const countLabel = (n, singular, plural = singular + "s") => n + " " + (n === 1 ? singular : plural);
+  // 保存每个动态文案的最后一次操作，切换语言时只更新显示，不重新触发交互。
+  const messages = new Map();
+  function message(node, format) {
+    messages.set(node, format);
+    node.textContent = format();
+  }
+  onLanguage(() => {
+    for (const [node, format] of messages) node.textContent = format();
+  });
+
   const setup = (selector, init) => document.querySelectorAll(selector).forEach(init);
   setup("[data-demo-action]", button => {
     button.onclick = () => {
-      const message = button.closest(".ui-stack").querySelector("[data-demo-status]");
-      message.textContent = "已点击" + button.textContent;
+      const status = button.closest(".ui-stack").querySelector("[data-demo-status]");
+      message(status, () => t("已点击", "Clicked ") + button.textContent);
     };
   });
   setup(".ui-segment", group => {
     const choices = group.querySelectorAll("button");
     choices.forEach(choice => choice.onclick = () => {
       choices.forEach(item => item.setAttribute("aria-pressed", String(choice === item)));
-      group.nextElementSibling.textContent = choice.dataset.total;
+      message(group.nextElementSibling, () => choice.dataset.total);
     });
   });
   setup("[data-email]", input => {
     const hint = input.nextElementSibling;
-    const initial = hint.textContent;
+    const initial = () => t("用于接收通知", "Used for notifications");
     function check() {
       const invalid = input.validity.typeMismatch;
       input.setAttribute("aria-invalid", String(invalid));
       hint.className = invalid ? "ui-error" : "ui-hint";
-      hint.textContent = invalid ? "邮箱格式有误，请输入完整地址。" : input.value ? "邮箱格式正确" : initial;
+      if (invalid) message(hint, () => t("邮箱格式有误，请输入完整地址。", "Enter a complete email address."));
+      else message(hint, input.value ? () => t("邮箱格式正确", "Valid email address") : initial);
     }
     input.onblur = check;
     input.oninput = () => {
       if (input.getAttribute("aria-invalid") === "true") check();
-      else hint.textContent = initial;
+      else message(hint, initial);
     };
   });
   setup(".ui-range", slider => {
@@ -40,7 +54,7 @@
     const count = stepper.previousElementSibling;
     function step(delta) {
       const n = Math.min(10, Math.max(1, parseInt(count.textContent, 10) + delta));
-      count.textContent = n + " 人";
+      message(count, () => t(n + " 人", countLabel(n, "person", "people")));
       minus.disabled = n === 1;
       plus.disabled = n === 10;
     }
@@ -50,8 +64,18 @@
   });
   setup("[data-cities]", input => {
     const result = input.parentNode.nextElementSibling;
-    const cities = result.textContent.split("、");
-    input.oninput = () => result.textContent = cities.filter(s => s.includes(input.value.trim())).join("、") || "未找到城市";
+    const options = result.cloneNode(true);
+    function filter() {
+      const query = input.value.trim().toLowerCase();
+      const cities = options.textContent.split(/、|, /);
+      result.textContent = cities.filter(s => s.toLowerCase().includes(query)).join(t("、", ", ")) ||
+        t("未找到城市", "No cities found");
+    }
+    input.oninput = filter;
+    onLanguage(() => {
+      window.catalogLocale?.localize(options, "common");
+      filter();
+    });
   });
   setup(".ui-stars", stars => {
     const items = [...stars.children];
@@ -60,13 +84,13 @@
         item.setAttribute("aria-pressed", String(j <= i));
         item.textContent = j <= i ? "★" : "☆";
       });
-      stars.nextElementSibling.textContent = (i + 1) + " / 5 星";
+      message(stars.nextElementSibling, () => (i + 1) + t(" / 5 星", " / 5 stars"));
     });
   });
   setup("[data-expand]", button => {
     button.onclick = () => {
       const truncated = button.previousElementSibling.classList.toggle("ui-ellipsis");
-      button.textContent = truncated ? "展开全文" : "收起全文";
+      message(button, () => truncated ? t("展开全文", "Read more") : t("收起全文", "Show less"));
       button.setAttribute("aria-expanded", String(!truncated));
     };
   });
@@ -74,16 +98,16 @@
     const bars = [...group.children];
     bars.forEach(bar => bar.onclick = bar.onfocus = () => {
       bars.forEach(item => item.setAttribute("aria-pressed", String(item === bar)));
-      group.previousElementSibling.textContent = bar.dataset.countLabel;
+      message(group.previousElementSibling, () => bar.dataset.countLabel);
     });
   });
   setup("[data-private]", button => {
     button.onclick = () => {
       const hide = button.getAttribute("aria-pressed") !== "true";
       button.setAttribute("aria-pressed", String(hide));
-      button.textContent = hide ? "显示金额" : "隐藏金额";
+      message(button, () => hide ? t("显示金额", "Show amounts") : t("隐藏金额", "Hide amounts"));
       button.closest(".ui-stack").querySelectorAll("[data-money]").forEach(node => {
-        node.textContent = hide ? "••••••" : node.dataset.money;
+        message(node, () => hide ? "••••••" : node.dataset.money);
       });
     };
   });
@@ -96,55 +120,60 @@
   setup("[data-open]", button => {
     const popup = button.nextElementSibling;
     button.onclick = () => { popup.returnValue = ""; popup.showModal(); };
-    popup.onclose = () => popup.nextElementSibling.textContent = "模拟操作 · " + (popup.returnValue || "取消");
+    popup.onclose = () => {
+      const action = [...popup.querySelectorAll("button")].find(item => item.value === popup.returnValue);
+      message(popup.nextElementSibling, () => t("模拟操作 · ", "Demo · ") + (action?.textContent || t("取消", "Cancel")));
+    };
   });
   setup("[data-filter-reset]", button => {
     const [title,note] = button.parentNode.children;
     button.onclick = () => {
       const cleared = button.toggleAttribute("data-cleared");
-      title.textContent = cleared ? "春季产品计划" : "没有匹配的项目";
-      note.textContent = cleared ? "找到 1 个项目" : "试试移除当前筛选条件。";
-      button.textContent = cleared ? "恢复筛选" : "清除筛选";
+      message(title, () => cleared ? t("春季产品计划", "Spring product plan") : t("没有匹配的项目", "No matching projects"));
+      message(note, () => cleared ? t("找到 1 个项目", "1 project found") : t("试试移除当前筛选条件。", "Try removing your filters."));
+      message(button, () => cleared ? t("恢复筛选", "Restore filters") : t("清除筛选", "Clear filters"));
     };
   });
   setup("[data-retry], [data-load]", button => {
     const retry = button.hasAttribute("data-retry");
     const display = button.previousElementSibling;
     const initial = display.cloneNode(true);
-    const label = button.textContent;
+    const label = () => retry ? t("重新加载", "Reload") : t("模拟加载", "Simulate loading");
     button.onclick = () => {
       if (button.hasAttribute("data-finished")) {
-        display.replaceChildren(...initial.cloneNode(true).childNodes);
+        if (retry) message(display, () => t("网络连接中断，未能刷新列表。", "Connection lost. Couldn’t refresh the list."));
+        else {
+          messages.delete(display);
+          display.replaceChildren(...initial.cloneNode(true).childNodes);
+        }
         display.className = initial.className;
         button.removeAttribute("data-finished");
-        button.textContent = label;
+        message(button, label);
         return;
       }
       button.disabled = true;
-      button.textContent = "正在加载…";
+      message(button, () => t("正在加载…", "Loading…"));
       display.setAttribute("aria-busy", "true");
-      if (retry) display.textContent = "";
+      if (retry) message(display, () => "");
       setTimeout(() => {
         display.removeAttribute("aria-busy");
         display.className = "ui-hint";
-        display.textContent = retry ? "列表已刷新，共 3 项" : "已加载 · 春季产品计划";
-        button.textContent = "重置示例";
+        message(display, () => retry ? t("列表已刷新，共 3 项", "List refreshed · 3 items") :
+          t("已加载 · 春季产品计划", "Loaded · Spring product plan"));
+        message(button, () => t("重置示例", "Reset demo"));
         button.disabled = false;
         button.setAttribute("data-finished", "");
       }, 850);
     };
   });
-})();
 
-
-;(() => {
   for (const plot of document.querySelectorAll('.ui-plot[data-ohlc]')) {
     const bars = JSON.parse(plot.dataset.ohlc);
     const slider = plot.querySelector('input');
     const svg = plot.querySelector('svg');
     const output = plot.parentElement.querySelector('output');
     if (!bars.length) {
-      output.textContent = '暂无数据';
+      message(output, () => t('暂无数据', 'No data'));
       slider.disabled = true;
       continue;
     }
@@ -175,10 +204,13 @@
       const time = [Math.floor(minutes / 60), minutes % 60].map(n => String(n).padStart(2, '0')).join(':');
       const [open, high, low, close] = bars[i];
       marker.setAttribute('x', i * step);
-      output.textContent = time + '　开 ' + open + '　高 ' + high + '　低 ' + low + '　收 ' + close;
-      slider.setAttribute('aria-valuetext', output.textContent + ' 元');
+      output.textContent = time + t('　开 ', '　O ') + open + t('　高 ', '　H ') + high +
+        t('　低 ', '　L ') + low + t('　收 ', '　C ') + close;
+      slider.setAttribute('aria-valuetext', t(output.textContent + ' 元',
+        `${time}, open ${open}, high ${high}, low ${low}, close ${close} CNY`));
     }
     slider.addEventListener('input', selectBar);
+    onLanguage(selectBar);
     selectBar();
   }
 
@@ -195,9 +227,7 @@
       button.querySelector('span').textContent = ascending ? '↑' : '↓';
     });
   }
-})();
 
-(() => {
   document.querySelectorAll(".ui-masonry").forEach(gallery => {
     const list = gallery.querySelector("ul");
     const toggle = gallery.querySelector("button");
@@ -214,12 +244,11 @@
       for (const item of list.children) resize.observe(item);
     }
     if (!toggle) return;
-    const label = toggle.textContent;
     toggle.addEventListener("click", () => {
       const expand = toggle.getAttribute("aria-expanded") === "false";
       extras.forEach(item => { item.hidden = !expand; });
       toggle.setAttribute("aria-expanded", String(expand));
-      toggle.textContent = expand ? "收起" : label;
+      message(toggle, () => expand ? t("收起", "Show less") : t("再看 " + extras.length + " 张", "Show " + extras.length + " more"));
     });
   });
 
@@ -242,11 +271,8 @@
       });
     });
   });
-})();
 
-
-// 导航示例只切换本地视图，不修改宿主页面的地址。
-(() => {
+  // 导航示例只切换本地视图，不修改宿主页面的地址。
   const buttons = node => [...node.querySelectorAll("button")];
   function current(items, target, type) {
     for (const item of items) {
@@ -261,7 +287,7 @@
     items.forEach((item, index) => item.addEventListener("click", () => {
       current(items, item, steps ? "step" : "page");
       if (steps) items.forEach((button, i) => button.toggleAttribute("data-done", i < index));
-      view.querySelector("output").textContent = item.dataset.summary;
+      message(view.querySelector("output"), () => item.dataset.summary);
     }));
   });
 
@@ -278,7 +304,7 @@
         item.disabled = i === level;
       });
       child.hidden = level === path.length - 1;
-      if (!child.hidden) child.textContent = "打开" + path[level + 1].textContent;
+      message(child, () => child.hidden ? path[level].textContent : t("打开", "Open ") + path[level + 1].textContent);
       summary.hidden = !child.hidden;
       (child.hidden ? path[level - 1] : child).focus();
     }
@@ -301,7 +327,7 @@
       next.disabled = page === items.length - 1;
       const first = page * pageSize + 1;
       const last = Math.min((page + 1) * pageSize, total);
-      view.querySelector("output").textContent = `第 ${first}–${last} 张，共 ${total} 张`;
+      message(view.querySelector("output"), () => t(`第 ${first}–${last} 张，共 ${total} 张`, `Photos ${first}–${last} of ${total}`));
       items[page].focus();
     }
     previous.addEventListener("click", () => go(page - 1));
@@ -333,18 +359,16 @@
       back.hidden = !detail;
       open.hidden = detail;
       view.querySelector("p").hidden = !detail;
-      view.querySelector("strong").textContent = detail ? open.textContent : back.textContent;
+      message(view.querySelector("strong"), () => detail ? open.textContent : back.textContent);
       (detail ? back : open).focus();
     }
     back.addEventListener("click", () => navigate(false));
     open.addEventListener("click", () => navigate(true));
   });
-})();
 
-// 科研图。原始数据只写在 data-series 中，图形、数值表和导出文件共享同一来源。
-(() => {
+  // 科研图。原始数据只写在 data-series 中，图形、数值表和导出文件共享同一来源。
   const sum = values => values.reduce((a,b) => a + b, 0);
-  const fmt = value => value == null ? "缺测" : String(Number(value.toFixed(2)));
+  const fmt = value => value == null ? t("缺测", "Missing") : String(Number(value.toFixed(2)));
   const ns = "http://www.w3.org/2000/svg";
   function svgElement(parent, name, attrs, text) {
     const el = document.createElementNS(ns, name);
@@ -368,10 +392,10 @@
     const bins = edges.slice(1).map(() => []);
     const width = edges[1] - edges[0];
     if (!bins.length || width <= 0 || edges.some((e,i) => Math.abs(e - edges[0] - i * width) > 1e-9)) {
-      throw new Error("请提供等宽递增的分箱边界");
+      throw new Error(t("请提供等宽递增的分箱边界", "Use evenly spaced bin edges in ascending order."));
     }
     for (const x of samples) {
-      if (!Number.isFinite(x) || x < edges[0] || x > edges.at(-1)) throw new Error("请检查分箱边界与观测值");
+      if (!Number.isFinite(x) || x < edges[0] || x > edges.at(-1)) throw new Error(t("请检查分箱边界与观测值", "Check the bin edges and observations."));
       const index = edges.findIndex(edge => edge > x);
       bins[index === -1 ? bins.length - 1 : index - 1].push(x);
     }
@@ -386,30 +410,31 @@
     const lines = ["multi-line","line","step-line"].includes(kind);
     const pie = ["pie", "compare-pie"].includes(kind);
     const series = data.series || [data.y];
-    if (!values?.length || !values.flat().some(Number.isFinite) || (hist && !data.samples.length)) throw new Error("暂无观测数据");
+    if (!values?.length || !values.flat().some(Number.isFinite) || (hist && !data.samples.length)) throw new Error(t("暂无观测数据", "No observations available."));
     if (labels.length !== values.length || values.some(row => (repeated ? row.length < 2 : row.length !== series.length)
         || row.some(x => !(lines && x === null) && (!Number.isFinite(x) || x < 0)))) {
-      throw new Error("请检查数据长度与取值。本示例的纵轴适用于非负值。");
+      throw new Error(t("请检查数据长度与取值。本示例的纵轴适用于非负值。", "Check the data lengths and values. The y-axis in this example requires nonnegative values."));
     }
     if ((lines || kind === "interval-line") && labels.some((x,i) => !Number.isFinite(x) || (i && x <= labels[i-1]))) {
-      throw new Error("请按横轴数值递增排列");
+      throw new Error(t("请按横轴数值递增排列", "Sort the x-axis values in ascending order."));
     }
     const totals = series.map((_,j) => sum(values.map(row => row[j])));
-    if (pie && totals.some(total => total <= 0)) throw new Error("暂无可用占比");
+    if (pie && totals.some(total => total <= 0)) throw new Error(t("暂无可用占比", "No proportions available."));
     const records = repeated ? values.map(stats) : [];
-    const columns = [data.x || "来源", ...series];
+    const columns = [data.x || t("来源", "Source"), ...series];
     let rows = labels.map((label,i) => [label, ...values[i].map(fmt)]);
     if (repeated) {
-      columns.splice(1,1,"观测值 (" + data.y + ")", "均值", ...(kind === "error-bar" ? ["样本 SD"] : ["最小", "最大"]));
-      rows = records.map(({mean,sd,min,max},i) => [labels[i],values[i].join("、"),fmt(mean),
+      columns.splice(1,1,t("观测值", "Observations") + " (" + data.y + ")", t("均值", "Mean"),
+        ...(kind === "error-bar" ? [t("样本 SD", "Sample SD")] : [t("最小", "Min"), t("最大", "Max")]));
+      rows = records.map(({mean,sd,min,max},i) => [labels[i],values[i].join(t("、", ", ")),fmt(mean),
         ...(kind === "error-bar" ? [fmt(sd)] : [fmt(min),fmt(max)])]);
     } else if (hist) {
-      columns.push("原始值");
-      rows.forEach((row,i) => row.push(bins[i].join("、") || "—"));
+      columns.push(t("原始值", "Raw values"));
+      rows.forEach((row,i) => row.push(bins[i].join(t("、", ", ")) || "—"));
     } else if (pie) {
       rows = labels.map((label,i) => [label, ...values[i].map((v,j) => v + " (" + fmt(v/totals[j]*100) + "%)")]);
     } else if (kind === "percent-bar") {
-      rows = labels.map((label,i) => [label,...values[i].map(v => v + (sum(values[i]) ? " ("+fmt(100*v/sum(values[i]))+"%)" : " (无比例)"))]);
+      rows = labels.map((label,i) => [label,...values[i].map(v => v + (sum(values[i]) ? " ("+fmt(100*v/sum(values[i]))+"%)" : t(" (无比例)", " (N/A)")))]);
     }
     return { ...data, kind, labels, values, series, records, totals, columns, rows, hist, pie, lines };
   }
@@ -422,7 +447,7 @@
     const palette = ["blue","teal","orange","purple"].map(color);
     const svg = svgElement(null,"svg",{
       viewBox:"0 0 360 264", width:720, height:528, role:"img",
-      "aria-label": title + "。模拟数据。" + note + "。详细数据见表格。",
+      "aria-label": title + t("。模拟数据。", ". Sample data. ") + note + t("。详细数据见表格。", ". See the table for details."),
       "font-family":"-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
     });
     const draw = (tag, attrs, text) => svgElement(svg,tag,attrs,text);
@@ -437,7 +462,7 @@
     };
     rect(0,0,360,264,paper);
     text(2,18,title,17,"start",ink,600);
-    text(358,18,"模拟数据",13,"end");
+    text(358,18,t("模拟数据", "Sample data"),13,"end");
     text(180,256,note,13);
 
     if (d.pie) {
@@ -528,7 +553,7 @@
           row.forEach((v,j)=>rect(mid-slot*.36+j*width+1,y(v),width-2,base-y(v),palette[j],2));
         } else if (stacked) {
           const divisor = percent ? sum(row)/100 : 1;
-          if (!divisor) { text(mid,140,"无比例"); return; }
+          if (!divisor) { text(mid,140,t("无比例", "N/A")); return; }
           let start=0;
           row.forEach((v,j) => {
             const end=start+v/divisor;
@@ -550,13 +575,14 @@
   }
 
   const figures = new Map();
-  for (const figure of document.querySelectorAll(".ui-figure[data-series]")) {
+  function drawFigure(figure) {
+    const expanded = figure.querySelector("details")?.open;
     try {
       const d = chartData(figure.dataset.chart, JSON.parse(figure.dataset.series));
       const graphic = render(figure,d);
       figure.replaceChildren(graphic);
       figures.set(figure,d);
-      const save = htmlElement(figure,"button","下载 SVG ↓");
+      const save = htmlElement(figure,"button",t("下载 SVG ↓", "Download SVG ↓"));
       save.type="button";
       save.dataset.export="";
       save.onclick = () => {
@@ -569,13 +595,14 @@
         setTimeout(()=>URL.revokeObjectURL(url),2000);
       };
       const details = htmlElement(figure,"details");
-      htmlElement(details,"summary","查看数据");
+      if (expanded) details.open = true;
+      htmlElement(details,"summary",t("查看数据", "View data"));
       const region = htmlElement(details,"div");
       region.setAttribute("role","region");
-      region.setAttribute("aria-label",d.title+"的数据表");
+      region.setAttribute("aria-label", t(d.title + "的数据表", "Data table for " + d.title));
       region.tabIndex=0;
       const table = htmlElement(region,"table");
-      htmlElement(table,"caption",d.title+" · 模拟数据");
+      htmlElement(table,"caption",d.title + t(" · 模拟数据", " · Sample data"));
       const header = table.createTHead().insertRow();
       d.columns.forEach(name=>htmlElement(header,"th",name).scope="col");
       const body = table.createTBody();
@@ -584,17 +611,29 @@
         row.forEach((v,i)=>htmlElement(tr,i===0?"th":"td",v));
       });
     } catch (error) {
+      figures.delete(figure);
+      figure.replaceChildren();
       htmlElement(figure,"p",error.message);
     }
   }
-  if (figures.size) {
+  const charts = document.querySelectorAll(".ui-figure[data-series]");
+  if (charts.length) {
+    charts.forEach(drawFigure);
+    onLanguage(() => charts.forEach(drawFigure));
     new MutationObserver(() => {
       for (const [figure,d] of figures) figure.querySelector("svg").replaceWith(render(figure,d));
     }).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
   }
-})();
 
-(() => {
+  // 保留上一种语言的项目名称和负责人，使已输入的筛选条件在切换后仍然有效。
+  const rowLabels = new WeakMap();
+  function matchesQuery(row, text, query) {
+    if (!rowLabels.has(row)) rowLabels.set(row, new Set());
+    const labels = rowLabels.get(row);
+    labels.add(text.toLowerCase());
+    return [...labels].some(label => label.includes(query));
+  }
+
   document.querySelectorAll(".ui-web-workspace").forEach(root => {
     const sidebar = root.querySelector("aside");
     const toggle = root.querySelector("[aria-expanded]");
@@ -613,7 +652,7 @@
         const match = selected.dataset.scope === "mine" ? row.hasAttribute("data-mine")
           : selected.dataset.scope === "star" ? row.querySelector("[aria-pressed=true]") : true;
         const text = [row.cells[0], row.cells[1]].map(cell => cell.textContent.trim()).join(" ");
-        row.hidden = !match || !text.toLowerCase().includes(query);
+        row.hidden = !match || !matchesQuery(row, text, query);
         if (!row.hidden) {
           total++;
           if (row.querySelector("progress").position === 1) done++;
@@ -622,10 +661,13 @@
       [total, total - done, done].forEach((value, i) => { metrics[i].textContent = value; });
       empty.hidden = total > 0;
     }
+    function updateToggle() {
+      toggle.setAttribute("aria-label", sidebar.hidden ? t("展开侧栏", "Expand sidebar") : t("收起侧栏", "Collapse sidebar"));
+    }
     toggle.addEventListener("click", () => {
       sidebar.hidden = !sidebar.hidden;
       toggle.setAttribute("aria-expanded", String(!sidebar.hidden));
-      toggle.setAttribute("aria-label", sidebar.hidden ? "展开侧栏" : "收起侧栏");
+      updateToggle();
     });
     for (const scope of scopes) {
       scope.addEventListener("click", () => {
@@ -649,14 +691,17 @@
       scopes[0].click();
       search.focus();
     });
+    onLanguage(updateToggle);
+    onLanguage(filter);
     filter();
   });
 
   document.querySelectorAll(".ui-web-kanban").forEach(board => {
     const lanes = [...board.querySelectorAll("ul")];
-    const names = lanes.map(lane => lane.previousElementSibling.firstChild.textContent.trim());
+    const laneName = lane => lane.previousElementSibling.firstChild.textContent.trim();
     const status = board.querySelector("output");
     function update() {
+      const names = lanes.map(laneName);
       lanes.forEach((lane, index) => {
         lane.previousElementSibling.querySelector("span").textContent = lane.children.length;
         lane.setAttribute("aria-label", names[index]);
@@ -664,7 +709,8 @@
           const to = index + Number(button.dataset.step);
           button.disabled = !lanes[to];
           const label = button.closest("li").querySelector("b").textContent;
-          button.title = names[to] ? "将「" + label + "」移至" + names[to] : "已到边界";
+          button.title = names[to] ? t(`将「${label}」移至${names[to]}`, `Move “${label}” to ${names[to]}`) :
+            t("已到边界", "No adjacent column");
           button.setAttribute("aria-label", button.title);
         }
       });
@@ -676,9 +722,14 @@
       const to = lanes.indexOf(card.parentElement) + Number(button.dataset.step);
       lanes[to].append(card);
       update();
-      status.textContent = "「" + card.querySelector("b").textContent + "」已移至「" + names[to] + "」。";
+      message(status, () => {
+        const title = card.querySelector("b").textContent;
+        const lane = laneName(lanes[to]);
+        return t(`「${title}」已移至「${lane}」。`, `Moved “${title}” to ${lane}.`);
+      });
       (button.disabled ? card.querySelector("button:enabled") : button).focus();
     });
+    onLanguage(update);
     update();
   });
 
@@ -727,10 +778,8 @@
       }
     });
   });
-})();
 
-// Web 数据组件。示例数据与操作均保留在当前组件中。
-;(() => {
+  // Web 数据组件。示例数据与操作均保留在当前组件中。
   document.querySelectorAll(".ui-web-table").forEach(view => {
     const body = view.querySelector("tbody");
     const rows = [...body.rows];
@@ -747,6 +796,8 @@
     let sort = "date";
     let ascending = false;
     let visible = [];
+    const completed = new Set();
+    let processed = 0;
 
     function selectPage() {
       const count = visible.filter(row => row.querySelector("input").checked).length;
@@ -755,14 +806,16 @@
       all.disabled = !visible.length;
       const selected = body.querySelectorAll("input:checked").length;
       batch.disabled = !selected;
-      batch.textContent = selected ? "批量完成 (" + selected + ")" : "批量完成";
+      batch.textContent = t("批量完成", "Mark complete") + (selected ? " (" + selected + ")" : "");
     }
 
-    function render(message = "") {
+    function render(count = 0) {
+      processed = count;
+      for (const state of completed) state.textContent = state.dataset.state = t("已完成", "Completed");
       const term = search.value.trim().toLowerCase();
       const matches = rows.filter(row => {
         const text = row.cells[1].textContent + " " + row.cells[2].textContent;
-        return text.toLowerCase().includes(term) && (!filter.value || row.cells[3].textContent === filter.value);
+        return matchesQuery(row, text, term) && (!filter.value || row.cells[3].textContent === filter.value);
       });
       const pages = Math.ceil(matches.length / size);
       page = Math.min(page, Math.max(1, pages));
@@ -784,7 +837,10 @@
       next.disabled = page >= pages;
       view.querySelector("[data-pages] span").textContent = (pages ? page : 0) + " / " + pages;
       view.querySelector("p").hidden = !!pages;
-      view.querySelector("output").textContent = "模拟数据 · 共 " + matches.length + " 项" + message;
+      const total = matches.length;
+      const summary = t("模拟数据 · 共 " + total + " 项", "Sample data · " + countLabel(total, "item"));
+      view.querySelector("output").textContent = summary +
+        (count ? t(" · 已处理 " + count + " 项", " · " + countLabel(count, "item") + " updated") : "");
       selectPage();
     }
 
@@ -811,14 +867,13 @@
       const selected = body.querySelectorAll("input:checked");
       selected.forEach(box => {
         const row = box.closest("tr");
-        const state = row.querySelector("[data-state]");
-        state.textContent = state.dataset.state = "已完成";
+        completed.add(row.querySelector("[data-state]"));
         const progress = row.querySelector("progress");
         progress.value = 100;
         progress.nextElementSibling.textContent = "100%";
         box.checked = false;
       });
-      render(" · 已处理 " + selected.length + " 项");
+      render(selected.length);
     };
     view.querySelector("[data-clear]").onclick = () => {
       search.value = filter.value = "";
@@ -829,9 +884,15 @@
       sort = "date";
       ascending = false;
       search.value = filter.value = "";
-      rows.forEach((row, i) => row.replaceChildren(...initial[i].cloneNode(true).childNodes));
+      completed.clear();
+      rows.forEach((row, i) => {
+        const copy = initial[i].cloneNode(true);
+        window.catalogLocale?.localize(copy);
+        row.replaceChildren(...copy.childNodes);
+      });
       refilter();
     };
+    onLanguage(() => render(processed));
     render();
   });
 
@@ -839,7 +900,7 @@
     const tree = view.querySelector("[role=tree]");
     const items = [...tree.querySelectorAll("[role=treeitem]")];
     const parent = item => item.parentElement.closest("[role=treeitem]");
-    function select(item) {
+    function select(item, focus = true) {
       if (!item) return;
       items.forEach(node => {
         node.setAttribute("aria-selected", String(node === item));
@@ -853,11 +914,14 @@
       view.querySelector("strong").textContent = item.firstElementChild.textContent;
       view.querySelector("small").textContent = path.join(" / ");
       const group = item.querySelector(":scope > [role=group]");
-      view.querySelector("p").textContent = group ? "文件夹 · " + group.children.length + " 项" :
+      view.querySelector("p").textContent = group ?
+        t("文件夹 · " + group.children.length + " 项", "Folder · " + countLabel(group.children.length, "item")) :
         item.dataset.kind + " · " + item.dataset.size;
+      if (!focus) return;
       item.focus({preventScroll: true});
       item.firstElementChild.scrollIntoView({block: "nearest"});
     }
+    onLanguage(() => select(tree.querySelector("[aria-selected=true]"), false));
     function toggle(item) {
       const group = item.querySelector(":scope > [role=group]");
       if (!group) return;
@@ -902,7 +966,7 @@
         all.disabled = !count;
         all.checked = !!count && selected === count;
         all.indeterminate = !!selected && selected < count;
-        pane.querySelector("output").textContent = count + " 项";
+        pane.querySelector("output").textContent = t(count + " 项", countLabel(count, "item"));
         pane.querySelector("p").hidden = !!count;
         moves[i].disabled = !selected;
       });
@@ -926,22 +990,29 @@
         items[0]?.focus();
       };
     });
+    onLanguage(update);
     update();
   });
-})();
 
-;(() => {
   for (const upload of document.querySelectorAll('.ui-web-upload')) {
     const drop = upload.querySelector('label');
     const picker = upload.querySelector('input');
     const list = upload.querySelector('ul');
     const report = upload.querySelector('output');
     function updateCount() {
-      report.textContent = '已选择 ' + list.children.length + ' 个文件 · 仅本地';
+      const count = list.children.length;
+      message(report, () => t('已选择 ' + count + ' 个文件 · 仅本地', countLabel(count, 'file') + ' selected · Local only'));
     }
+    function labelRemove(button, name) {
+      button.textContent = t('移除', 'Remove');
+      button.setAttribute('aria-label', button.textContent + ' ' + name);
+    }
+    onLanguage(() => {
+      for (const row of list.children) labelRemove(row.querySelector('button'), row.querySelector('span').textContent);
+    });
     function add(files) {
       if (!files.length) {
-        report.textContent = '没有可添加的文件，请重新选择。';
+        message(report, () => t('没有可添加的文件，请重新选择。', 'No files to add. Choose files and try again.'));
         return;
       }
       for (const file of files) {
@@ -953,8 +1024,7 @@
         size.textContent = file.size < 1024 ? file.size + ' B' : file.size < 1048576 ?
           (file.size / 1024).toFixed(1) + ' KB' : (file.size / 1048576).toFixed(1) + ' MB';
         remove.type = 'button';
-        remove.textContent = '移除';
-        remove.setAttribute('aria-label', '移除 ' + name.textContent);
+        labelRemove(remove, name.textContent);
         remove.addEventListener('click', () => {
           const next = row.nextElementSibling || row.previousElementSibling;
           row.remove();
@@ -989,6 +1059,10 @@
     const scope = widget.querySelector('span small');
     const input = dialog.querySelector('input');
     const select = dialog.querySelector('select');
+    const nameError = () => t('请输入工作区名称。', 'Enter a workspace name.');
+    onLanguage(() => {
+      if (input.validity.customError) input.setCustomValidity(nameError());
+    });
     trigger.addEventListener('click', () => {
       input.value = name.textContent;
       input.setCustomValidity('');
@@ -999,13 +1073,14 @@
     dialog.querySelector('form').addEventListener('submit', event => {
       event.preventDefault();
       if (!input.value.trim()) {
-        input.setCustomValidity('请输入工作区名称。');
+        input.setCustomValidity(nameError());
         input.reportValidity();
         return;
       }
-      name.textContent = input.value.trim();
-      scope.textContent = select.value;
-      widget.querySelector('output').textContent = '已保存 · 仅本次页面生效';
+      if (input.value.trim() !== name.textContent) name.textContent = input.value.trim();
+      const option = select.selectedOptions[0];
+      message(scope, () => option.textContent);
+      message(widget.querySelector('output'), () => t('已保存 · 仅本次页面生效', 'Saved for this page only'));
       dialog.close();
     });
     for (const button of dialog.querySelectorAll('button[type=button]')) {
@@ -1042,14 +1117,17 @@
       list.hidden = !matches.length;
       input.setAttribute('aria-expanded', String(!list.hidden));
       highlight(query ? matches[0] : null);
-      status.textContent = matches.length ? matches.length + ' 个选项 · 按方向键选择，回车确认' : '没有匹配的标签，请更换关键词。';
+      status.textContent = matches.length ? t(matches.length + ' 个选项 · 按方向键选择，回车确认',
+        countLabel(matches.length, 'option') + ' · Use arrow keys to navigate, Enter to select') :
+        t('没有匹配的标签，请更换关键词。', 'No matching tags. Try another search.');
     }
     function close() {
       list.hidden = true;
       input.setAttribute('aria-expanded', 'false');
       input.value = '';
       highlight(null);
-      status.textContent = '已选 ' + selected.length + ' 项 · 点击标签移除';
+      status.textContent = t('已选 ' + selected.length + ' 项 · 点击标签移除',
+        selected.length + ' selected · Click a tag to remove it');
     }
     function tags() {
       for (const tag of field.querySelectorAll('button[data-tag]')) tag.remove();
@@ -1058,7 +1136,7 @@
         tag.type = 'button';
         tag.dataset.tag = '';
         tag.textContent = item.textContent + '  ×';
-        tag.setAttribute('aria-label', '移除' + item.textContent);
+        tag.setAttribute('aria-label', t('移除', 'Remove ') + item.textContent);
         tag.addEventListener("mousedown", event => event.preventDefault());
         tag.addEventListener('click', () => choose(item));
         input.before(tag);
@@ -1110,22 +1188,28 @@
     widget.addEventListener('focusout', event => {
       if (!widget.contains(event.relatedTarget)) close();
     });
+    onLanguage(() => {
+      tags();
+      if (!list.hidden || input.value) filter();
+      else close();
+    });
     tags();
     close();
   });
-})();
 
-(() => {
+  const favoriteLabel = active => active ? t("已收藏", "Favorited") : t("未收藏", "Not a favorite");
   for (const panel of document.querySelectorAll(".ui-web-command")) {
     const dialog = panel.querySelector("dialog");
     const input = dialog.querySelector("input");
     const actions = [...dialog.querySelectorAll("div button")];
-    let favorite = false, mode = "编辑模式";
+    let favorite = false, reading = false;
     const available = () => actions.filter(b=>!b.hidden);
     input.oninput = () => {
-      actions.forEach(b=>b.hidden=!b.textContent.includes(input.value.trim()));
+      const query = input.value.trim().toLowerCase();
+      actions.forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(query));
       dialog.querySelector(".ui-hint").hidden=available().length>0;
     };
+    onLanguage(input.oninput);
     panel.querySelector("button").onclick=()=>{
       input.value="";
       input.oninput();
@@ -1147,8 +1231,9 @@
     };
     actions.forEach((action,i)=>action.onclick=()=>{
       if (!i) favorite=!favorite;
-      else mode=i===1?"阅读模式":"编辑模式";
-      panel.querySelector("output").textContent="草稿 01 · "+(favorite?"已收藏":"未收藏")+" · "+mode;
+      else reading=i===1;
+      message(panel.querySelector("output"), () => t("草稿 01 · ", "Draft 01 · ") + favoriteLabel(favorite) +
+        " · " + (reading ? t("阅读模式", "Reading mode") : t("编辑模式", "Editing mode")));
       dialog.close();
     });
   }
@@ -1177,8 +1262,10 @@
     };
     items.forEach((item,i)=>item.onclick=()=>{
       state[i]=!state[i];
-      item.textContent=(state[i]?"取消":"")+(i?"归档":"收藏");
-      wrap.querySelector("output").textContent=(state[0]?"已收藏":"未收藏")+" · "+(state[1]?"已归档":"未归档");
+      message(item, () => i ? (state[i] ? t("取消归档", "Unarchive") : t("归档", "Archive")) :
+        (state[i] ? t("取消收藏", "Remove from favorites") : t("收藏", "Favorite")));
+      message(wrap.querySelector("output"), () => favoriteLabel(state[0]) + " · " +
+        (state[1] ? t("已归档", "Archived") : t("未归档", "Not archived")));
       show(false);
       trigger.focus();
     });
@@ -1186,17 +1273,27 @@
   for (const form of document.querySelectorAll(".ui-web-range")) {
     const {start,end}=form.elements;
     const days=[1,4,11,16,19,28].map(day=>Date.UTC(2025,5,day));
-    start.oninput=end.oninput=form.onreset=()=>end.setCustomValidity("");
+    const dateError = () => t("结束日期不能早于开始日期", "The end date cannot be earlier than the start date.");
+    onLanguage(() => {
+      if (end.validity.customError) end.setCustomValidity(dateError());
+    });
+    start.oninput=end.oninput=()=>end.setCustomValidity("");
+    form.onreset=()=>{
+      end.setCustomValidity("");
+      message(form.querySelector("output"), () => t("模拟数据 · 2025 年 6 月共 6 张工单", "Sample data · 6 tickets in June 2025"));
+    };
     form.onsubmit=event=>{
       event.preventDefault();
       const from=start.valueAsNumber,to=end.valueAsNumber;
       if (to<from) {
-        end.setCustomValidity("结束日期不能早于开始日期");
+        end.setCustomValidity(dateError());
         end.reportValidity();
         return;
       }
-      const count=days.filter(t=>t>=from && t<=to).length;
-      form.querySelector("output").textContent="模拟数据 · "+((to-from)/86400000+1)+" 天内共 "+count+" 张工单";
+      const count=days.filter(day=>day>=from && day<=to).length;
+      const span=(to-from)/86400000+1;
+      message(form.querySelector("output"), () => t("模拟数据 · "+span+" 天内共 "+count+" 张工单",
+        "Sample data · " + countLabel(count, "ticket") + " in " + countLabel(span, "day")));
     };
   }
 })();

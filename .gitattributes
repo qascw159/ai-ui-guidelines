@@ -3,4 +3,6 @@
 *.webp binary
 /index.html linguist-generated=true
 /preview.html linguist-generated=true
+/preview.en.html linguist-generated=true
 /ui.json linguist-generated=true
+/tokens.json linguist-generated=true

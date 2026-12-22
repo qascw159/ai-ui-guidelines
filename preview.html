@@ -667,7 +667,7 @@
   font: 500 var(--ui-text-sm)/1.5 var(--ui-font); background: transparent; box-sizing: border-box;
 }
 .ui-figure summary { padding: 12px 0; }
-.ui-figure button { float: right; padding: 12px 0; }
+.ui-figure button { float: right; margin-top: 9px; padding: 12px 0; }
 .ui-figure summary:focus-visible, .ui-figure button:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 1px; }
 .ui-figure table { width: 100%; border-collapse: collapse; font-size: .8125rem; }
 .ui-figure caption { color: var(--ui-muted); text-align: left; padding: 6px 0; }
@@ -833,6 +833,7 @@
 }
 .ui-web-board strong span { color: var(--ui-muted); font-size: var(--ui-text-sm); font-weight: 400; }
 .ui-web-board ul { padding: 0; margin: 0; list-style: none; }
+.ui-web-board:lang(en) ul:empty::before { content: "No tasks"; }
 .ui-web-board ul:empty::before { content: "暂无任务"; display: block; color: var(--ui-muted); padding-block: var(--ui-space-5); }
 .ui-web-board li { padding: var(--ui-space-4) 0 var(--ui-space-2); border-bottom: 1px solid var(--ui-border); }
 .ui-web-board li span, .ui-web-board li div { color: var(--ui-muted); font-size: .8125rem; }
@@ -1000,8 +1001,8 @@
 .ui-web-table [data-state]::before {
   content: ""; width: 10px; height: 10px; border: 1.5px solid var(--ui-control-border); border-radius: 50%;
 }
-.ui-web-table [data-state="进行中"]::before { border-color: var(--ui-primary); background: linear-gradient(to right, var(--ui-primary) 50%,transparent 50%); }
-.ui-web-table [data-state="已完成"]::before { border-color: var(--ui-text); background: var(--ui-text); }
+.ui-web-table :is([data-state="进行中"],[data-state="In progress"])::before { border-color: var(--ui-primary); background: linear-gradient(to right, var(--ui-primary) 50%,transparent 50%); }
+.ui-web-table :is([data-state="已完成"],[data-state="Completed"])::before { border-color: var(--ui-text); background: var(--ui-text); }
 .ui-web-table progress {
   width: clamp(68px, 10cqi, 120px); height: 4px; margin-right: var(--ui-space-3); vertical-align: middle;
   appearance: none; background: var(--ui-fill); border: 0; border-radius: 999px; accent-color: var(--ui-text);
@@ -1019,6 +1020,12 @@
 @container (max-width: 600px) {
   .ui-web-table [data-controls] label { flex-basis: 100%; }
   .ui-web-table [data-controls] button { padding-inline: var(--ui-space-2); }
+  .ui-web-table:lang(en) [data-controls] button { font-size: .8125rem; }
+}
+@container (max-width: 320px) {
+  .ui-web-table:lang(en) [data-status-filter] { width: 100%; }
+  .ui-web-table:lang(en) select { width: 100%; }
+  .ui-web-table:lang(en) [data-reset] { margin-inline: 0 auto; }
 }
 
 /* 文件树 */
@@ -1367,9 +1374,11 @@ footer { padding-block: 24px; font-size: var(--ui-text-sm); border-top: 1px soli
   .download span { display: none; }
   .download { margin: 0; justify-content: center; min-width: 44px; }
 }
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .bar { flex-wrap: wrap; padding-top: 8px; }
   .bar nav { order: 3; width: 100%; gap: 24px; }
+}
+@media (max-width: 800px) {
   [data-view=web] .grid { grid-template-columns: minmax(0,1fr); row-gap: 36px; }
 }
 @media (max-width: 639px) {
@@ -1399,8 +1408,47 @@ footer { padding-block: 24px; font-size: var(--ui-text-sm); border-top: 1px soli
   .guidelines { gap: 6px; }
   #prompt { font-size: .875rem; }
 }
+
+#language {
+  min-width: 3.5rem; margin-inline-end: 8px; border-radius: 6px;
+  font-size: .875rem; font-weight: 500;
+}
+#language span:last-child { display: none; }
+:root:lang(en) .grid > article > h2 { line-height: 1.3; }
+:root:lang(en) .grid > article > h2 .source { flex: none; }
+:root:lang(en) #guide { overflow-wrap: anywhere; }
+:root:lang(en) #filters { grid-template-columns: repeat(10,auto); }
+@media (max-width: 1010px) {
+  :root:lang(en) #filters { grid-template-columns: repeat(5,auto); }
+  :root:lang(en) #filters button { gap: 5px; padding: 12px 0; }
+}
+@media (max-width: 510px) {
+  #language { min-width: 36px; margin: 0; }
+  #language span:first-child { display: none; }
+  #language span:last-child { display: inline; }
+  :root:lang(en) #filters { font-size: .8125rem; }
+  :root:lang(en) #filters button { font-size: clamp(.75rem,3.3vw,.8125rem); }
+  :root:lang(en) .results { font-size: .8125rem; }
+  :root:lang(en) #market-colors { font-size: .75rem; }
+}
+@media (max-width: 359px) {
+  .brand { font-size: .9375rem; }
+  .brand svg { display: none; }
+  .bar nav a, #web-filters button { font-size: .75rem; }
+}
+
+.platforms { margin-bottom: 36px; }
+.platforms > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+.platforms p { margin-top: 8px; max-width: 72ch; }
+.platforms [data-adapter] { color: var(--ui-muted); }
+.platforms a { display: inline-block; margin-top: 16px; font-size: var(--ui-text-sm); }
+#platform {
+  min-height: var(--ui-target); max-width: 100%; border: 0; border-radius: var(--ui-radius-sm);
+  padding-inline: 12px; background-color: var(--ui-bg); color: var(--ui-text); font: inherit;
+}
 </style>
   <script type="application/json" id="registry">{"categories":{"Web":"web","基础":"basic","表单":"forms","排版":"typography","图表":"charts","金融":"finance","布局":"layout","导航":"navigation","反馈":"feedback"},"webGroups":{"#web/showcase":"官网展示","#web/workspace":"工作区","#web/data":"数据管理","#web/forms":"表单与操作"},"components":[{"id":"button","name":"按钮","label":"Button","category":"基础","usage":"单个操作区只突出一个主要操作。点击体验示例反馈。","states":["正常","按下","禁用"]},{"id":"market","name":"行情走势","label":"Market","category":"金融","usage":"相对昨收展示模拟日内走势，切换市场配色保留方向。","states":["红涨绿跌","绿涨红跌"]},{"id":"switch","name":"开关","label":"Switch","category":"表单","usage":"适用于即时生效的二元设置。点击整行或用空格键切换。","states":["开","关"]},{"id":"type","name":"文字层级","label":"Typography","category":"排版","usage":"页面标题、分区标题、正文和说明使用连续的语义层级。","states":["默认"]},{"id":"allocation","name":"环形图","label":"Donut Chart","category":"图表","usage":"分项之和等于总体，图例标明每项占比。","states":["默认"]},{"id":"segment","name":"分段控制器","label":"Segmented Control","category":"基础","usage":"在同层级的互斥视图之间切换。","states":["选中","未选中"]},{"id":"candlestick","name":"K 线图","label":"Candlestick","category":"金融","usage":"拖动图表或用方向键选择分钟，查看该分钟的开盘、最高、最低与收盘价。","states":["默认","选择分钟","键盘焦点"]},{"id":"bars","name":"柱状图","label":"Bar Chart","category":"图表","usage":"以零为起点，点击或聚焦单柱查看当日数值。","states":["选中","聚焦"]},{"id":"positions","name":"持仓明细","label":"Positions","category":"金融","usage":"展示持仓市值及相对昨收的日涨跌幅。点击涨跌幅表头切换排序。","states":["默认","升序","降序","持平"]},{"id":"web-product","name":"产品首屏","label":"Product Hero","category":"Web","group":"官网展示","usage":"官网展示一个产品。用名称、品类和一个主要操作配清晰的产品图。打开技术规格后可用 Esc 或关闭按钮返回。型号和参数仅作示例，使用时替换图片、替代文本和数据。","states":["图文并排","窄屏堆叠","查看规格","关闭"],"wide":true},{"id":"web-editorial","name":"专题导读","label":"Editorial Feature","category":"Web","group":"官网展示","usage":"杂志或内容首页的一篇重点文章。图片和标题各占一栏，窄屏按顺序排列。短文可原地打开，长文请使用指向详情页的链接。","states":["图文并排","窄屏堆叠","阅读全文","返回导读"],"wide":true},{"id":"web-workspace","name":"项目工作区","label":"Workspace","category":"Web","group":"工作区","usage":"在侧栏切换项目范围，按名称或负责人搜索。列表底部同步汇总结果，点击星标可调整收藏。","states":["全部项目","侧栏收起","我的项目","已收藏","搜索结果","无结果"],"wide":true},{"id":"web-split","name":"可调分栏","label":"Split view","category":"Web","group":"工作区","usage":"选择邮件查看正文。点击调宽或调窄按钮，拖动分隔条，或聚焦后用左右方向键、Home、End 调整列宽。窄屏自动上下排列。","states":["选中","拖动","键盘调整","窄屏堆叠"],"wide":true},{"id":"web-kanban","name":"任务看板","label":"Kanban","category":"Web","group":"工作区","usage":"按阶段组织任务。用箭头按钮把任务移到相邻阶段，计数和焦点随之更新。窄屏依次纵向排列。","states":["待处理","进行中","已完成","空列","移动反馈"],"wide":true},{"id":"web-table","name":"数据表格","label":"Data Table","category":"Web","group":"数据管理","usage":"搜索项目或负责人，按状态筛选。点击进度或更新日期排序。可跨页选择并批量完成，修改筛选会取消选择，重置示例还原所有模拟记录。","states":["默认","筛选","升序","降序","部分选中","全选当前页","跨页选择","批量完成","空结果","翻页"],"wide":true},{"id":"web-tree","name":"文件树","label":"File Tree","category":"Web","group":"数据管理","usage":"层级浏览项目文件。上下方向键选择相邻节点，右方向键展开或进入，左方向键收起或返回上级。详情面板同步显示路径、类型和大小。","states":["展开","收起","选中文件","选中文件夹","键盘焦点"],"wide":true},{"id":"web-transfer","name":"穿梭框","label":"Transfer","category":"Web","group":"数据管理","usage":"为照片清单配置显示字段，右侧展示样例值。勾选一项或多项后移动，支持两侧全选与反向移回，移动后显示最新项数。","states":["待选","已选","部分勾选","全选","移动","空列表"],"wide":true},{"id":"web-upload","name":"拖放上传","label":"File Upload","category":"Web","group":"表单与操作","usage":"拖入文件或点击选择，可逐个移除。仅在本地展示名称与大小，不读取文件内容或上传。","states":["默认","拖入","已选择","移除","无可用文件"]},{"id":"web-drawer","name":"侧边抽屉","label":"Drawer","category":"Web","group":"表单与操作","usage":"点击编辑从右侧打开抽屉。保存仅更新本次页面，取消或按 Esc 放弃更改。","states":["默认","打开","校验错误","保存","取消"]},{"id":"web-combobox","name":"可搜索多选框","label":"Multi-select Combobox","category":"Web","group":"表单与操作","usage":"输入关键词搜索，用上下方向键移动、回车切换选项、Esc 收起。点击标签移除，空输入时按退格移除末项。","states":["默认","展开","搜索","多选","移除","无结果"]},{"id":"web-range","name":"日期区间筛选","label":"Date Range","category":"Web","group":"表单与操作","usage":"选择起止日期，按自然日计算区间并统计符合条件的工单。结束日期不可早于开始日期。","states":["默认","筛选","错误","无匹配","重置"]},{"id":"web-command","name":"命令面板","label":"Command Palette","category":"Web","group":"表单与操作","usage":"打开面板后搜索命令。方向键移动，回车执行，Esc 退出。","states":["关闭","搜索","无匹配","执行"]},{"id":"web-menu","name":"操作菜单","label":"Action Menu","category":"Web","group":"表单与操作","usage":"点击菜单按钮或右键文件，使用上下键、Home 和 End 在操作间移动，Esc 退出。","states":["收起","展开","收藏","已归档"]},{"id":"grouped-bar","name":"分组柱状图","label":"Grouped Bar","category":"图表","usage":"比较同一条件下不同方法的测量值。","states":["默认","数据表","导出 SVG"],"research":true},{"id":"multi-line","name":"多系列折线图","label":"Multi-line","category":"图表","usage":"比较同一时间轴上的多组变化，线型和标记形状区分系列。","states":["默认","数据表","导出 SVG"],"research":true},{"id":"pie","name":"饼图","label":"Pie","category":"图表","usage":"用互斥的类别表示整体构成，标明总数与分母。","states":["默认","数据表","导出 SVG"],"research":true},{"id":"error-bar","name":"误差棒柱状图","label":"Error Bar","category":"图表","usage":"用柱高表示算术均值，误差棒为正负一个样本标准差。","states":["默认","数据表","导出 SVG"],"research":true},{"id":"interval-line","name":"区间折线图","label":"Range Band","category":"图表","usage":"实线表示均值，阴影带覆盖每个时间点的最小值到最大值。","states":["默认","数据表","导出 SVG"],"research":true},{"id":"compare-pie","name":"双饼图","label":"Paired Pie","category":"图表","usage":"对比两组的类别比例，各组独立归一化并显示样本量。","states":["默认","数据表","导出 SVG"],"research":true},{"id":"stacked-bar","name":"堆叠柱状图","label":"Stacked Bar","category":"图表","usage":"各部分采用同一计量单位，比较分量和总量。","states":["默认","数据表","导出 SVG"],"research":true},{"id":"percent-bar","name":"百分比堆叠柱状图","label":"100% Stacked","category":"图表","usage":"按各列总量归一化，比较组内各类别的比例。","states":["默认","数据表","导出 SVG"],"research":true},{"id":"histogram","name":"频数直方图","label":"Histogram","category":"图表","usage":"将连续测量按等宽区间分箱。左闭右开，最后一箱含右端。","states":["默认","数据表","导出 SVG"],"research":true},{"id":"line","name":"单系列折线图","label":"Line","category":"图表","usage":"按实际横坐标间距连线。缺失值留空，不跨缺口连线。","states":["默认","数据表","导出 SVG"],"research":true},{"id":"step-line","name":"阶梯折线图","label":"Step Line","category":"图表","usage":"在下一次记录前保持上一观测值，适用于离散切换。","states":["默认","数据表","导出 SVG"],"research":true},{"id":"scatter","name":"散点图","label":"Scatter","category":"图表","usage":"展示成对观测值的分布，避免把相关性解释为因果关系。","states":["默认","数据表","导出 SVG"],"research":true},{"id":"masonry","name":"瀑布流","label":"Masonry","category":"布局","usage":"按容器宽度自动分列，追加不同高度的壁纸时沿用原排序。","states":["自适应分列","展开更多","收起"]},{"id":"badge","name":"状态标签","label":"Badge","category":"基础","usage":"用文字和颜色共同表示状态。","states":["审核中","成功","失败"]},{"id":"avatars","name":"头像组","label":"Avatar Group","category":"基础","usage":"优先显示关键成员，用加号表达剩余人数。","states":["默认","超出"]},{"id":"card","name":"内容卡片","label":"Card","category":"基础","usage":"把可以独立理解的内容组织在同一表面。","states":["默认"]},{"id":"disclosure","name":"折叠面板","label":"Disclosure","category":"基础","usage":"按需展开详细说明，保留用户阅读位置。","states":["展开","折叠"]},{"id":"input","name":"输入框","label":"Input","category":"表单","usage":"可见标签与输入框关联。输入后移开焦点，查看格式校验。","states":["默认","聚焦","错误","成功"]},{"id":"slider","name":"滑块","label":"Slider","category":"表单","usage":"调节连续数值。显示当前刻度和单位。","states":["默认","拖动","键盘"]},{"id":"checkbox","name":"复选框","label":"Checkbox","category":"表单","usage":"多项选择，保留其他选项状态。","states":["已选","未选"]},{"id":"radio","name":"单选框","label":"Radio","category":"表单","usage":"每组只能选择一项。","states":["已选","未选"]},{"id":"select","name":"下拉选择","label":"Select","category":"表单","usage":"使用系统原生选择菜单。","states":["默认","展开","选择"]},{"id":"textarea","name":"多行文本框","label":"Text Area","category":"表单","usage":"限制长度时显示实时计数。","states":["空","输入","上限"]},{"id":"stepper","name":"步进器","label":"Stepper","category":"表单","usage":"在 1 至 10 范围内按整数调整人数，到达边界时禁用相应操作。","states":["默认","最小","最大"]},{"id":"date","name":"日期选择","label":"Date","category":"表单","usage":"复用浏览器的原生选择器与本地格式。","states":["默认","选择"]},{"id":"time","name":"时间选择","label":"Time","category":"表单","usage":"复用浏览器的原生选择器与本地格式。","states":["默认","选择"]},{"id":"search","name":"搜索框","label":"Search","category":"表单","usage":"输入关键词立即筛选，可清空并恢复。","states":["默认","结果","空"]},{"id":"rating","name":"星级评分","label":"Rating","category":"表单","usage":"点选或用键盘给出 1 至 5 星评分。","states":["默认","已评分"]},{"id":"numeric","name":"数字排版","label":"Numbers","category":"排版","usage":"使用等宽数字和右对齐，统一币种、精度与小数位。","states":["默认"]},{"id":"quote","name":"引用文字","label":"Quote","category":"排版","usage":"用边线和缩进区分引文与作者。","states":["默认"]},{"id":"article","name":"文章摘要","label":"Article","category":"排版","usage":"内容标题保留换行，正文使用适合中文的行高。","states":["默认"]},{"id":"ellipsis","name":"文本省略","label":"Ellipsis","category":"排版","usage":"长文本可主动展开查看全文。","states":["收起","展开"]},{"id":"code","name":"代码块","label":"Code Block","category":"排版","usage":"展示代码时保留缩进并允许长字符串断行。","states":["默认"]},{"id":"progress","name":"进度环","label":"Progress","category":"图表","usage":"同时提供可读百分比及具体分母。","states":["默认"]},{"id":"rank","name":"条形图","label":"Bar Ranking","category":"图表","usage":"长标签使用横向条形，比较同一尺度下的数量。","states":["默认"]},{"id":"heatmap","name":"热力图","label":"Heatmap","category":"图表","usage":"显示连续 14 日的活动频次，格内同时显示数值。","states":["默认"]},{"id":"trend","name":"面积图","label":"Area Chart","category":"图表","usage":"简化趋势图辅以起止值与关键数据。","states":["默认"]},{"id":"balance","name":"资产余额","label":"Balance","category":"金融","usage":"可切换金额可见性，仅用于视觉遮蔽。","states":["显示","隐藏"]},{"id":"performance","name":"区间收益","label":"Performance","category":"金融","usage":"用文字标签、符号与颜色区分不同时间窗口的累计收益率。","states":["上涨","下跌","持平"]},{"id":"modal","name":"对话框","label":"Dialog","category":"反馈","usage":"使用原生模态层管理焦点，支持 Esc 和取消。","states":["关闭","打开","取消","确认"]},{"id":"sheet","name":"底部操作表","label":"Action Sheet","category":"反馈","usage":"使用原生模态层管理焦点，支持 Esc 和取消。","states":["关闭","打开","取消","确认"]},{"id":"notice","name":"提示信息","label":"Notice","category":"反馈","usage":"提示当前操作的范围或影响。","states":["默认"]},{"id":"empty","name":"空状态","label":"Empty","category":"反馈","usage":"解释空白原因并提供恢复入口。","states":["无结果","恢复"]},{"id":"skeleton","name":"加载占位","label":"Skeleton","category":"反馈","usage":"加载时保留内容的空间，完成后替换占位元素。","states":["加载","成功"]},{"id":"retry","name":"失败与重试","label":"Retry","category":"反馈","usage":"模拟失败后恢复，等待期间防止重复请求。","states":["失败","加载","成功"]},{"id":"orderbook","name":"盘口深度","label":"Order Book","category":"金融","usage":"并排展示买卖各三档限价和委托量。条形长度表示本档股数占六档最大单档股数的比例。","states":["默认"]},{"id":"feed","name":"动态列表","label":"Feed","category":"布局","usage":"按时间倒序排列更新，展开单条动态查看详情。","states":["折叠","展开"]},{"id":"grid","name":"快捷网格","label":"Grid","category":"布局","usage":"把同级数据按两列排列，便于横向比较。","states":["默认","窄屏换行"]},{"id":"playlist","name":"媒体列表","label":"Playlist","category":"布局","usage":"缩略图、标题和时长保持列对齐，点击切换选中的曲目。","states":["未选","已选"]},{"id":"settings","name":"分组设置","label":"Settings","category":"布局","usage":"把相关偏好并列在一个分组里，使用原生选择器就地修改。","states":["默认","选择","已更改"]},{"id":"carousel","name":"轮播","label":"Carousel","category":"布局","usage":"用上一个和下一个按钮手动浏览，保留当前位置提示。","states":["首张","切换","循环"]},{"id":"tabbar","name":"标签栏","label":"Tab Bar","category":"导航","usage":"在平级视图之间切换，保留图标和文字，当前项使用 aria-current。","states":["当前视图","未选择"]},{"id":"breadcrumb","name":"面包屑","label":"Breadcrumb","category":"导航","usage":"展示当前文件夹的层级，选择上级返回，选择下方文件夹重新进入。","states":["根目录","上级目录","当前位置"]},{"id":"pagination","name":"分页","label":"Pagination","category":"导航","usage":"页数较少时提供直接跳页，首尾页禁用不可用的方向键。","states":["第一页","中间页","最后一页"]},{"id":"toolbar","name":"工具栏","label":"Toolbar","category":"导航","usage":"聚合同组编辑操作。用左右方向键移动焦点，空格切换格式，允许多个选项同时启用。","states":["未启用","已启用","组合格式"]},{"id":"steps","name":"步骤条","label":"Steps","category":"导航","usage":"把已知流程拆成有序阶段，选择阶段查看对应任务。实际流程应先校验输入再允许前进。","states":["已完成","当前步骤","未开始"]},{"id":"navbar","name":"导航栏","label":"Navigation Bar","category":"导航","usage":"逐级打开详情，返回键标明上一级名称。下钻和返回时把焦点移到新视图中的可操作项。","states":["上一级","详情","返回"]}]}</script>
+  <script type="application/json" id="english">{"common":{"小林、安然、小陈及另外三位成员":"Lin, An Ran, Chen, and three others","林":"L","安":"A","陈":"C","设计团队 · 6 位成员":"Design team · 6 members","审核中":"In review","已通过":"Approved","未通过":"Rejected","主要按钮":"Primary","次要按钮":"Secondary","文字按钮":"Text button","已禁用":"Disabled","春季产品计划":"Spring product plan","进行中":"In progress","任务完成进度":"Task completion","已完成 9 / 12 项任务":"9 of 12 tasks complete","组件支持深色模式吗？":"Is dark mode supported?","支持，在根元素设置 data-theme=\"dark\"。":"Yes. Set data-theme=\"dark\" on the root element.","需要安装依赖吗？":"Do I need any dependencies?","运行组件只需浏览器，无需构建。":"All you need is a browser. No build step required.","汇总周期":"Summary period","今日 · 6,285 步":"Today · 6,285 steps","日":"Day","本周 · 42,712 步":"This week · 42,712 steps","周":"Week","本月 · 183,924 步":"This month · 183,924 steps","月":"Month","复选框示例":"Checkbox example","产品更新":"Product updates","每周摘要":"Weekly digest","活动提醒":"Event reminders","出发日期":"Departure date","邮箱地址":"Email address","用于接收通知":"Used for notifications","单选框示例":"Radio button example","所有人可见":"Everyone","团队可见":"Team only","仅自己可见":"Only me","服务评分":"Rate the service","1 星":"1 star","2 星":"2 stars","3 星":"3 stars","4 星":"4 stars","5 星":"5 stars","4 / 5 星":"4 / 5 stars","查找城市":"Find a city","输入城市名":"Enter a city name","北京、上海、广州、深圳":"Beijing, Shanghai, Guangzhou, Shenzhen","排序方式":"Sort by","最近更新":"Last updated","创建时间":"Date created","按名称":"Name","音量":"Volume","2 人":"2 people","减少人数":"Remove one person","增加人数":"Add one person","无线局域网":"Wi-Fi","飞行模式":"Airplane mode","个人简介":"Bio","介绍一下自己":"Tell us about yourself","提醒时间":"Reminder time","海岸线上的清晨":"Morning on the coast","阅读约 3 分钟":"3 min read","潮水刚退，细沙上留下一道道水纹。日光越过山脊，远处的渔船开始返航。":"The tide has just gone out, leaving ripples in the fine sand. As the sun clears the ridge, the distant fishing boats turn for home.","沿着海边的步道一直往南，经过白色灯塔，就能看见开满雏菊的小花园。":"Follow the coastal path south past the white lighthouse to a little garden full of daisies.","展开全文":"Read more","项目":"Item","金额 (CNY)":"Amount (CNY)","小计":"Subtotal","优惠":"Discount","合计":"Total","行到水穷处，坐看云起时。":"I walk to where the stream ends, then sit and watch the clouds rise.","王维《终南别业》":"Wang Wei, “My Retreat at Mount Zhongnan”","大标题":"Large title","分区标题":"Section title","正文内容":"Body text","辅助说明":"Caption","壁纸精选":"Featured wallpapers","轮播":"carousel","清晨海岸":"Dawn Coast","金色时刻":"Golden Hour","梦幻岛屿":"Dream Islands","上一张":"Previous slide","下一张":"Next slide","安然":"An Ran","上传了新版本":"uploaded a new version","刚刚":"Just now","已补充深色主题下的按钮样式。":"Added dark mode styles for buttons.","小林":"Lin","添加了评论":"commented","8 分钟前":"8 min ago","确认按钮与底部操作栏已经对齐。":"The confirm button now lines up with the bottom bar.","许宁":"Xu Ning","创建了项目":"created a project","昨天":"Yesterday","项目「春日旅行」已加入团队空间。":"“Spring Trip” was added to the team workspace.","步数":"Steps","步":"steps","心率":"Heart rate","次/分":"bpm","睡眠":"Sleep","小时":"hr","饮水":"Water","毫升":"mL","抽象壁纸":"Abstract wallpapers","海盐":"Sea Salt","暮光":"Twilight","云雾":"Mist","薄荷":"Mint","午夜":"Midnight","琥珀":"Amber","蔷薇":"Rose","冰原":"Ice Field","沙丘":"Dunes","云端":"Clouds","鸢尾":"Iris","水影":"Reflections","再看 4 张":"Show 4 more","选择曲目":"Select a track","夏夜漫步":"Summer Night Walk","落日之前":"Before Sunset","远方的海":"Distant Shores","提醒偏好":"Reminder preferences","通知方式":"Alert style","横幅":"Banners","仅角标":"Badges only","关闭":"Off","提醒频率":"Frequency","每天":"Daily","每周":"Weekly","每月":"Monthly","声音":"Sound","风铃":"Wind chimes","海浪":"Waves","静音":"Silent","文件路径":"File path","文稿":"Documents","旅行":"Travel","京都":"Kyoto","京都 · 6 个文件":"Kyoto · 6 files","设置导航":"Settings navigation","设置":"Settings","通用":"General","语言与地区":"Language & Region","简体中文":"Simplified Chinese","照片分页":"Photo pages","上一页":"Previous page","第 1 页":"Page 1","第 2 页":"Page 2","第 3 页":"Page 3","下一页":"Next page","第 11–20 张，共 26 张":"Photos 11–20 of 26","活动报名":"Event registration","选择参加活动的日期":"Choose the event date","时间":"Date","填写联系人和手机号码":"Enter a contact name and mobile number","信息":"Details","核对报名信息":"Review your registration","确认":"Confirm","照片浏览":"Browse photos","照片图库 · 328 张":"Library · 328 photos","图库":"Library","个人相簿 · 12 本":"My albums · 12","相簿":"Albums","个人收藏 · 36 张":"Favorites · 36 photos","收藏":"Favorites","旅行手记":"Travel journal","文字格式":"Text formatting","加粗":"Bold","斜体":"Italic","下划线":"Underline","删除线":"Strikethrough","没有匹配的项目":"No matching projects","试试移除当前筛选条件。":"Try removing your filters.","清除筛选":"Clear filters","删除草稿":"Delete draft","示例操作，不会更改真实数据。":"This demo won’t change your data.","取消":"Cancel","删除":"Delete","预览模式下的修改只对当前页面生效。":"Changes in preview apply only to this page.","网络连接中断，未能刷新列表。":"Connection lost. Couldn’t refresh the list.","重新加载":"Reload","分享方式":"Share options","请选择分享渠道，演示不会发送。":"Choose how to share. Nothing will be sent.","分享至团队":"Share with team","加载占位":"Loading placeholder","模拟加载":"Simulate loading"},"web":{"项目标签":"Project tags","搜索项目标签":"Search project tags","搜索标签":"Search tags","展开或收起选项":"Show or hide options","项目标签选项":"Project tag options","设计":"Design","前端":"Frontend","后端":"Backend","测试":"Testing","用户研究":"User research","数据分析":"Analytics","搜索命令…":"Search commands…","草稿 01 · 未收藏 · 编辑模式":"Draft 01 · Not a favorite · Editing mode","命令面板":"Command palette","查找命令":"Find a command","输入收藏或模式":"Try “favorite” or “mode”","↑ ↓ 选择，回车执行，Esc 关闭":"↑ ↓ to select, Enter to run, Esc to close","切换收藏":"Toggle favorite","打开阅读模式":"Switch to reading mode","打开编辑模式":"Switch to editing mode","没有符合条件的命令":"No matching commands","关闭":"Close","田野编辑室":"Field Studio","团队成员可见":"Team only","编辑":"Edit","更改仅在当前页面生效":"Changes apply only to this page.","编辑工作区":"Edit workspace","关闭抽屉":"Close drawer","工作区名称":"Workspace name","可见范围":"Visibility","仅自己可见":"Only me","所有人可见":"Everyone","本地演示，刷新页面后恢复原值。":"Local demo. Refresh the page to restore the original settings.","取消":"Cancel","保存更改":"Save changes","海崖上的草坡一直向下延伸，坡上只有一座白墙红顶的小屋":"A lone white cottage with a red roof on a grassy slope above the sea cliffs","田野杂志　/　第 06 期":"Field Magazine / Issue 06","海岸线上的红屋顶":"A Red Roof by the Sea","法罗群岛的雾散了十分钟。等我把相机从包里取出来，远处的山已经只剩一条淡淡的边。":"For ten minutes, the fog lifted over the Faroe Islands. By the time I got my camera out, the mountains were a faint line in the distance.","阅读全文":"Read the story","田野杂志　第 06 期　安然":"Field Magazine · Issue 06 · An Ran","沿着海岸往北走，路上每隔一段就有一道栅栏。推开第三道的时候，雾散了。脚下是一整片向海倾斜的草坡，一间屋子立在坡上，红顶，白墙，朝海的一面只有两扇窗。":"Walking north along the coast, I came to a gate every so often. As I pushed open the third, the fog lifted. Below me, a grassy slope ran down to the sea. A house stood there, white walls under a red roof, just two windows facing the water.","我把相机从包里取出来，远处的山已经只剩一条淡淡的边。风从左边吹来，草贴着地面倒下去，又一片片站起来。屋子离得太远，看不清窗里有没有人。":"By the time I got my camera out, the mountains were a faint line in the distance. The wind came from my left, pressing the grass flat. It rose again in patches. The house was too far away to tell if anyone was at the window.","回去的船上，我把那天拍的照片排成一行。翻到最后一张，山和海都进了雾里，还有一小块红色留在原地。":"On the boat back, I lined up the day’s photographs. In the last frame, the mountains and the sea had vanished into the fog. A small patch of red was still there.","返回导读":"Back to preview","待处理":"To do","海岸线特刊":"Coastline Special","核对灯塔照片的拍摄地点":"Verify the lighthouse photo location","许宁":"Xu Ning","6 月 20 日":"Jun 20","移至上一列":"Move to previous column","移至下一列":"Move to next column","林间植物志":"Woodland Flora","约访标本馆的植物学家":"Book an interview with a botanist at the herbarium","安然":"An Ran","6 月 22 日":"Jun 22","进行中":"In progress","选定封面照片":"Choose the cover photo","6 月 17 日":"Jun 17","山川影集":"Peaks and Rivers","校对雪山组照的印刷色样":"Check color proofs for the snow series","6 月 18 日":"Jun 18","已完成":"Completed","城市建筑年鉴":"Urban Architecture Annual","寄出首批样书":"Mail the first advance copies","林可":"Lin Ke","6 月 12 日":"Jun 12","点击箭头，将任务移至相邻阶段。":"Use the arrows to move tasks between stages.","设计文档.pdf":"Design guide.pdf","更多操作 ⌄":"More actions ⌄","未收藏 · 未归档":"Not a favorite · Not archived","文档操作":"Document actions","收藏":"Favorite","归档":"Archive","无线头戴式降噪耳机":"Wireless over-ear headphones with noise cancellation","查看技术规格":"View tech specs","银色耳机，配有织物头带、包耳软垫和金属调节旋钮":"Silver headphones with a woven headband, cushioned ear cups and a metal dial","Forma One 技术规格":"Forma One tech specs","技术规格 · 示例数据":"Tech specs · Sample data","颜色":"Color","雾银色":"Mist Silver","重量":"Weight","268 克":"268 g","音频模式":"Audio modes","主动降噪、通透模式":"Active noise cancellation, transparency mode","连接方式":"Connectivity","蓝牙 5.3、USB-C":"Bluetooth 5.3, USB-C","开启降噪时":"Noise cancellation on","最长播放 30 小时":"Up to 30 hours of playback","开始日期":"Start date","结束日期":"End date","查询":"Apply","重置":"Reset","模拟数据 · 2025 年 6 月共 6 张工单":"Sample data · 6 tickets in June 2025","收件箱":"Inbox","列表宽度":"List width","调窄列表":"Narrow the list","当前列表宽度":"Current list width","调宽列表":"Widen the list","《海岸线》封面选片":"Choosing the Coastline cover","两张候选照片都打了样，下午一起看看？":"Both cover proofs are ready. Want to take a look this afternoon?","建筑年鉴已寄出":"Architecture annual shipped","首批样书今天发出，明天送到编辑室。":"The first advance copies went out today. They should reach the studio tomorrow.","周五分享会":"Friday photo talk","这周聊聊我们在雪山上拍的那卷胶片。":"This week, let’s talk about the roll of film we shot in the snowy mountains.","邮件列表宽度":"Message list width","拖动或用左右方向键调整列宽":"Drag or use the left and right arrow keys to resize the column","发给田野编辑室":"to Field Studio","我更喜欢清晨那张。潮水刚退，沙滩上只剩两行脚印，天空也刚好留出位置放刊名。另一张的灯塔靠近书脊，装订后可能会被吃掉一部分。":"I prefer the early morning shot. The tide had just gone out, leaving two sets of footprints on the beach and just enough sky for the masthead. In the other shot the lighthouse sits so close to the spine that we might lose part of it in the binding.","样张在靠窗的长桌上，我三点过去。":"The proofs are on the long table by the window. I’ll be there at three.","给每位摄影师都预留了两本。收到后请先帮我核对扉页的署名，没问题的话，周四就可以分批寄给作者了。":"I set aside two copies for each photographer. Could you check the credits on the title page when they arrive? If everything looks right, we can start mailing copies to the contributors on Thursday.","我带了底片和两种相纸的放大样。周五下午四点在暗房见，一起看看用哪种纸更能保留雪地里的细节。":"I’ve brought the negatives and enlargements on two kinds of paper. Let’s meet in the darkroom at 4 pm on Friday to see which paper holds more detail in the snow.","搜索项目或负责人":"Search projects or owners","项目状态":"Project status","全部状态":"All statuses","待启动":"Not started","重置示例":"Reset all","批量完成":"Mark complete","项目列表，可横向滚动":"Project list, scroll horizontally","项目进度，模拟数据":"Project progress, sample data","全选当前页":"Select all on this page","项目名称":"Project name","负责人":"Owner","状态":"Status","进度":"Progress","更新日期":"Updated","选择移动端首页改版":"Select mobile homepage redesign","移动端首页改版":"Mobile homepage redesign","林越":"Lin Yue","移动端首页改版进度":"Mobile homepage redesign progress","选择品牌插画手册":"Select brand illustration guide","品牌插画手册":"Brand illustration guide","宋雨宁":"Song Yuning","品牌插画手册进度":"Brand illustration guide progress","选择无障碍审查":"Select accessibility audit","无障碍审查":"Accessibility audit","陈乔":"Chen Qiao","无障碍审查进度":"Accessibility audit progress","选择组件文档更新":"Select component documentation update","组件文档更新":"Component docs update","组件文档更新进度":"Component documentation update progress","选择夏季活动专题":"Select summer campaign page","夏季活动专题":"Summer campaign page","徐然":"Xu Ran","夏季活动专题进度":"Summer campaign page progress","选择多语言适配":"Select localization project","多语言适配":"Localization","多语言适配进度":"Localization progress","选择账单流程优化":"Select billing improvements","账单流程优化":"Billing improvements","赵青":"Zhao Qing","账单流程优化进度":"Billing improvements progress","选择支付体验调研":"Select checkout research","支付体验调研":"Checkout research","支付体验调研进度":"Checkout research progress","选择图标库整理":"Select icon library cleanup","图标库整理":"Icon library cleanup","图标库整理进度":"Icon library cleanup progress","选择深色模式测试":"Select dark mode testing","深色模式测试":"Dark mode testing","深色模式测试进度":"Dark mode testing progress","未找到匹配的项目。":"No projects match your filters.","清除筛选":"Clear filters","模拟数据 · 共 10 项":"Sample data · 10 items","上一页":"Previous page","下一页":"Next page","照片清单字段":"Photo list fields","待选字段":"Available fields","全选待选字段":"Select all available fields","4 项":"4 items","摄影师":"Photographer","拍摄日期":"Date taken","拍摄地点":"Location","东极岛":"Dongji Island","图像尺寸":"Dimensions","暂无待选字段":"No fields available","添加":"Add","移回":"Remove","已选字段":"Selected fields","全选已选字段":"Select all selected fields","2 项":"2 items","照片名称":"Photo name","退潮.tif":"Low tide.tif","所属项目":"Project","暂无已选字段":"No fields selected","项目文件":"Project files","基础资源":"Assets","矢量图":"Vector graphic","图标集.svg":"Icons.svg","色卡":"Swatches","印刷色卡.ase":"Print swatches.ase","规范文档":"Guidelines","PDF 文档":"PDF document","品牌手册.pdf":"Brand guide.pdf","文档":"Document","排版说明.md":"Typography.md","征稿启事.md":"Call for submissions.md","矢量图 · 24 KB":"Vector graphic · 24 KB","田野编辑室 / 基础资源 / 图标集.svg":"Field Studio / Assets / Icons.svg","将文件拖到这里，或":"Drop files here or ","点击选择":"browse","支持多选 · 本地演示，不上传文件":"Choose multiple files. Nothing leaves your device.","选择本地文件":"Choose local files","已选择的文件":"Selected files","项目导航":"Project navigation","项目范围":"Project scope","全部项目":"All projects","我的项目":"My projects","已收藏":"Favorites","安":"A","图片编辑":"Photo editor","收起侧栏":"Collapse sidebar","项目进展":"Project progress","截稿日":"Due date","收藏山川影集":"Favorite Peaks and Rivers","6 月 24 日":"Jun 24","收藏海岸线特刊":"Favorite Coastline Special","7 月 5 日":"Jul 5","收藏林间植物志":"Favorite Woodland Flora","6 月 8 日":"Jun 8","收藏城市建筑年鉴":"Favorite Urban Architecture Annual","没有匹配的项目。":"No matching projects.","查看全部":"View all","项目总数":"Total"},"charts":{"资产":"Assets","股票":"Stocks","基金":"Funds","现金":"Cash","模拟数据 · 月末资产占比":"Sample data · Month-end allocation","周四 · 86 单":"Thu · 86 orders","周一 · 36 单":"Mon · 36 orders","周一 36 单":"Monday, 36 orders","一":"Mon","周二 · 55 单":"Tue · 55 orders","周二 55 单":"Tuesday, 55 orders","二":"Tue","周三 · 44 单":"Wed · 44 orders","周三 44 单":"Wednesday, 44 orders","三":"Wed","周四 86 单":"Thursday, 86 orders","四":"Thu","周五 · 52 单":"Fri · 52 orders","周五 52 单":"Friday, 52 orders","五":"Fri","周六 · 73 单":"Sat · 73 orders","周六 73 单":"Saturday, 73 orders","六":"Sat","周日 · 59 单":"Sun · 59 orders","周日 59 单":"Sunday, 59 orders","日":"Sun","模拟数据 · 本周订单量（单）":"Sample data · Orders this week","两地的地表覆盖构成":"Land cover by region","两地独立计数 · 单位为观测点":"Survey points counted separately by region","林地":"Forest","草地":"Grass","水面":"Water","区域 A":"Region A","区域 B":"Region B","两地的地表覆盖构成 · 模拟数据":"Land cover by region · Sample data","材料的抗拉强度":"Tensile strength","均值 ± 1 个样本标准差 · 每组 n = 5":"Mean ± 1 sample SD · n = 5 per group","材料":"Material","强度 (MPa)":"Strength (MPa)","材料的抗拉强度 · 模拟数据":"Tensile strength by material · Sample data","不同温度下的输出功率":"Power vs. temperature","同一温度下比较两种材料":"Two materials tested at each temperature","温度 (°C)":"Temp. (°C)","功率 (W)":"Power (W)","材料 A":"Mat. A","材料 B":"Mat. B","不同温度下的输出功率 · 模拟数据":"Power output by temperature · Sample data","每日练习时长":"Daily practice time","1 日 10 分钟":"June 1, 10 minutes","2 日 25 分钟":"June 2, 25 minutes","3 日 30 分钟":"June 3, 30 minutes","4 日 20 分钟":"June 4, 20 minutes","5 日 5 分钟":"June 5, 5 minutes","6 日 36 分钟":"June 6, 36 minutes","7 日 48 分钟":"June 7, 48 minutes","8 日 38 分钟":"June 8, 38 minutes","9 日 24 分钟":"June 9, 24 minutes","10 日 43 分钟":"June 10, 43 minutes","11 日 15 分钟":"June 11, 15 minutes","12 日 10 分钟":"June 12, 10 minutes","13 日 32 分钟":"June 13, 32 minutes","14 日 41 分钟":"June 14, 41 minutes","模拟数据 · 6 月 1–14 日 · 分钟":"Sample data · June 1–14 · Minutes","颗粒直径的频数分布":"Particle diameter","组距 5 μm · 末组含右端点":"5 μm bins · Last bin includes its upper limit","直径 (μm)":"Diameter (μm)","频数 (个)":"Count","颗粒直径的频数分布 · 模拟数据":"Particle diameter distribution · Sample data","五次测量的平均位移":"Mean displacement","阴影为实测范围 · 每个时间点 n = 5":"Shaded range · n = 5 at each time point","时间 (s)":"Time (s)","位移 (mm)":"Displ. (mm)","五次测量的平均位移 · 模拟数据":"Mean displacement over five trials · Sample data","冷却过程的温度变化":"Cooling curve","横轴使用实际时间间隔":"The x-axis shows actual time intervals","时间 (min)":"Time (min)","温度":"Temp.","冷却过程的温度变化 · 模拟数据":"Temperature during cooling · Sample data","三种涂层的透光率":"Coating transmittance","相同光照条件下每 10 小时测量一次":"Every 10 hours under the same lighting","时间 (h)":"Time (h)","透光率 (%)":"Transmittance %","涂层 A":"Coat A","涂层 B":"Coat B","涂层 C":"Coat C","三种涂层的透光率 · 模拟数据":"Light transmittance of three coatings · Sample data","四个地区的出行方式":"Travel modes by region","按各地受访者人数归一化 · 原始单位为人":"Share of respondents · Counts by region","地区":"Region","占比 (%)":"Share (%)","东部":"East","南部":"South","西部":"West","北部":"North","步行":"On foot","公交":"Transit","其他":"Other","四个地区的出行方式 · 模拟数据":"Travel modes in four regions · Sample data","观测样本的来源构成":"Samples by source","扇区按样本数量占比绘制":"Slices show the share of samples by site","站点 A":"Site A","站点 B":"Site B","站点 C":"Site C","站点 D":"Site D","数量 (份)":"Samples","观测样本的来源构成 · 模拟数据":"Samples by source · Sample data","训练进度 75%":"Training progress, 75%","本周训练 · 已完成 3 / 4 次":"This week · 3 / 4 workouts complete","自然搜索":"Organic search","95 人":"95 visitors","直接访问":"Direct","62 人":"62 visitors","邮件推荐":"Email","32 人":"32 visitors","模拟数据 · 昨日访客来源（0–100 人）":"Sample data · Yesterday’s traffic sources (0–100 visitors)","输入电压与输出电流":"Current vs. voltage","每个点代表一次测量":"Each point represents one measurement","电压 (V)":"Voltage (V)","电流 (mA)":"Current (mA)","电流":"Current","输入电压与输出电流 · 模拟数据":"Output current vs. input voltage · Sample data","算法各阶段的耗时":"Runtime by stage","每个柱高为三个阶段耗时的合计":"Each bar shows the total for all three stages","方案":"Method","耗时 (ms)":"Time (ms)","读取":"Read","计算":"Calc.","写入":"Write","算法各阶段的耗时 · 模拟数据":"Algorithm runtime by stage · Sample data","分时功率设定值":"Power setpoints","设定值持续到下次切换":"Each setting holds until the next change","功率":"Power","分时功率设定值 · 模拟数据":"Power setpoints over time · Sample data","本周每日访问量":"Daily visits","周日较周一 +150%":"Sun vs. Mon +150%","模拟数据 · 周一至周日（次）":"Sample data · Visits this week, Mon–Sun","总资产 (CNY)":"Total assets (CNY)","隐藏金额":"Hide amounts","较昨日 −238.60":"−238.60 since yesterday","模拟数据 · 北京时间 15:00":"Sample data · 15:00 Beijing time","云海科技 · 1 分钟":"Yunhai Tech · 1 min","模拟数据 · CNY":"Sample data · CNY","选择分钟，查看开高低收":"Choose a minute to see opening, high, low and closing prices","北京时间":"Beijing time","09:44　开 112　高 119　低 111　收 117":"09:44　O 112　H 119　L 111　C 117","云杉科技":"Spruce Tech","今日震荡上涨，从 125 元收至 128 元":"The stock fluctuated today, rising from CNY 125 to close at CNY 128","较昨收 125.00 · 今日 09:30–15:00 北京时间":"Prev. close 125.00 · Today 09:30–15:00 Beijing time","云海科技 · 三档":"Yunhai Tech · Depth","买卖三档，每股价格单位人民币元":"Top three bids and asks, priced in CNY per share","股数":"Shares","买价":"Bid","卖价":"Ask","期限":"Period","组合":"Portfolio","基准":"Benchmark","近 1 月":"1 month","近 3 月":"3 months","持平":"Flat","近 1 年":"1 year","模拟数据 · 截至 6 月末 · 基准为宽基指数":"Sample data · End of June · Broad market benchmark","模拟数据 · 15:00 北京时间":"Sample data · 15:00 Beijing time","标的":"Holding","市值 (CNY)":"Value (CNY)","较昨收":"Day change","云海科技":"Yunhai Tech","远山能源":"Peak Energy","溪流制造":"Brook Mfg."},"shell":{"AI UI Guidelines · 组件库":"AI UI Guidelines · Components","文档":"Documentation","组件库":"Components","Web 组件":"Web","科研绘图":"Research","设计规范":"Design","AI 接入":"AI guide","切换到深色主题":"Switch to dark mode","切换到浅色主题":"Switch to light mode","GitHub 仓库":"GitHub repository","下载组件库 ZIP":"Download the component library as a ZIP file","下载":"Download","复制 AI 提示词":"Copy AI prompt","搜索组件":"Search components","搜索图表":"Search charts","按类别筛选":"Filter by category","按使用场景筛选":"Filter by use case","切换金融涨跌色":"Swap gain and loss colors","涨跌配色 · 红涨绿跌 ⇄":"Red gains, green losses ⇄","涨跌配色 · 绿涨红跌 ⇄":"Green gains, red losses ⇄","未找到相关组件。":"No matching components. ","清除筛选":"Clear filters","开启 JavaScript 可使用筛选、复制和其他交互。":"Enable JavaScript to switch languages, filter components and copy examples.","全部":"All","基础":"Basics","表单":"Forms","排版":"Type","图表":"Charts","金融":"Finance","布局":"Layout","导航":"Navigation","反馈":"Feedback","官网展示":"Showcase","工作区":"Workspace","数据管理":"Data","表单与操作":"Forms","产品与目录":"Product pages","用简短的页名、轻量导航和清晰的产品图组织页面。首屏保留一个最重要的操作。":"Use a short title, simple navigation and clear product photography. Give one primary action prominence above the fold.","专题与图文":"Editorial layouts","一栏放标题和导语，另一栏展示题图。容器收窄后按阅读顺序排列，文字可缩放。":"Pair the headline and introduction with a lead image. Stack them in reading order on narrow screens and let readers enlarge the text.","信息可读":"Readable data","金额标明币种与精度。使用正负号表达涨跌，图表同时提供数值或文字摘要。":"Show the currency and use consistent decimal places. Mark changes with plus or minus signs and include values or a text summary with each chart.","桌面与分栏":"Sidebars and split views","侧栏可收起，缩小窗口时保留选中对象。拖放、右键和悬停均提供可点击的替代入口。":"Let people collapse sidebars and keep their selection when resizing. Provide clickable alternatives to dragging, right-clicking and hovering.","表格与批量操作":"Tables and bulk actions","先筛选，再排序，最后分页。明确选择范围，批量执行前显示数量，空结果保留搜索条件。":"Filter, sort and then paginate. Explain what a selection includes and show its size before applying a bulk action. Keep filters visible when there are no results.","科研图表":"Scientific charts","图例对应系列，轴标题包含单位。解释误差定义并给出原始数值，导出后保留标题与标注。":"Match legends to data series and give units on each axis. Define error bars and provide the underlying values. Keep titles and annotations in exports.","Apple 图表指南 ↗":"Apple chart guidelines ↗","阅读完整视觉规范 ↗":"Full design guidelines (Chinese) ↗","点击下方任一变量，复制 CSS 用法。":"Select a token to copy its CSS variable.","颜色":"Colors","字号":"Type sizes","间距":"Spacing","圆角":"Corner radii","1. 获取规范与组件":"1. Get the guidelines and components","复制安装命令":"Copy install command","下载 ui.json":"Download ui.json","查看 llms.txt":"View llms.txt","2. 复制提示词并补充任务":"2. Copy the prompt and add your task","3. 核对交付结果":"3. Check the result","按 ID 搜索组件，对照相同主题和状态检查布局、间距、字号、颜色及操作反馈。涉及金额和图表时，再核对单位、精度、时间区间与无数据状态。":"Find each component by ID. Compare layout, spacing, type, colors and interaction feedback in the same theme and state. For financial data and charts, also verify units, precision, time ranges and empty states.","返回顶部 ↑":"Back to top ↑","示例代码":"Example code","先引入 tokens.css 与 components.css，交互示例另需 behaviors.js。":"Load tokens.css and components.css in order. For interactive examples, set the document language to en and load behaviors.js after the markup.","复制代码":"Copy code","关闭":"Close","桌面客户端":"Desktop apps","小程序":"Mini programs","用 SwiftUI Toggle 或 UIKit UISwitch。使用动态字体，触控区域至少 44 × 44 pt。":"Use SwiftUI Toggle or UIKit UISwitch. Support Dynamic Type and a touch target of at least 44 × 44 pt.","用 Compose Switch。布局用 dp，文字用 sp，触控区域至少 48 × 48 dp。":"Use a Compose Switch. Size layouts in dp, text in sp and touch targets at 48 × 48 dp or larger.","用带标签的原生复选框和 switch 语义。用空格键切换，检查缩放、触控和键盘焦点。":"Use a labeled checkbox with the switch role. Test Space to toggle, visible focus, touch and browser zoom.","用框架的 Switch 绑定同一状态。保留系统字号缩放，分别检查 iOS 和 Android 的读屏反馈。":"Bind a Switch to the same state in either framework. Respect font scaling and check screen reader feedback on iOS and Android.","使用平台的开关或复选框。保留键盘焦点、快捷操作和系统高对比度外观。":"Use a platform switch or checkbox. Support visible focus, keyboard commands and system high contrast settings.","用宿主的 switch 组件和状态变更事件。真机检查触控热区、安全区和读屏名称。":"Use the host’s switch component and change event. Verify touch targets, safe areas and accessible names on a real device.","开关在不同平台的用法":"Switches across platforms","选择目标平台":"Choose a target platform","更改设置后立即生效。读屏软件应读出设置名称和当前状态。":"Apply changes immediately. Screen readers should announce the setting’s name and current state.","下载设计变量 tokens.json ↓":"Download design tokens (tokens.json) ↓","先确定目标平台。下载 ui.json 获取完整规范与浏览器示例，或从 GitHub 安装后读取 ai-ui-guidelines/ui.json。":"Choose a target platform. Download ui.json for the guidelines and browser examples, or install from GitHub and read ai-ui-guidelines/ui.json.","原生和跨端项目可直接读取组件清单和 tokens.json，将颜色、字体和间距映射到平台主题。可运行示例使用 HTML、CSS 和 JavaScript。":"For native and cross-platform projects, use the registry and tokens.json to map colors, typography and spacing to the platform theme. Runnable examples use HTML, CSS and JavaScript.","从 https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/llms.txt 获取 AGENTS.md、DESIGN.md、组件清单和 tokens.json。如果已提供 ui.json，先读 guidelines、tokens 和 components。明确目标平台，沿用现有技术栈与接口。根据使用说明和状态选择组件，保持信息层级、视觉变量、交互结果和无障碍语义一致。浏览器项目可复用 HTML、CSS 和 JavaScript。原生和跨端项目使用平台控件与主题，适配系统字体、输入方式和返回操作。用实际业务数据替换示例，检查不同窗口、深浅主题、文字放大和关键状态。列出使用的组件、适配方式和未验证项。我的需求是":"Read AGENTS.md, DESIGN.md, the component registry and tokens.json linked from https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/llms.txt. If I provided ui.json, start with guidelines, tokens and components. Identify the target platform and keep the existing stack and interfaces. Select components by usage and state. Preserve visual hierarchy, design tokens, interaction outcomes and accessibility semantics. Reuse the HTML, CSS and JavaScript for browser projects. In native and cross-platform apps, use platform controls and themes, respecting font scaling, input methods and back navigation. Replace demo data. Test window sizes, both themes, larger text and essential UI states. List components, platform adaptations and any unverified behavior. My task is","下载 tokens.json":"Download tokens.json"},"metadata":{"button":{"usage":"Highlight a single primary action in each group. Click a button to see its feedback.","states":["Default","Pressed","Disabled"]},"market":{"usage":"Show simulated intraday prices relative to the previous close. Switching color conventions preserves the direction of each change.","states":["Red gains, green losses","Green gains, red losses"]},"switch":{"usage":"Use for settings that take effect immediately. Click anywhere on the row or press Space to toggle.","states":["On","Off"]},"type":{"usage":"Use a clear semantic hierarchy for page titles, section headings, body text and captions.","states":["Default"]},"allocation":{"usage":"Use slices that add up to the whole. Show each percentage in the legend.","states":["Default"]},"segment":{"usage":"Switch between mutually exclusive views at the same level.","states":["Selected","Unselected"]},"candlestick":{"usage":"Drag across the chart or use the arrow keys to select a minute and inspect its open, high, low and close prices.","states":["Default","Minute selected","Keyboard focus"]},"bars":{"usage":"Start the axis at zero. Click or focus a bar to see the value for that day.","states":["Selected","Focused"]},"positions":{"usage":"Show each holding’s market value and percentage change from the previous close. Click the change column header to reverse the sort order.","states":["Default","Ascending","Descending","Unchanged"]},"web-product":{"usage":"Feature one product with a clear image, a name, a category and one primary action. Press Esc or the close button to leave the specifications. Replace the sample image, alt text, model and specifications with your own.","states":["Side by side","Stacked on narrow screens","Specifications open","Closed"]},"web-editorial":{"usage":"Feature a lead story on a magazine or publication homepage. Place the image and headline in separate columns that stack on narrow screens. Open short pieces in place and link to a dedicated page for longer articles.","states":["Side by side","Stacked on narrow screens","Full article","Back to preview"]},"web-workspace":{"usage":"Choose a project group in the sidebar and search by project name or owner. The totals below the list update with the results. Click a star to add or remove a favorite.","states":["All projects","Sidebar collapsed","My projects","Favorites","Search results","No results"]},"web-split":{"usage":"Select an email to read it. Resize the list with the width buttons, drag the divider or focus it and use the left and right arrows, Home or End. The panes stack on narrow screens.","states":["Selected","Dragging","Keyboard resize","Stacked on narrow screens"]},"web-kanban":{"usage":"Group tasks by stage. Use the arrow buttons to move a task to an adjacent stage. Counts update and focus follows the task. Stages stack on narrow screens.","states":["To do","In progress","Completed","Empty column","Move confirmed"]},"web-table":{"usage":"Search by project or owner, filter by status and sort by progress or last update. Select rows across pages to mark them complete together. Changing filters clears the selection. Reset restores all sample records.","states":["Default","Filtered","Ascending","Descending","Partially selected","Current page selected","Selection across pages","Batch completed","No results","Page changed"]},"web-tree":{"usage":"Browse project files with the up and down arrows. Press Right to expand a folder or enter it, and Left to collapse it or return to its parent. The details pane shows the selected item’s path, type and size.","states":["Expanded","Collapsed","File selected","Folder selected","Keyboard focus"]},"web-transfer":{"usage":"Choose which fields to show in a photo list. The right pane includes sample values. Select one, several or all fields on either side and move them in either direction. Both counts update after a move.","states":["Available","Selected","Partially checked","All checked","Moving fields","Empty list"]},"web-upload":{"usage":"Drag files here or click to choose them. Remove files individually. The demo lists file names and sizes locally without reading or uploading file contents.","states":["Default","Dragging over target","Files selected","File removed","No usable files"]},"web-drawer":{"usage":"Click Edit to open the drawer on the right. Changes last only until the page reloads. Cancel or press Esc to discard edits.","states":["Default","Open","Validation error","Saved","Canceled"]},"web-combobox":{"usage":"Type to search. Use the up and down arrows to navigate, Enter to toggle a choice and Esc to close the list. Click a tag to remove it, or press Backspace in an empty field to remove the last tag.","states":["Default","Expanded","Searching","Multiple selections","Tag removed","No results"]},"web-range":{"usage":"Select a start and end date to count calendar days and matching tickets. The end date must be on or after the start date.","states":["Default","Filtered","Error","No matches","Reset"]},"web-command":{"usage":"Open the palette and type to search for a command. Use the arrow keys to navigate, Enter to run it and Esc to close the palette.","states":["Closed","Searching","No matches","Command executed"]},"web-menu":{"usage":"Click the menu button or right-click the file. Navigate with the up and down arrows, Home or End. Press Esc to close the menu.","states":["Collapsed","Expanded","Added to favorites","Archived"]},"grouped-bar":{"usage":"Compare measurements from different methods under the same conditions.","states":["Default","Data table","SVG export"]},"multi-line":{"usage":"Compare several series on a shared timeline. Distinguish them with line styles and marker shapes.","states":["Default","Data table","SVG export"]},"pie":{"usage":"Use mutually exclusive categories to show parts of a whole. State the total and identify the denominator for each percentage.","states":["Default","Data table","SVG export"]},"error-bar":{"usage":"Bar height shows the arithmetic mean. Error bars extend one sample standard deviation above and below the mean.","states":["Default","Data table","SVG export"]},"interval-line":{"usage":"The solid line shows the mean. The shaded band spans the minimum and maximum at each time point.","states":["Default","Data table","SVG export"]},"compare-pie":{"usage":"Compare category shares across two groups. Normalize each group separately and show its sample size.","states":["Default","Data table","SVG export"]},"stacked-bar":{"usage":"Use the same unit for every segment to compare individual contributions and totals.","states":["Default","Data table","SVG export"]},"percent-bar":{"usage":"Divide each segment by its column total to compare category shares within groups.","states":["Default","Data table","SVG export"]},"histogram":{"usage":"Group continuous measurements into equal-width bins. Include the lower bound of each bin and the upper bound of the final bin only.","states":["Default","Data table","SVG export"]},"line":{"usage":"Space points according to their x-values. Leave gaps at missing observations and break the line there.","states":["Default","Data table","SVG export"]},"step-line":{"usage":"For discrete changes, hold each observed value until the next reading.","states":["Default","Data table","SVG export"]},"scatter":{"usage":"Plot paired observations to show their distribution. Correlation alone does not establish causation.","states":["Default","Data table","SVG export"]},"masonry":{"usage":"Let the container width determine the number of columns. Keep the original order when adding wallpapers of different heights.","states":["Responsive columns","Show more","Collapsed"]},"badge":{"usage":"Pair a text label with color to indicate status.","states":["In review","Success","Failure"]},"avatars":{"usage":"Show key members first. Use a plus sign and a count for the remaining members.","states":["Default","Overflow"]},"card":{"usage":"Group content that makes sense on its own in a single card.","states":["Default"]},"disclosure":{"usage":"Reveal additional details on demand without losing the reader’s place.","states":["Expanded","Collapsed"]},"input":{"usage":"Associate a visible label with the input. Enter a value and leave the field to check its format.","states":["Default","Focused","Error","Success"]},"slider":{"usage":"Adjust a continuous value and show the current reading with its unit.","states":["Default","Dragging","Keyboard control"]},"checkbox":{"usage":"Let users select multiple options independently.","states":["Checked","Unchecked"]},"radio":{"usage":"Allow a single selection per group.","states":["Selected","Unselected"]},"select":{"usage":"Use the system’s native selection menu.","states":["Default","Expanded","Selected"]},"textarea":{"usage":"Show a live character count when a length limit applies.","states":["Empty","Typing","Limit reached"]},"stepper":{"usage":"Adjust the number of people in whole steps from 1 to 10. Disable the corresponding button at each limit.","states":["Default","Minimum","Maximum"]},"date":{"usage":"Use the browser’s native date picker and local date format.","states":["Default","Date selected"]},"time":{"usage":"Use the browser’s native time picker and local time format.","states":["Default","Time selected"]},"search":{"usage":"Filter results as the user types. Clear the query to restore the full list.","states":["Default","Results","No results"]},"rating":{"usage":"Click or use the keyboard to give a rating from 1 to 5 stars.","states":["Default","Rated"]},"numeric":{"usage":"Right-align tabular figures. Keep the currency, precision and number of decimal places consistent.","states":["Default"]},"quote":{"usage":"Use a border and indentation to distinguish the quotation from its attribution.","states":["Default"]},"article":{"usage":"Let the headline wrap. Use comfortable line spacing for the language of the article, especially for Chinese text.","states":["Default"]},"ellipsis":{"usage":"Let readers expand truncated text to read it in full.","states":["Collapsed","Expanded"]},"code":{"usage":"Preserve indentation and allow long strings to wrap.","states":["Default"]},"progress":{"usage":"Show a readable percentage alongside the completed count and the total.","states":["Default"]},"rank":{"usage":"Use horizontal bars for long labels and a common scale for comparisons.","states":["Default"]},"heatmap":{"usage":"Show activity over 14 consecutive days. Include the count in each cell.","states":["Default"]},"trend":{"usage":"Pair a compact trend chart with its starting and ending values and key figures.","states":["Default"]},"balance":{"usage":"Toggle the visibility of monetary amounts. Masking only hides the values on screen.","states":["Visible","Hidden"]},"performance":{"usage":"Use labels, signs and color to distinguish cumulative returns across time periods.","states":["Gain","Loss","Unchanged"]},"modal":{"usage":"Use a native modal to manage focus. Support both Esc and Cancel.","states":["Closed","Open","Canceled","Confirmed"]},"sheet":{"usage":"Use a native modal to manage focus. Support both Esc and Cancel.","states":["Closed","Open","Canceled","Confirmed"]},"notice":{"usage":"Explain the scope or consequences of the current action.","states":["Default"]},"empty":{"usage":"Explain why the view is empty and offer a way to recover.","states":["No results","Restored"]},"skeleton":{"usage":"Reserve space for content while it loads, then replace the placeholders with the content.","states":["Loading","Loaded"]},"retry":{"usage":"Simulate recovery from a failed request and prevent duplicate requests while waiting.","states":["Failed","Loading","Success"]},"orderbook":{"usage":"Show the top three bid and ask prices and order sizes side by side. Scale each bar to the largest share count across all six levels.","states":["Default"]},"feed":{"usage":"List updates from newest to oldest. Expand an individual post to see its details.","states":["Collapsed","Expanded"]},"grid":{"usage":"Place comparable items in two columns for side-by-side comparison.","states":["Default","Wrapped on narrow screens"]},"playlist":{"usage":"Align thumbnails, titles and durations in columns. Click a track to select it.","states":["Unselected","Selected"]},"settings":{"usage":"Group related preferences and edit them in place with native controls.","states":["Default","Selecting","Changed"]},"carousel":{"usage":"Use the previous and next buttons to browse manually. Keep the current position visible.","states":["First slide","Changing slides","Wraparound"]},"tabbar":{"usage":"Switch between views at the same level. Keep icons and text visible and mark the active view with aria-current.","states":["Current view","Unselected"]},"breadcrumb":{"usage":"Show the path to the current folder. Select an ancestor to go back or use the folder button below to return to a child folder.","states":["Root folder","Parent folder","Current folder"]},"pagination":{"usage":"Offer direct page links for short page lists. Disable Previous on the first page and Next on the last.","states":["First page","Middle page","Last page"]},"toolbar":{"usage":"Group related editing actions. Use the left and right arrows to move focus and Space to toggle formatting. Multiple formats can be active at once.","states":["Off","On","Combined formatting"]},"steps":{"usage":"Divide a known workflow into ordered stages. Select a stage to see its task. In a live workflow, validate input before allowing users to advance.","states":["Completed","Current step","Not started"]},"navbar":{"usage":"Open details one level at a time. Label the back button with the parent view’s name. Move focus to an available action in the new view in both directions.","states":["Parent view","Details","Back"]}}}</script>
 </head>
 <body>
   <svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1425,6 +1473,9 @@ footer { padding-block: 24px; font-size: var(--ui-text-sm); border-top: 1px soli
         <a href="#rules">AI 接入</a>
       </nav>
       <div class="tools">
+        <button type="button" id="language" class="icon-btn" lang="en" aria-label="Switch to English">
+          <span>English</span><span aria-hidden="true">EN</span>
+        </button>
         <button type="button" id="theme" class="icon-btn" aria-label="切换到深色主题" title="切换到深色主题">
           <svg class="icon" aria-hidden="true"><use href="#moon"/></svg>
         </button>
@@ -2546,6 +2597,20 @@ footer { padding-block: 24px; font-size: var(--ui-text-sm); border-top: 1px soli
       </div>
     </section>
     <section class="wrap panel" id="tokens" aria-label="设计规范" hidden>
+      <div class="platforms">
+        <div>
+          <h2>开关在不同平台的用法</h2>
+          <select id="platform" aria-label="选择目标平台"><option value="0">iOS / iPadOS</option><option value="1">Android</option><option value="2">Web / WebView</option><option value="3">Flutter / React Native</option><option value="4">桌面客户端</option><option value="5">小程序</option></select>
+        </div>
+        <p>更改设置后立即生效。读屏软件应读出设置名称和当前状态。</p>
+        <p data-adapter>用 SwiftUI Toggle 或 UIKit UISwitch。使用动态字体，触控区域至少 44 × 44 pt。</p>
+        <p data-adapter hidden>用 Compose Switch。布局用 dp，文字用 sp，触控区域至少 48 × 48 dp。</p>
+        <p data-adapter hidden>用带标签的原生复选框和 switch 语义。用空格键切换，检查缩放、触控和键盘焦点。</p>
+        <p data-adapter hidden>用框架的 Switch 绑定同一状态。保留系统字号缩放，分别检查 iOS 和 Android 的读屏反馈。</p>
+        <p data-adapter hidden>使用平台的开关或复选框。保留键盘焦点、快捷操作和系统高对比度外观。</p>
+        <p data-adapter hidden>用宿主的 switch 组件和状态变更事件。真机检查触控热区、安全区和读屏名称。</p>
+        <a href="https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/tokens.json" download>下载设计变量 tokens.json ↓</a>
+      </div>
       <div class="guidelines">
         <div><h2>产品与目录</h2><p>用简短的页名、轻量导航和清晰的产品图组织页面。首屏保留一个最重要的操作。</p><a href="https://www.apple.com.cn/mac/">Apple Mac ↗</a></div>
         <div><h2>专题与图文</h2><p>一栏放标题和导语，另一栏展示题图。容器收窄后按阅读顺序排列，文字可缩放。</p><a href="https://design.google/">Google Design ↗</a></div>
@@ -2562,22 +2627,23 @@ footer { padding-block: 24px; font-size: var(--ui-text-sm); border-top: 1px soli
     <section class="wrap panel" id="guide" aria-label="AI 接入" hidden>
       <div class="ui-stack">
         <h2>1. 获取规范与组件</h2>
-        <p>也可以通过 npm 从 GitHub 安装。安装后在项目中读取 ai-ui-guidelines/ui.json。</p>
+        <p>先确定目标平台。下载 ui.json 获取完整规范与浏览器示例，或从 GitHub 安装后读取 ai-ui-guidelines/ui.json。</p>
         <pre class="ui-code" id="install-command">npm install https://codeload.github.com/qascw159/ai-ui-guidelines/tar.gz/main --ignore-scripts</pre>
         <div><button type="button" class="ui-button ui-button--secondary" id="install">复制安装命令</button></div>
-        <p>把 JSON 文件交给 AI，或解压组件库并让编程助手读取 AGENTS.md 与 DESIGN.md。文件包含示例行为，接入时替换为你的实际数据和业务逻辑。</p>
+        <p>原生和跨端项目可直接读取组件清单和 tokens.json，将颜色、字体和间距映射到平台主题。可运行示例使用 HTML、CSS 和 JavaScript。</p>
         <div class="ui-row">
           <a class="ui-button" href="https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/ui.json" download>下载 ui.json</a>
+          <a class="ui-button ui-button--secondary" href="https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/tokens.json" download>下载 tokens.json</a>
           <a class="ui-button ui-button--secondary" href="https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/llms.txt">查看 llms.txt</a>
         </div>
         <h2>2. 复制提示词并补充任务</h2>
-        <blockquote id="prompt-text" class="ui-notice">请读取 https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/llms.txt 指向的 AGENTS.md、DESIGN.md 和 ui.json。若已提供 ui.json，直接读取其中的 guidelines 和同版代码即可。按场景选择组件。官网优先 web-product 或 web-editorial，工作区优先 web-workspace 或 web-table。先排标题、主要内容和操作，去掉无关渐变横幅、口号、虚构指标卡和多层边框。直接复用 components 中的 HTML 和 styles 中的 CSS，依次加载 tokens.css、components.css，在 DOM 就绪后接入 javascript 或等价框架事件。保留语义、视觉变量和可访问性，替换演示数据。检查深浅主题、键盘操作与 360、768、1440 px 布局，列出使用的组件和未验证项。我的页面需求是：</blockquote>
+        <blockquote id="prompt-text" class="ui-notice">从 https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/llms.txt 获取 AGENTS.md、DESIGN.md、组件清单和 tokens.json。如果已提供 ui.json，先读 guidelines、tokens 和 components。明确目标平台，沿用现有技术栈与接口。根据使用说明和状态选择组件，保持信息层级、视觉变量、交互结果和无障碍语义一致。浏览器项目可复用 HTML、CSS 和 JavaScript。原生和跨端项目使用平台控件与主题，适配系统字体、输入方式和返回操作。用实际业务数据替换示例，检查不同窗口、深浅主题、文字放大和关键状态。列出使用的组件、适配方式和未验证项。我的需求是</blockquote>
         <h2>3. 核对交付结果</h2>
         <p>按 ID 搜索组件，对照相同主题和状态检查布局、间距、字号、颜色及操作反馈。涉及金额和图表时，再核对单位、精度、时间区间与无数据状态。</p>
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>AI UI Guidelines · 1.3.0</span><a href="#top">返回顶部 ↑</a></footer>
+  <footer class="wrap"><span>AI UI Guidelines · 1.4.0</span><a href="#top">返回顶部 ↑</a></footer>
   <div role="status" id="toast"></div>
   <dialog aria-labelledby="dialog-title" class="ui-dialog" id="source-dialog">
     <div class="ui-stack">
@@ -2593,6 +2659,114 @@ footer { padding-block: 24px; font-size: var(--ui-text-sm); border-top: 1px soli
     </div>
   </dialog>
 <script>
+// The catalog owns translations. Standalone components only need the page's lang attribute.
+window.catalogLocale = (() => {
+  const en = JSON.parse(document.getElementById("english").textContent);
+  const english = () => document.documentElement.lang === "en";
+  const text = (zh, translation = en.shell[zh]) => english() ? translation ?? zh : zh;
+  const domain = category => category === "Web" ? "web" :
+    ["图表", "金融"].includes(category) ? "charts" : "common";
+  const attributeNames = [
+    "alt", "title", "aria-label", "aria-roledescription", "placeholder", "value",
+    "data-series", "data-state", "data-count-label", "data-summary", "data-total", "data-kind", "data-money"
+  ];
+
+  function translate(value, dictionary, name) {
+    if (name === "data-series") {
+      // Only translate string values. Leave series IDs, keys and numeric observations intact.
+      const series = JSON.parse(value, (key, item) =>
+        typeof item === "string" ? dictionary.get(item) ?? item : item);
+      return JSON.stringify(series);
+    }
+    const key = value.trim();
+    return dictionary.has(key) ? value.replace(key, () => dictionary.get(key)) : value;
+  }
+
+  const dictionaries = {};
+  for (const scope of ["shell", "common", "web", "charts"]) {
+    const pairs = Object.entries(en[scope]);
+    dictionaries[scope] = { en: new Map(pairs), zh: new Map(pairs.map(([zh, us]) => [us.trim(), zh])) };
+  }
+
+  // Bind only authored text and attributes, never form values, uploaded names or user edits.
+  // Weak keys let reset examples and removed rows be collected.
+  const bindings = new WeakMap();
+  function walk(root, visit) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        return ["SCRIPT", "STYLE", "NOSCRIPT"].includes(node.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    for (let node = root; node; node = walker.nextNode()) visit(node);
+  }
+
+  function bind(root, scope, sourceEnglish = false) {
+    const dictionary = dictionaries[scope][sourceEnglish ? "zh" : "en"];
+    walk(root, node => {
+      if (bindings.has(node)) return;
+      const add = (value, name) => {
+        const other = translate(value, dictionary, name);
+        if (other === value) return;
+        if (!bindings.has(node)) bindings.set(node, []);
+        bindings.get(node).push({ name, zh: sourceEnglish ? other : value, en: sourceEnglish ? value : other });
+      };
+      if (node.nodeType === Node.TEXT_NODE) add(node.data);
+      else if (node.hasAttributes?.()) {
+        for (const name of attributeNames) if (node.hasAttribute(name)) add(node.getAttribute(name), name);
+      }
+    });
+  }
+
+  function apply(root, useEnglish) {
+    walk(root, node => {
+      for (const {name, zh, en} of bindings.get(node) || []) {
+        const current = name ? node.getAttribute(name) : node.data;
+        if (current !== (useEnglish ? zh : en)) continue;
+        const value = useEnglish ? en : zh;
+        if (name) node.setAttribute(name, value);
+        else node.data = value;
+      }
+    });
+  }
+
+  // Capture both pristine snippets before behavior scripts attach dynamic content.
+  function prepareSample(sample, category) {
+    const zh = sample.innerHTML.trim();
+    bind(sample, domain(category));
+    apply(sample, true);
+    const translated = sample.innerHTML.trim();
+    if (!english()) apply(sample, false);
+    return () => text(zh, translated);
+  }
+
+  function localize(element, scope = "web") {
+    // A reset may clone a row captured in either language.
+    bind(element, scope, !/[\u4e00-\u9fff]/.test(element.textContent));
+    apply(element, english());
+  }
+
+  function changeLanguage(lang) {
+    document.documentElement.lang = lang;
+    apply(document.body, english());
+    if (["http:", "https:"].includes(location.protocol)) {
+      const url = new URL(location.href);
+      url.searchParams.set("lang", lang);
+      history.replaceState(history.state, "", url);
+    }
+    document.dispatchEvent(new Event("ui:language"));
+  }
+
+  const requested = new URLSearchParams(location.search).get("lang");
+  if (["en", "zh-CN"].includes(requested)) document.documentElement.lang = requested;
+  for (const section of document.querySelectorAll(".masthead, .intro, .catalog-bar, #empty, #tokens, #guide, footer, #source-dialog")) {
+    bind(section, "shell");
+    if (english()) apply(section, true);
+  }
+  return { english, text, en, prepareSample, localize, changeLanguage };
+})();
+</script>
+<script>
+const { english, text: t, en, prepareSample, changeLanguage } = window.catalogLocale;
 const $ = selector => document.querySelector(selector);
 const root = document.documentElement;
 const dialog = $("#source-dialog");
@@ -2610,7 +2784,7 @@ function showCode(title, text, usage = "") {
   // 内嵌图片只在阅读视图折叠，复制与手动复制均得到完整片段。
   if (usage && text.includes('src="data:image/')) {
     text = text.replace(/(src="data:image\/[^;]+;base64,)[^"]+/g, "$1…");
-    usage += " 图片数据已折叠，复制时会包含完整图片。";
+    usage += t(" 图片数据已折叠，复制时会包含完整图片。", " Image data is collapsed here. Copying includes the full image.");
   }
   $("#usage").textContent = usage;
   $("#usage").hidden = !usage;
@@ -2624,16 +2798,16 @@ function showCode(title, text, usage = "") {
 async function copy(text) {
   try {
     await navigator.clipboard.writeText(text);
-    if (dialog.open) $("#source-dialog [role=status]").textContent = "已复制";
-    else notify("已复制到剪贴板");
+    if (dialog.open) $("#source-dialog [role=status]").textContent = t("已复制", "Copied");
+    else notify(t("已复制到剪贴板", "Copied to clipboard"));
   } catch {
-    showCode("请手动复制", text);
+    showCode(t("请手动复制", "Copy manually"), text);
     const range = document.createRange();
     range.selectNodeContents($("#source-dialog code"));
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    $("#source-dialog [role=status]").textContent = "请使用系统复制功能";
+    $("#source-dialog [role=status]").textContent = t("请使用系统复制功能", "Use your device’s copy command");
   }
 }
 $("#copy-source").onclick = () => copy(sourceText);
@@ -2660,30 +2834,37 @@ const search = $("#search");
 let currentCategory = "全部";
 let currentGroup = "全部";
 
+const headings = [];
 for (const article of articles) {
-  const sample = article.querySelector(".sample");
   const info = metadata.get(article.dataset.id);
-  const html = sample.innerHTML.trim();
+  const source = prepareSample(article.querySelector(".sample"), info.category);
   const heading = document.createElement("h2");
-  heading.textContent = info.name;
+  const name = document.createTextNode("");
   const label = document.createElement("small");
   label.textContent = info.label;
   const button = document.createElement("button");
   button.className = "icon-btn source";
   button.type = "button";
-  button.setAttribute("aria-label", "查看" + info.name + "代码");
-  button.title = "查看代码";
   button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#code"/></svg>';
-  button.onclick = () => showCode(info.name + " · " + info.id, html, info.usage + "  状态 · " + info.states.join(" / "));
+  if (article.hasAttribute("data-web")) button.append(document.createElement("span"));
+  button.onclick = () => {
+    const details = english() ? en.metadata[info.id] : info;
+    showCode(name.data + " · " + info.id, source(),
+      details.usage + t("  状态 · ", "  States · ") + details.states.join(" / "));
+  };
+  headings.push(() => {
+    name.data = t(info.name, info.label);
+    label.hidden = english();
+    button.setAttribute("aria-label", t("查看" + info.name + "代码", "View code for " + info.label));
+    button.title = t("查看代码", "View code");
+    const caption = button.querySelector("span");
+    if (caption) caption.textContent = button.title;
+  });
   article.dataset.category = info.category;
   if (info.group) article.dataset.group = info.group;
-  article.dataset.search = [info.name, info.category, info.group, info.id, article.hasAttribute("data-research") ? "科研绘图" : "", label.textContent].join(" ").toLowerCase();
-  if (article.hasAttribute("data-web")) {
-    const caption = document.createElement("span");
-    caption.textContent = "查看代码";
-    button.append(caption);
-  }
-  heading.append(label, button);
+  article.dataset.search = [info.name, info.label, info.id, info.category, en.shell[info.category],
+    info.group, en.shell[info.group], article.hasAttribute("data-research") ? "科研绘图 Research" : ""].join(" ").toLowerCase();
+  heading.append(name, label, button);
   article.prepend(heading);
 }
 
@@ -2697,7 +2878,7 @@ function filter() {
     article.hidden = !(match && article.dataset.search.replace(/\s/g, "").includes(query));
   }
   const count = articles.filter(article => !article.hidden).length;
-  $("#count").textContent = count + " 个组件";
+  $("#count").textContent = t(count + " 个组件", count + (count === 1 ? " component" : " components"));
   $("#empty").hidden = count > 0;
   $("#market-colors").hidden = !articles.some(a => !a.hidden && a.dataset.category === "金融");
   for (const item of $("#web-filters").children) {
@@ -2717,7 +2898,6 @@ for (const [hash, group] of webGroups) {
   const button = document.createElement("button");
   button.type = "button";
   button.dataset.group = group;
-  button.textContent = group;
   button.onclick = () => selectWebGroup(hash);
   $("#web-filters").append(button);
 }
@@ -2727,7 +2907,7 @@ for (const category of ["全部", ...Object.keys(registry.categories)]) {
   button.type = "button";
   button.dataset.category = category;
   button.innerHTML = '<svg viewBox="0 0 36 36" aria-hidden="true">' + icon + '</svg>';
-  button.append(category);
+  button.append(document.createTextNode(""));
   button.onclick = () => { currentCategory = category; filter(); };
   $("#filters").append(button);
 }
@@ -2742,8 +2922,12 @@ $("#empty button").onclick = () => {
 $("#market-colors").onclick = () => {
   const global = root.dataset.market !== "global";
   root.dataset.market = global ? "global" : "cn";
-  $("#market-colors").textContent = "涨跌配色 · " + (global ? "绿涨红跌" : "红涨绿跌") + " ⇄";
+  renderMarket();
 };
+
+function renderMarket() {
+  $("#market-colors").textContent = t(root.dataset.market === "global" ? "涨跌配色 · 绿涨红跌 ⇄" : "涨跌配色 · 红涨绿跌 ⇄");
+}
 
 const groups = {
   "颜色": ["bg", "surface", "text", "muted", "border", "control-border", "primary", "on-primary", "tint", "danger", "on-danger", "danger-bg", "success", "success-bg", "fill", "red", "green", "blue", "purple", "orange", "teal"],
@@ -2751,13 +2935,19 @@ const groups = {
   "间距": Array.from({ length: 8 }, (_, i) => "space-" + (i + 1)),
   "圆角": ["radius-sm", "radius-md", "radius-lg"]
 };
+$("#platform").onchange = event => {
+  document.querySelectorAll("[data-adapter]").forEach((note, index) => {
+    note.hidden = index !== event.target.selectedIndex;
+  });
+};
+
 function renderTokens() {
   const styles = getComputedStyle(root);
   const values = $("#values");
   values.replaceChildren();
   for (const [group, names] of Object.entries(groups)) {
     const title = document.createElement("h3");
-    title.textContent = group;
+    title.textContent = t(group);
     const list = document.createElement("div");
     list.className = "list";
     for (const name of names) {
@@ -2765,7 +2955,7 @@ function renderTokens() {
       const value = styles.getPropertyValue(token).trim();
       const item = document.createElement("button");
       item.className = "token";
-      item.title = "复制 var(" + token + ")";
+      item.title = t("复制", "Copy") + " var(" + token + ")";
       item.onclick = () => copy("var(" + token + ")");
       const icon = document.createElement("i");
       if (group === "颜色") icon.style.background = value;
@@ -2792,15 +2982,53 @@ const theme = $("#theme");
 theme.onclick = () => {
   const dark = root.dataset.theme !== "dark";
   root.dataset.theme = dark ? "dark" : "light";
-  theme.title = dark ? "切换到浅色主题" : "切换到深色主题";
+  renderTheme();
+  renderTokens();
+};
+function renderTheme() {
+  const dark = root.dataset.theme === "dark";
+  theme.title = t(dark ? "切换到浅色主题" : "切换到深色主题");
   theme.setAttribute("aria-label", theme.title);
   theme.querySelector("use").setAttribute("href", dark ? "#sun" : "#moon");
+}
+
+function renderPageTitle() {
+  const view = root.dataset.view;
+  const titles = {
+    research: t("科研绘图", "Research charts"), web: t("Web 组件", "Web components"),
+    library: t("组件库"), variables: t("前端设计规范", "Frontend design guidelines"), rules: t("AI 接入")
+  };
+  $("h1").textContent = titles[view];
+  $("#components").setAttribute("aria-label", titles[view]);
+  document.title = titles[view] + " · AI UI Guidelines";
+  search.placeholder = t(view === "research" ? "搜索图表" : "搜索组件");
+  search.setAttribute("aria-label", search.placeholder);
+}
+
+const language = $("#language");
+function renderLanguage() {
+  language.lang = t("en", "zh-CN");
+  language.setAttribute("aria-label", t("Switch to English", "切换到中文"));
+  language.firstElementChild.textContent = t("English", "中文");
+  language.lastElementChild.textContent = t("EN", "中文");
+  for (const render of headings) render();
+  for (const button of $("#web-filters").children) button.textContent = t(button.dataset.group);
+  for (const button of $("#filters").children) button.lastChild.data = t(button.dataset.category);
+  renderTheme();
+  renderMarket();
   renderTokens();
+}
+language.onclick = () => {
+  changeLanguage(t("en", "zh-CN"));
+  $("#toast").textContent = "";
+  renderLanguage();
+  renderPageTitle();
+  filter();
 };
 
 function navigate() {
   const panels = new Map([["#library", "components"], ["#variables", "tokens"], ["#rules", "guide"]]);
-  if (location.hash === "#top") { window.scrollTo(0,0); return; }
+  if (location.hash === "#top" && root.dataset.view) { window.scrollTo(0,0); return; }
   const hash = webGroups.has(location.hash) ? "#web" : location.hash;
   const section = ["#web", "#research"].includes(hash);
   const route = section || panels.has(hash) ? hash : "#library";
@@ -2808,17 +3036,11 @@ function navigate() {
   $("#filters").hidden = section;
   $("#web-filters").hidden = route !== "#web";
   $(".search").hidden = !section && route !== "#library";
-  search.placeholder = route === "#research" ? "搜索图表" : "搜索组件";
   search.value = "";
   currentCategory = "全部";
   currentGroup = webGroups.get(location.hash) || "全部";
   filter();
-  const titles = {
-    "#research": "科研绘图", "#web": "Web 组件", "#library": "组件库",
-    "#variables": "设计规范", "#rules": "AI 接入"
-  };
-  $("h1").textContent = titles[route];
-  document.title = titles[route] + " · AI UI Guidelines";
+  renderPageTitle();
   window.scrollTo(0,0);
   for (const link of document.querySelectorAll(".masthead nav a")) {
     if (link.hash === route) link.setAttribute("aria-current", "page");
@@ -2828,39 +3050,53 @@ function navigate() {
 }
 $("footer a").onclick = event => {event.preventDefault(); window.scrollTo(0,0); $(".brand").focus();};
 window.addEventListener("hashchange", navigate);
-renderTokens();
+renderLanguage();
 navigate();
 </script>
 <script>
 // 示例交互只作用于本页，不执行网络请求。
 (() => {
+  const t = (zh, en) => document.documentElement.lang === "en" ? en : zh;
+  const onLanguage = update => document.addEventListener("ui:language", update);
+  const countLabel = (n, singular, plural = singular + "s") => n + " " + (n === 1 ? singular : plural);
+  // 保存每个动态文案的最后一次操作，切换语言时只更新显示，不重新触发交互。
+  const messages = new Map();
+  function message(node, format) {
+    messages.set(node, format);
+    node.textContent = format();
+  }
+  onLanguage(() => {
+    for (const [node, format] of messages) node.textContent = format();
+  });
+
   const setup = (selector, init) => document.querySelectorAll(selector).forEach(init);
   setup("[data-demo-action]", button => {
     button.onclick = () => {
-      const message = button.closest(".ui-stack").querySelector("[data-demo-status]");
-      message.textContent = "已点击" + button.textContent;
+      const status = button.closest(".ui-stack").querySelector("[data-demo-status]");
+      message(status, () => t("已点击", "Clicked ") + button.textContent);
     };
   });
   setup(".ui-segment", group => {
     const choices = group.querySelectorAll("button");
     choices.forEach(choice => choice.onclick = () => {
       choices.forEach(item => item.setAttribute("aria-pressed", String(choice === item)));
-      group.nextElementSibling.textContent = choice.dataset.total;
+      message(group.nextElementSibling, () => choice.dataset.total);
     });
   });
   setup("[data-email]", input => {
     const hint = input.nextElementSibling;
-    const initial = hint.textContent;
+    const initial = () => t("用于接收通知", "Used for notifications");
     function check() {
       const invalid = input.validity.typeMismatch;
       input.setAttribute("aria-invalid", String(invalid));
       hint.className = invalid ? "ui-error" : "ui-hint";
-      hint.textContent = invalid ? "邮箱格式有误，请输入完整地址。" : input.value ? "邮箱格式正确" : initial;
+      if (invalid) message(hint, () => t("邮箱格式有误，请输入完整地址。", "Enter a complete email address."));
+      else message(hint, input.value ? () => t("邮箱格式正确", "Valid email address") : initial);
     }
     input.onblur = check;
     input.oninput = () => {
       if (input.getAttribute("aria-invalid") === "true") check();
-      else hint.textContent = initial;
+      else message(hint, initial);
     };
   });
   setup(".ui-range", slider => {
@@ -2874,7 +3110,7 @@ navigate();
     const count = stepper.previousElementSibling;
     function step(delta) {
       const n = Math.min(10, Math.max(1, parseInt(count.textContent, 10) + delta));
-      count.textContent = n + " 人";
+      message(count, () => t(n + " 人", countLabel(n, "person", "people")));
       minus.disabled = n === 1;
       plus.disabled = n === 10;
     }
@@ -2884,8 +3120,18 @@ navigate();
   });
   setup("[data-cities]", input => {
     const result = input.parentNode.nextElementSibling;
-    const cities = result.textContent.split("、");
-    input.oninput = () => result.textContent = cities.filter(s => s.includes(input.value.trim())).join("、") || "未找到城市";
+    const options = result.cloneNode(true);
+    function filter() {
+      const query = input.value.trim().toLowerCase();
+      const cities = options.textContent.split(/、|, /);
+      result.textContent = cities.filter(s => s.toLowerCase().includes(query)).join(t("、", ", ")) ||
+        t("未找到城市", "No cities found");
+    }
+    input.oninput = filter;
+    onLanguage(() => {
+      window.catalogLocale?.localize(options, "common");
+      filter();
+    });
   });
   setup(".ui-stars", stars => {
     const items = [...stars.children];
@@ -2894,13 +3140,13 @@ navigate();
         item.setAttribute("aria-pressed", String(j <= i));
         item.textContent = j <= i ? "★" : "☆";
       });
-      stars.nextElementSibling.textContent = (i + 1) + " / 5 星";
+      message(stars.nextElementSibling, () => (i + 1) + t(" / 5 星", " / 5 stars"));
     });
   });
   setup("[data-expand]", button => {
     button.onclick = () => {
       const truncated = button.previousElementSibling.classList.toggle("ui-ellipsis");
-      button.textContent = truncated ? "展开全文" : "收起全文";
+      message(button, () => truncated ? t("展开全文", "Read more") : t("收起全文", "Show less"));
       button.setAttribute("aria-expanded", String(!truncated));
     };
   });
@@ -2908,16 +3154,16 @@ navigate();
     const bars = [...group.children];
     bars.forEach(bar => bar.onclick = bar.onfocus = () => {
       bars.forEach(item => item.setAttribute("aria-pressed", String(item === bar)));
-      group.previousElementSibling.textContent = bar.dataset.countLabel;
+      message(group.previousElementSibling, () => bar.dataset.countLabel);
     });
   });
   setup("[data-private]", button => {
     button.onclick = () => {
       const hide = button.getAttribute("aria-pressed") !== "true";
       button.setAttribute("aria-pressed", String(hide));
-      button.textContent = hide ? "显示金额" : "隐藏金额";
+      message(button, () => hide ? t("显示金额", "Show amounts") : t("隐藏金额", "Hide amounts"));
       button.closest(".ui-stack").querySelectorAll("[data-money]").forEach(node => {
-        node.textContent = hide ? "••••••" : node.dataset.money;
+        message(node, () => hide ? "••••••" : node.dataset.money);
       });
     };
   });
@@ -2930,55 +3176,60 @@ navigate();
   setup("[data-open]", button => {
     const popup = button.nextElementSibling;
     button.onclick = () => { popup.returnValue = ""; popup.showModal(); };
-    popup.onclose = () => popup.nextElementSibling.textContent = "模拟操作 · " + (popup.returnValue || "取消");
+    popup.onclose = () => {
+      const action = [...popup.querySelectorAll("button")].find(item => item.value === popup.returnValue);
+      message(popup.nextElementSibling, () => t("模拟操作 · ", "Demo · ") + (action?.textContent || t("取消", "Cancel")));
+    };
   });
   setup("[data-filter-reset]", button => {
     const [title,note] = button.parentNode.children;
     button.onclick = () => {
       const cleared = button.toggleAttribute("data-cleared");
-      title.textContent = cleared ? "春季产品计划" : "没有匹配的项目";
-      note.textContent = cleared ? "找到 1 个项目" : "试试移除当前筛选条件。";
-      button.textContent = cleared ? "恢复筛选" : "清除筛选";
+      message(title, () => cleared ? t("春季产品计划", "Spring product plan") : t("没有匹配的项目", "No matching projects"));
+      message(note, () => cleared ? t("找到 1 个项目", "1 project found") : t("试试移除当前筛选条件。", "Try removing your filters."));
+      message(button, () => cleared ? t("恢复筛选", "Restore filters") : t("清除筛选", "Clear filters"));
     };
   });
   setup("[data-retry], [data-load]", button => {
     const retry = button.hasAttribute("data-retry");
     const display = button.previousElementSibling;
     const initial = display.cloneNode(true);
-    const label = button.textContent;
+    const label = () => retry ? t("重新加载", "Reload") : t("模拟加载", "Simulate loading");
     button.onclick = () => {
       if (button.hasAttribute("data-finished")) {
-        display.replaceChildren(...initial.cloneNode(true).childNodes);
+        if (retry) message(display, () => t("网络连接中断，未能刷新列表。", "Connection lost. Couldn’t refresh the list."));
+        else {
+          messages.delete(display);
+          display.replaceChildren(...initial.cloneNode(true).childNodes);
+        }
         display.className = initial.className;
         button.removeAttribute("data-finished");
-        button.textContent = label;
+        message(button, label);
         return;
       }
       button.disabled = true;
-      button.textContent = "正在加载…";
+      message(button, () => t("正在加载…", "Loading…"));
       display.setAttribute("aria-busy", "true");
-      if (retry) display.textContent = "";
+      if (retry) message(display, () => "");
       setTimeout(() => {
         display.removeAttribute("aria-busy");
         display.className = "ui-hint";
-        display.textContent = retry ? "列表已刷新，共 3 项" : "已加载 · 春季产品计划";
-        button.textContent = "重置示例";
+        message(display, () => retry ? t("列表已刷新，共 3 项", "List refreshed · 3 items") :
+          t("已加载 · 春季产品计划", "Loaded · Spring product plan"));
+        message(button, () => t("重置示例", "Reset demo"));
         button.disabled = false;
         button.setAttribute("data-finished", "");
       }, 850);
     };
   });
-})();
 
-
-;(() => {
   for (const plot of document.querySelectorAll('.ui-plot[data-ohlc]')) {
     const bars = JSON.parse(plot.dataset.ohlc);
     const slider = plot.querySelector('input');
     const svg = plot.querySelector('svg');
     const output = plot.parentElement.querySelector('output');
     if (!bars.length) {
-      output.textContent = '暂无数据';
+      message(output, () => t('暂无数据', 'No data'));
       slider.disabled = true;
       continue;
     }
@@ -3009,10 +3260,13 @@ navigate();
       const time = [Math.floor(minutes / 60), minutes % 60].map(n => String(n).padStart(2, '0')).join(':');
       const [open, high, low, close] = bars[i];
       marker.setAttribute('x', i * step);
-      output.textContent = time + '　开 ' + open + '　高 ' + high + '　低 ' + low + '　收 ' + close;
-      slider.setAttribute('aria-valuetext', output.textContent + ' 元');
+      output.textContent = time + t('　开 ', '　O ') + open + t('　高 ', '　H ') + high +
+        t('　低 ', '　L ') + low + t('　收 ', '　C ') + close;
+      slider.setAttribute('aria-valuetext', t(output.textContent + ' 元',
+        `${time}, open ${open}, high ${high}, low ${low}, close ${close} CNY`));
     }
     slider.addEventListener('input', selectBar);
+    onLanguage(selectBar);
     selectBar();
   }
 
@@ -3029,9 +3283,7 @@ navigate();
       button.querySelector('span').textContent = ascending ? '↑' : '↓';
     });
   }
-})();
 
-(() => {
   document.querySelectorAll(".ui-masonry").forEach(gallery => {
     const list = gallery.querySelector("ul");
     const toggle = gallery.querySelector("button");
@@ -3048,12 +3300,11 @@ navigate();
       for (const item of list.children) resize.observe(item);
     }
     if (!toggle) return;
-    const label = toggle.textContent;
     toggle.addEventListener("click", () => {
       const expand = toggle.getAttribute("aria-expanded") === "false";
       extras.forEach(item => { item.hidden = !expand; });
       toggle.setAttribute("aria-expanded", String(expand));
-      toggle.textContent = expand ? "收起" : label;
+      message(toggle, () => expand ? t("收起", "Show less") : t("再看 " + extras.length + " 张", "Show " + extras.length + " more"));
     });
   });
 
@@ -3076,11 +3327,8 @@ navigate();
       });
     });
   });
-})();
 
-
-// 导航示例只切换本地视图，不修改宿主页面的地址。
-(() => {
+  // 导航示例只切换本地视图，不修改宿主页面的地址。
   const buttons = node => [...node.querySelectorAll("button")];
   function current(items, target, type) {
     for (const item of items) {
@@ -3095,7 +3343,7 @@ navigate();
     items.forEach((item, index) => item.addEventListener("click", () => {
       current(items, item, steps ? "step" : "page");
       if (steps) items.forEach((button, i) => button.toggleAttribute("data-done", i < index));
-      view.querySelector("output").textContent = item.dataset.summary;
+      message(view.querySelector("output"), () => item.dataset.summary);
     }));
   });
 
@@ -3112,7 +3360,7 @@ navigate();
         item.disabled = i === level;
       });
       child.hidden = level === path.length - 1;
-      if (!child.hidden) child.textContent = "打开" + path[level + 1].textContent;
+      message(child, () => child.hidden ? path[level].textContent : t("打开", "Open ") + path[level + 1].textContent);
       summary.hidden = !child.hidden;
       (child.hidden ? path[level - 1] : child).focus();
     }
@@ -3135,7 +3383,7 @@ navigate();
       next.disabled = page === items.length - 1;
       const first = page * pageSize + 1;
       const last = Math.min((page + 1) * pageSize, total);
-      view.querySelector("output").textContent = `第 ${first}–${last} 张，共 ${total} 张`;
+      message(view.querySelector("output"), () => t(`第 ${first}–${last} 张，共 ${total} 张`, `Photos ${first}–${last} of ${total}`));
       items[page].focus();
     }
     previous.addEventListener("click", () => go(page - 1));
@@ -3167,18 +3415,16 @@ navigate();
       back.hidden = !detail;
       open.hidden = detail;
       view.querySelector("p").hidden = !detail;
-      view.querySelector("strong").textContent = detail ? open.textContent : back.textContent;
+      message(view.querySelector("strong"), () => detail ? open.textContent : back.textContent);
       (detail ? back : open).focus();
     }
     back.addEventListener("click", () => navigate(false));
     open.addEventListener("click", () => navigate(true));
   });
-})();
 
-// 科研图。原始数据只写在 data-series 中，图形、数值表和导出文件共享同一来源。
-(() => {
+  // 科研图。原始数据只写在 data-series 中，图形、数值表和导出文件共享同一来源。
   const sum = values => values.reduce((a,b) => a + b, 0);
-  const fmt = value => value == null ? "缺测" : String(Number(value.toFixed(2)));
+  const fmt = value => value == null ? t("缺测", "Missing") : String(Number(value.toFixed(2)));
   const ns = "http://www.w3.org/2000/svg";
   function svgElement(parent, name, attrs, text) {
     const el = document.createElementNS(ns, name);
@@ -3202,10 +3448,10 @@ navigate();
     const bins = edges.slice(1).map(() => []);
     const width = edges[1] - edges[0];
     if (!bins.length || width <= 0 || edges.some((e,i) => Math.abs(e - edges[0] - i * width) > 1e-9)) {
-      throw new Error("请提供等宽递增的分箱边界");
+      throw new Error(t("请提供等宽递增的分箱边界", "Use evenly spaced bin edges in ascending order."));
     }
     for (const x of samples) {
-      if (!Number.isFinite(x) || x < edges[0] || x > edges.at(-1)) throw new Error("请检查分箱边界与观测值");
+      if (!Number.isFinite(x) || x < edges[0] || x > edges.at(-1)) throw new Error(t("请检查分箱边界与观测值", "Check the bin edges and observations."));
       const index = edges.findIndex(edge => edge > x);
       bins[index === -1 ? bins.length - 1 : index - 1].push(x);
     }
@@ -3220,30 +3466,31 @@ navigate();
     const lines = ["multi-line","line","step-line"].includes(kind);
     const pie = ["pie", "compare-pie"].includes(kind);
     const series = data.series || [data.y];
-    if (!values?.length || !values.flat().some(Number.isFinite) || (hist && !data.samples.length)) throw new Error("暂无观测数据");
+    if (!values?.length || !values.flat().some(Number.isFinite) || (hist && !data.samples.length)) throw new Error(t("暂无观测数据", "No observations available."));
     if (labels.length !== values.length || values.some(row => (repeated ? row.length < 2 : row.length !== series.length)
         || row.some(x => !(lines && x === null) && (!Number.isFinite(x) || x < 0)))) {
-      throw new Error("请检查数据长度与取值。本示例的纵轴适用于非负值。");
+      throw new Error(t("请检查数据长度与取值。本示例的纵轴适用于非负值。", "Check the data lengths and values. The y-axis in this example requires nonnegative values."));
     }
     if ((lines || kind === "interval-line") && labels.some((x,i) => !Number.isFinite(x) || (i && x <= labels[i-1]))) {
-      throw new Error("请按横轴数值递增排列");
+      throw new Error(t("请按横轴数值递增排列", "Sort the x-axis values in ascending order."));
     }
     const totals = series.map((_,j) => sum(values.map(row => row[j])));
-    if (pie && totals.some(total => total <= 0)) throw new Error("暂无可用占比");
+    if (pie && totals.some(total => total <= 0)) throw new Error(t("暂无可用占比", "No proportions available."));
     const records = repeated ? values.map(stats) : [];
-    const columns = [data.x || "来源", ...series];
+    const columns = [data.x || t("来源", "Source"), ...series];
     let rows = labels.map((label,i) => [label, ...values[i].map(fmt)]);
     if (repeated) {
-      columns.splice(1,1,"观测值 (" + data.y + ")", "均值", ...(kind === "error-bar" ? ["样本 SD"] : ["最小", "最大"]));
-      rows = records.map(({mean,sd,min,max},i) => [labels[i],values[i].join("、"),fmt(mean),
+      columns.splice(1,1,t("观测值", "Observations") + " (" + data.y + ")", t("均值", "Mean"),
+        ...(kind === "error-bar" ? [t("样本 SD", "Sample SD")] : [t("最小", "Min"), t("最大", "Max")]));
+      rows = records.map(({mean,sd,min,max},i) => [labels[i],values[i].join(t("、", ", ")),fmt(mean),
         ...(kind === "error-bar" ? [fmt(sd)] : [fmt(min),fmt(max)])]);
     } else if (hist) {
-      columns.push("原始值");
-      rows.forEach((row,i) => row.push(bins[i].join("、") || "—"));
+      columns.push(t("原始值", "Raw values"));
+      rows.forEach((row,i) => row.push(bins[i].join(t("、", ", ")) || "—"));
     } else if (pie) {
       rows = labels.map((label,i) => [label, ...values[i].map((v,j) => v + " (" + fmt(v/totals[j]*100) + "%)")]);
     } else if (kind === "percent-bar") {
-      rows = labels.map((label,i) => [label,...values[i].map(v => v + (sum(values[i]) ? " ("+fmt(100*v/sum(values[i]))+"%)" : " (无比例)"))]);
+      rows = labels.map((label,i) => [label,...values[i].map(v => v + (sum(values[i]) ? " ("+fmt(100*v/sum(values[i]))+"%)" : t(" (无比例)", " (N/A)")))]);
     }
     return { ...data, kind, labels, values, series, records, totals, columns, rows, hist, pie, lines };
   }
@@ -3256,7 +3503,7 @@ navigate();
     const palette = ["blue","teal","orange","purple"].map(color);
     const svg = svgElement(null,"svg",{
       viewBox:"0 0 360 264", width:720, height:528, role:"img",
-      "aria-label": title + "。模拟数据。" + note + "。详细数据见表格。",
+      "aria-label": title + t("。模拟数据。", ". Sample data. ") + note + t("。详细数据见表格。", ". See the table for details."),
       "font-family":"-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
     });
     const draw = (tag, attrs, text) => svgElement(svg,tag,attrs,text);
@@ -3271,7 +3518,7 @@ navigate();
     };
     rect(0,0,360,264,paper);
     text(2,18,title,17,"start",ink,600);
-    text(358,18,"模拟数据",13,"end");
+    text(358,18,t("模拟数据", "Sample data"),13,"end");
     text(180,256,note,13);
 
     if (d.pie) {
@@ -3362,7 +3609,7 @@ navigate();
           row.forEach((v,j)=>rect(mid-slot*.36+j*width+1,y(v),width-2,base-y(v),palette[j],2));
         } else if (stacked) {
           const divisor = percent ? sum(row)/100 : 1;
-          if (!divisor) { text(mid,140,"无比例"); return; }
+          if (!divisor) { text(mid,140,t("无比例", "N/A")); return; }
           let start=0;
           row.forEach((v,j) => {
             const end=start+v/divisor;
@@ -3384,13 +3631,14 @@ navigate();
   }
 
   const figures = new Map();
-  for (const figure of document.querySelectorAll(".ui-figure[data-series]")) {
+  function drawFigure(figure) {
+    const expanded = figure.querySelector("details")?.open;
     try {
       const d = chartData(figure.dataset.chart, JSON.parse(figure.dataset.series));
       const graphic = render(figure,d);
       figure.replaceChildren(graphic);
       figures.set(figure,d);
-      const save = htmlElement(figure,"button","下载 SVG ↓");
+      const save = htmlElement(figure,"button",t("下载 SVG ↓", "Download SVG ↓"));
       save.type="button";
       save.dataset.export="";
       save.onclick = () => {
@@ -3403,13 +3651,14 @@ navigate();
         setTimeout(()=>URL.revokeObjectURL(url),2000);
       };
       const details = htmlElement(figure,"details");
-      htmlElement(details,"summary","查看数据");
+      if (expanded) details.open = true;
+      htmlElement(details,"summary",t("查看数据", "View data"));
       const region = htmlElement(details,"div");
       region.setAttribute("role","region");
-      region.setAttribute("aria-label",d.title+"的数据表");
+      region.setAttribute("aria-label", t(d.title + "的数据表", "Data table for " + d.title));
       region.tabIndex=0;
       const table = htmlElement(region,"table");
-      htmlElement(table,"caption",d.title+" · 模拟数据");
+      htmlElement(table,"caption",d.title + t(" · 模拟数据", " · Sample data"));
       const header = table.createTHead().insertRow();
       d.columns.forEach(name=>htmlElement(header,"th",name).scope="col");
       const body = table.createTBody();
@@ -3418,17 +3667,29 @@ navigate();
         row.forEach((v,i)=>htmlElement(tr,i===0?"th":"td",v));
       });
     } catch (error) {
+      figures.delete(figure);
+      figure.replaceChildren();
       htmlElement(figure,"p",error.message);
     }
   }
-  if (figures.size) {
+  const charts = document.querySelectorAll(".ui-figure[data-series]");
+  if (charts.length) {
+    charts.forEach(drawFigure);
+    onLanguage(() => charts.forEach(drawFigure));
     new MutationObserver(() => {
       for (const [figure,d] of figures) figure.querySelector("svg").replaceWith(render(figure,d));
     }).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
   }
-})();
 
-(() => {
+  // 保留上一种语言的项目名称和负责人，使已输入的筛选条件在切换后仍然有效。
+  const rowLabels = new WeakMap();
+  function matchesQuery(row, text, query) {
+    if (!rowLabels.has(row)) rowLabels.set(row, new Set());
+    const labels = rowLabels.get(row);
+    labels.add(text.toLowerCase());
+    return [...labels].some(label => label.includes(query));
+  }
+
   document.querySelectorAll(".ui-web-workspace").forEach(root => {
     const sidebar = root.querySelector("aside");
     const toggle = root.querySelector("[aria-expanded]");
@@ -3447,7 +3708,7 @@ navigate();
         const match = selected.dataset.scope === "mine" ? row.hasAttribute("data-mine")
           : selected.dataset.scope === "star" ? row.querySelector("[aria-pressed=true]") : true;
         const text = [row.cells[0], row.cells[1]].map(cell => cell.textContent.trim()).join(" ");
-        row.hidden = !match || !text.toLowerCase().includes(query);
+        row.hidden = !match || !matchesQuery(row, text, query);
         if (!row.hidden) {
           total++;
           if (row.querySelector("progress").position === 1) done++;
@@ -3456,10 +3717,13 @@ navigate();
       [total, total - done, done].forEach((value, i) => { metrics[i].textContent = value; });
       empty.hidden = total > 0;
     }
+    function updateToggle() {
+      toggle.setAttribute("aria-label", sidebar.hidden ? t("展开侧栏", "Expand sidebar") : t("收起侧栏", "Collapse sidebar"));
+    }
     toggle.addEventListener("click", () => {
       sidebar.hidden = !sidebar.hidden;
       toggle.setAttribute("aria-expanded", String(!sidebar.hidden));
-      toggle.setAttribute("aria-label", sidebar.hidden ? "展开侧栏" : "收起侧栏");
+      updateToggle();
     });
     for (const scope of scopes) {
       scope.addEventListener("click", () => {
@@ -3483,14 +3747,17 @@ navigate();
       scopes[0].click();
       search.focus();
     });
+    onLanguage(updateToggle);
+    onLanguage(filter);
     filter();
   });
 
   document.querySelectorAll(".ui-web-kanban").forEach(board => {
     const lanes = [...board.querySelectorAll("ul")];
-    const names = lanes.map(lane => lane.previousElementSibling.firstChild.textContent.trim());
+    const laneName = lane => lane.previousElementSibling.firstChild.textContent.trim();
     const status = board.querySelector("output");
     function update() {
+      const names = lanes.map(laneName);
       lanes.forEach((lane, index) => {
         lane.previousElementSibling.querySelector("span").textContent = lane.children.length;
         lane.setAttribute("aria-label", names[index]);
@@ -3498,7 +3765,8 @@ navigate();
           const to = index + Number(button.dataset.step);
           button.disabled = !lanes[to];
           const label = button.closest("li").querySelector("b").textContent;
-          button.title = names[to] ? "将「" + label + "」移至" + names[to] : "已到边界";
+          button.title = names[to] ? t(`将「${label}」移至${names[to]}`, `Move “${label}” to ${names[to]}`) :
+            t("已到边界", "No adjacent column");
           button.setAttribute("aria-label", button.title);
         }
       });
@@ -3510,9 +3778,14 @@ navigate();
       const to = lanes.indexOf(card.parentElement) + Number(button.dataset.step);
       lanes[to].append(card);
       update();
-      status.textContent = "「" + card.querySelector("b").textContent + "」已移至「" + names[to] + "」。";
+      message(status, () => {
+        const title = card.querySelector("b").textContent;
+        const lane = laneName(lanes[to]);
+        return t(`「${title}」已移至「${lane}」。`, `Moved “${title}” to ${lane}.`);
+      });
       (button.disabled ? card.querySelector("button:enabled") : button).focus();
     });
+    onLanguage(update);
     update();
   });
 
@@ -3561,10 +3834,8 @@ navigate();
       }
     });
   });
-})();
 
-// Web 数据组件。示例数据与操作均保留在当前组件中。
-;(() => {
+  // Web 数据组件。示例数据与操作均保留在当前组件中。
   document.querySelectorAll(".ui-web-table").forEach(view => {
     const body = view.querySelector("tbody");
     const rows = [...body.rows];
@@ -3581,6 +3852,8 @@ navigate();
     let sort = "date";
     let ascending = false;
     let visible = [];
+    const completed = new Set();
+    let processed = 0;
 
     function selectPage() {
       const count = visible.filter(row => row.querySelector("input").checked).length;
@@ -3589,14 +3862,16 @@ navigate();
       all.disabled = !visible.length;
       const selected = body.querySelectorAll("input:checked").length;
       batch.disabled = !selected;
-      batch.textContent = selected ? "批量完成 (" + selected + ")" : "批量完成";
+      batch.textContent = t("批量完成", "Mark complete") + (selected ? " (" + selected + ")" : "");
     }
 
-    function render(message = "") {
+    function render(count = 0) {
+      processed = count;
+      for (const state of completed) state.textContent = state.dataset.state = t("已完成", "Completed");
       const term = search.value.trim().toLowerCase();
       const matches = rows.filter(row => {
         const text = row.cells[1].textContent + " " + row.cells[2].textContent;
-        return text.toLowerCase().includes(term) && (!filter.value || row.cells[3].textContent === filter.value);
+        return matchesQuery(row, text, term) && (!filter.value || row.cells[3].textContent === filter.value);
       });
       const pages = Math.ceil(matches.length / size);
       page = Math.min(page, Math.max(1, pages));
@@ -3618,7 +3893,10 @@ navigate();
       next.disabled = page >= pages;
       view.querySelector("[data-pages] span").textContent = (pages ? page : 0) + " / " + pages;
       view.querySelector("p").hidden = !!pages;
-      view.querySelector("output").textContent = "模拟数据 · 共 " + matches.length + " 项" + message;
+      const total = matches.length;
+      const summary = t("模拟数据 · 共 " + total + " 项", "Sample data · " + countLabel(total, "item"));
+      view.querySelector("output").textContent = summary +
+        (count ? t(" · 已处理 " + count + " 项", " · " + countLabel(count, "item") + " updated") : "");
       selectPage();
     }
 
@@ -3645,14 +3923,13 @@ navigate();
       const selected = body.querySelectorAll("input:checked");
       selected.forEach(box => {
         const row = box.closest("tr");
-        const state = row.querySelector("[data-state]");
-        state.textContent = state.dataset.state = "已完成";
+        completed.add(row.querySelector("[data-state]"));
         const progress = row.querySelector("progress");
         progress.value = 100;
         progress.nextElementSibling.textContent = "100%";
         box.checked = false;
       });
-      render(" · 已处理 " + selected.length + " 项");
+      render(selected.length);
     };
     view.querySelector("[data-clear]").onclick = () => {
       search.value = filter.value = "";
@@ -3663,9 +3940,15 @@ navigate();
       sort = "date";
       ascending = false;
       search.value = filter.value = "";
-      rows.forEach((row, i) => row.replaceChildren(...initial[i].cloneNode(true).childNodes));
+      completed.clear();
+      rows.forEach((row, i) => {
+        const copy = initial[i].cloneNode(true);
+        window.catalogLocale?.localize(copy);
+        row.replaceChildren(...copy.childNodes);
+      });
       refilter();
     };
+    onLanguage(() => render(processed));
     render();
   });
 
@@ -3673,7 +3956,7 @@ navigate();
     const tree = view.querySelector("[role=tree]");
     const items = [...tree.querySelectorAll("[role=treeitem]")];
     const parent = item => item.parentElement.closest("[role=treeitem]");
-    function select(item) {
+    function select(item, focus = true) {
       if (!item) return;
       items.forEach(node => {
         node.setAttribute("aria-selected", String(node === item));
@@ -3687,11 +3970,14 @@ navigate();
       view.querySelector("strong").textContent = item.firstElementChild.textContent;
       view.querySelector("small").textContent = path.join(" / ");
       const group = item.querySelector(":scope > [role=group]");
-      view.querySelector("p").textContent = group ? "文件夹 · " + group.children.length + " 项" :
+      view.querySelector("p").textContent = group ?
+        t("文件夹 · " + group.children.length + " 项", "Folder · " + countLabel(group.children.length, "item")) :
         item.dataset.kind + " · " + item.dataset.size;
+      if (!focus) return;
       item.focus({preventScroll: true});
       item.firstElementChild.scrollIntoView({block: "nearest"});
     }
+    onLanguage(() => select(tree.querySelector("[aria-selected=true]"), false));
     function toggle(item) {
       const group = item.querySelector(":scope > [role=group]");
       if (!group) return;
@@ -3736,7 +4022,7 @@ navigate();
         all.disabled = !count;
         all.checked = !!count && selected === count;
         all.indeterminate = !!selected && selected < count;
-        pane.querySelector("output").textContent = count + " 项";
+        pane.querySelector("output").textContent = t(count + " 项", countLabel(count, "item"));
         pane.querySelector("p").hidden = !!count;
         moves[i].disabled = !selected;
       });
@@ -3760,22 +4046,29 @@ navigate();
         items[0]?.focus();
       };
     });
+    onLanguage(update);
     update();
   });
-})();
 
-;(() => {
   for (const upload of document.querySelectorAll('.ui-web-upload')) {
     const drop = upload.querySelector('label');
     const picker = upload.querySelector('input');
     const list = upload.querySelector('ul');
     const report = upload.querySelector('output');
     function updateCount() {
-      report.textContent = '已选择 ' + list.children.length + ' 个文件 · 仅本地';
+      const count = list.children.length;
+      message(report, () => t('已选择 ' + count + ' 个文件 · 仅本地', countLabel(count, 'file') + ' selected · Local only'));
     }
+    function labelRemove(button, name) {
+      button.textContent = t('移除', 'Remove');
+      button.setAttribute('aria-label', button.textContent + ' ' + name);
+    }
+    onLanguage(() => {
+      for (const row of list.children) labelRemove(row.querySelector('button'), row.querySelector('span').textContent);
+    });
     function add(files) {
       if (!files.length) {
-        report.textContent = '没有可添加的文件，请重新选择。';
+        message(report, () => t('没有可添加的文件，请重新选择。', 'No files to add. Choose files and try again.'));
         return;
       }
       for (const file of files) {
@@ -3787,8 +4080,7 @@ navigate();
         size.textContent = file.size < 1024 ? file.size + ' B' : file.size < 1048576 ?
           (file.size / 1024).toFixed(1) + ' KB' : (file.size / 1048576).toFixed(1) + ' MB';
         remove.type = 'button';
-        remove.textContent = '移除';
-        remove.setAttribute('aria-label', '移除 ' + name.textContent);
+        labelRemove(remove, name.textContent);
         remove.addEventListener('click', () => {
           const next = row.nextElementSibling || row.previousElementSibling;
           row.remove();
@@ -3823,6 +4115,10 @@ navigate();
     const scope = widget.querySelector('span small');
     const input = dialog.querySelector('input');
     const select = dialog.querySelector('select');
+    const nameError = () => t('请输入工作区名称。', 'Enter a workspace name.');
+    onLanguage(() => {
+      if (input.validity.customError) input.setCustomValidity(nameError());
+    });
     trigger.addEventListener('click', () => {
       input.value = name.textContent;
       input.setCustomValidity('');
@@ -3833,13 +4129,14 @@ navigate();
     dialog.querySelector('form').addEventListener('submit', event => {
       event.preventDefault();
       if (!input.value.trim()) {
-        input.setCustomValidity('请输入工作区名称。');
+        input.setCustomValidity(nameError());
         input.reportValidity();
         return;
       }
-      name.textContent = input.value.trim();
-      scope.textContent = select.value;
-      widget.querySelector('output').textContent = '已保存 · 仅本次页面生效';
+      if (input.value.trim() !== name.textContent) name.textContent = input.value.trim();
+      const option = select.selectedOptions[0];
+      message(scope, () => option.textContent);
+      message(widget.querySelector('output'), () => t('已保存 · 仅本次页面生效', 'Saved for this page only'));
       dialog.close();
     });
     for (const button of dialog.querySelectorAll('button[type=button]')) {
@@ -3876,14 +4173,17 @@ navigate();
       list.hidden = !matches.length;
       input.setAttribute('aria-expanded', String(!list.hidden));
       highlight(query ? matches[0] : null);
-      status.textContent = matches.length ? matches.length + ' 个选项 · 按方向键选择，回车确认' : '没有匹配的标签，请更换关键词。';
+      status.textContent = matches.length ? t(matches.length + ' 个选项 · 按方向键选择，回车确认',
+        countLabel(matches.length, 'option') + ' · Use arrow keys to navigate, Enter to select') :
+        t('没有匹配的标签，请更换关键词。', 'No matching tags. Try another search.');
     }
     function close() {
       list.hidden = true;
       input.setAttribute('aria-expanded', 'false');
       input.value = '';
       highlight(null);
-      status.textContent = '已选 ' + selected.length + ' 项 · 点击标签移除';
+      status.textContent = t('已选 ' + selected.length + ' 项 · 点击标签移除',
+        selected.length + ' selected · Click a tag to remove it');
     }
     function tags() {
       for (const tag of field.querySelectorAll('button[data-tag]')) tag.remove();
@@ -3892,7 +4192,7 @@ navigate();
         tag.type = 'button';
         tag.dataset.tag = '';
         tag.textContent = item.textContent + '  ×';
-        tag.setAttribute('aria-label', '移除' + item.textContent);
+        tag.setAttribute('aria-label', t('移除', 'Remove ') + item.textContent);
         tag.addEventListener("mousedown", event => event.preventDefault());
         tag.addEventListener('click', () => choose(item));
         input.before(tag);
@@ -3944,22 +4244,28 @@ navigate();
     widget.addEventListener('focusout', event => {
       if (!widget.contains(event.relatedTarget)) close();
     });
+    onLanguage(() => {
+      tags();
+      if (!list.hidden || input.value) filter();
+      else close();
+    });
     tags();
     close();
   });
-})();
 
-(() => {
+  const favoriteLabel = active => active ? t("已收藏", "Favorited") : t("未收藏", "Not a favorite");
   for (const panel of document.querySelectorAll(".ui-web-command")) {
     const dialog = panel.querySelector("dialog");
     const input = dialog.querySelector("input");
     const actions = [...dialog.querySelectorAll("div button")];
-    let favorite = false, mode = "编辑模式";
+    let favorite = false, reading = false;
     const available = () => actions.filter(b=>!b.hidden);
     input.oninput = () => {
-      actions.forEach(b=>b.hidden=!b.textContent.includes(input.value.trim()));
+      const query = input.value.trim().toLowerCase();
+      actions.forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(query));
       dialog.querySelector(".ui-hint").hidden=available().length>0;
     };
+    onLanguage(input.oninput);
     panel.querySelector("button").onclick=()=>{
       input.value="";
       input.oninput();
@@ -3981,8 +4287,9 @@ navigate();
     };
     actions.forEach((action,i)=>action.onclick=()=>{
       if (!i) favorite=!favorite;
-      else mode=i===1?"阅读模式":"编辑模式";
-      panel.querySelector("output").textContent="草稿 01 · "+(favorite?"已收藏":"未收藏")+" · "+mode;
+      else reading=i===1;
+      message(panel.querySelector("output"), () => t("草稿 01 · ", "Draft 01 · ") + favoriteLabel(favorite) +
+        " · " + (reading ? t("阅读模式", "Reading mode") : t("编辑模式", "Editing mode")));
       dialog.close();
     });
   }
@@ -4011,8 +4318,10 @@ navigate();
     };
     items.forEach((item,i)=>item.onclick=()=>{
       state[i]=!state[i];
-      item.textContent=(state[i]?"取消":"")+(i?"归档":"收藏");
-      wrap.querySelector("output").textContent=(state[0]?"已收藏":"未收藏")+" · "+(state[1]?"已归档":"未归档");
+      message(item, () => i ? (state[i] ? t("取消归档", "Unarchive") : t("归档", "Archive")) :
+        (state[i] ? t("取消收藏", "Remove from favorites") : t("收藏", "Favorite")));
+      message(wrap.querySelector("output"), () => favoriteLabel(state[0]) + " · " +
+        (state[1] ? t("已归档", "Archived") : t("未归档", "Not archived")));
       show(false);
       trigger.focus();
     });
@@ -4020,17 +4329,27 @@ navigate();
   for (const form of document.querySelectorAll(".ui-web-range")) {
     const {start,end}=form.elements;
     const days=[1,4,11,16,19,28].map(day=>Date.UTC(2025,5,day));
-    start.oninput=end.oninput=form.onreset=()=>end.setCustomValidity("");
+    const dateError = () => t("结束日期不能早于开始日期", "The end date cannot be earlier than the start date.");
+    onLanguage(() => {
+      if (end.validity.customError) end.setCustomValidity(dateError());
+    });
+    start.oninput=end.oninput=()=>end.setCustomValidity("");
+    form.onreset=()=>{
+      end.setCustomValidity("");
+      message(form.querySelector("output"), () => t("模拟数据 · 2025 年 6 月共 6 张工单", "Sample data · 6 tickets in June 2025"));
+    };
     form.onsubmit=event=>{
       event.preventDefault();
       const from=start.valueAsNumber,to=end.valueAsNumber;
       if (to<from) {
-        end.setCustomValidity("结束日期不能早于开始日期");
+        end.setCustomValidity(dateError());
         end.reportValidity();
         return;
       }
-      const count=days.filter(t=>t>=from && t<=to).length;
-      form.querySelector("output").textContent="模拟数据 · "+((to-from)/86400000+1)+" 天内共 "+count+" 张工单";
+      const count=days.filter(day=>day>=from && day<=to).length;
+      const span=(to-from)/86400000+1;
+      message(form.querySelector("output"), () => t("模拟数据 · "+span+" 天内共 "+count+" 张工单",
+        "Sample data · " + countLabel(count, "ticket") + " in " + countLabel(span, "day")));
     };
   }
 })();

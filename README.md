@@ -2,11 +2,11 @@
 
 **简体中文** · [English](README.en.md)　|　[贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
 
-一套供前端开发者和 AI 编程助手共同使用的前端设计规范，涵盖 **9 类、80 个组件**。每个组件都附有可复用的 HTML、使用说明和状态清单。
+一套供前端开发者和 AI 编程助手共同使用的前端设计规范，涵盖 **9 类、80 个组件**。每个组件都附有可复用的 HTML、使用说明和状态清单。 CSS 和 JavaScript 展示外观和交互，跨平台设计变量可接入各端主题。
 
-Web design guidelines and 80 HTML components for developers and AI coding assistants, with design tokens, working examples, and an offline catalog.
+Cross-platform front-end design guidelines with design tokens and 80 component examples in HTML, CSS, and JavaScript.
 
-[下载离线预览](https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/preview.html) · [下载 AI 组件包](https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/ui.json) · [下载完整 ZIP](https://github.com/qascw159/ai-ui-guidelines/archive/refs/heads/main.zip)
+[中文离线预览](https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/preview.html) · [English offline catalog](https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/preview.en.html) · [下载 AI 组件包](https://github.com/qascw159/ai-ui-guidelines/raw/refs/heads/main/ui.json) · [下载完整 ZIP](https://github.com/qascw159/ai-ui-guidelines/archive/refs/heads/main.zip)
 
 ![组件目录，含分类筛选、代码入口和深浅色切换](demo/preview.png)
 
@@ -14,15 +14,34 @@ Web design guidelines and 80 HTML components for developers and AI coding assist
 
 | 我想做什么 | 使用方式 |
 | --- | --- |
-| 查看组件效果 | 用浏览器打开下载的 `preview.html`，无需安装。按名称或 ID 搜索，切换主题，点击代码图标复制 HTML。 |
+| 查看组件效果 | 用浏览器打开 `preview.html`（默认中文）或 `preview.en.html`（默认英文）。任选一个文件即可离线使用，按名称或 ID 搜索。 |
 | 让 AI 按规范生成页面 | 让联网助手从 [llms.txt](https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/llms.txt) 开始，或把 `ui.json` 和[任务提示词](#交给-ai-使用)一起交给助手。 |
 | 让 AI 快速查找组件 | 先检索[组件清单](components/registry.json)。清单按展示顺序列出元数据，不含 Base64 图片。确定 ID 后再取对应的 HTML。 |
-| 在项目中复用组件 | [通过 npm 从 GitHub 安装](#通过-npm-安装)，或[直接引入源文件](#直接引入源文件)。 |
+| 在项目中复用组件 | 先看[各平台如何使用](#各平台如何使用)。Web 项目可[通过 npm 安装](#通过-npm-安装)或[直接引入源文件](#直接引入源文件)。 |
 | 新增或修改组件 | 阅读[贡献指南](CONTRIBUTING.md)，编辑源文件后[重新构建并验证](#维护与验证)。 |
+
+在任一离线预览或 `index.html` 中，点击右上角的 **English** 或 **中文** 切换语言，保留当前筛选和分组。通过 HTTP(S) 访问时，用 `index.html?lang=en#web/data` 直达英文数据管理示例。
+
+点击代码图标可复制当前语言的 HTML。复用英文示例时，在目标页面设置 `<html lang="en">`，让交互提示也显示英文。`ui.json`、npm API 返回的示例与 [DESIGN.md](DESIGN.md) 仍使用中文。
 
 安装后，在 Node.js 中读取 `require("ai-ui-guidelines/components/registry.json").components` 即可获得有序清单。需要完整组件时，用 `require("ai-ui-guidelines").getComponent("web-table")` 按 ID 获取。
 
-本库主要参考 [Apple 人机界面指南](https://developer.apple.com/design/human-interface-guidelines/)，独立实现适合浏览器的交互。官网页面突出产品和文章，工作区把操作放在数据旁。系统字体、间距、颜色和圆角由 [CSS 设计变量](styles/tokens.css) 统一管理。[视觉规范](DESIGN.md) 说明布局、文字、图表和可访问性要求，并记录 Material 3、Ant Design、Semi Design、ECharts、TradingView Lightweight Charts 等[参考资料的使用范围](DESIGN.md#官方资料与采用范围)。
+## 各平台如何使用
+
+[前端设计规范](DESIGN.md) 主要参考 [Apple 人机界面指南](https://developer.apple.com/design/human-interface-guidelines/)，并说明 Material 3、Ant Design、Semi Design 等[资料的使用范围](DESIGN.md#官方资料与采用范围)。各端共享信息层级、组件状态、图表含义和可访问性要求。应用可读取 [tokens.json](tokens.json)，将设计变量映射到本端主题、尺寸单位和字号缩放规则。
+
+可直接运行的参考实现面向浏览器。HTML 定义结构，CSS 决定外观，JavaScript 演示交互。仓库未提供各平台的原生组件包。
+
+| 目标平台 | 复用与适配方式 |
+| --- | --- |
+| Web | 复用 HTML、CSS 和交互脚本。React、Vue 项目将事件和状态移入框架。 |
+| 混合应用 WebView | 网页部分可复用 Web 实现。在宿主应用内验证安全区、软键盘、返回操作和文件访问。 |
+| 原生 iOS / Android | 用 SwiftUI、UIKit 或 Jetpack Compose 实现对应控件，适配系统字号、手势和读屏。 |
+| Flutter / React Native | 将变量映射到主题，用框架组件实现布局、状态和无障碍语义。 |
+| 桌面客户端 | Electron、Tauri 的网页视图可复用 Web 实现。原生窗口使用平台控件，并验证窗口缩放、快捷键和焦点顺序。 |
+| 小程序 | 使用目标平台的模板、样式和事件系统，按宿主支持情况选择图表绘制和文件导出方式。 |
+
+以[开关](components/forms/switch.html)为例，Web 使用 `role="switch"` 的复选框，SwiftUI 可用 `Toggle`，Jetpack Compose 可用 `Switch`。各端都应让设置立即生效，并让读屏软件读出设置名称和开关状态。
 
 ## 组件目录
 
@@ -51,7 +70,7 @@ Web design guidelines and 80 HTML components for developers and AI coding assist
 | `#web/data` | 按状态筛选数据表格，用文件树浏览目录，从穿梭框选择字段。 |
 | `#web/forms` | 试用拖放上传、侧边抽屉、可搜索多选框、日期区间、命令面板和操作菜单。上传示例只显示本地文件名和大小。 |
 
-官网示例参考 [Apple 中国 Mac 页面](https://www.apple.com.cn/mac/) 的产品层级和 [Google Design](https://design.google/) 的图文编排。产品与文章均为虚构。两张演示图已内嵌到 `preview.html` 和 `ui.json`。从 `index.html` 复制这两个示例时，请一并复制对应的 `demo/*.webp` 或换成自己的图片。
+官网示例参考 [Apple 中国 Mac 页面](https://www.apple.com.cn/mac/) 的产品层级和 [Google Design](https://design.google/) 的图文编排。产品与文章均为虚构。两张演示图已内嵌到两份离线预览和 `ui.json`。从 `index.html` 复制这两个示例时，请一并复制对应的 `demo/*.webp` 或换成自己的图片。
 
 ![产品首屏与规格入口](demo/web.png)
 
@@ -90,12 +109,12 @@ curl -fL https://raw.githubusercontent.com/qascw159/ai-ui-guidelines/main/ui.jso
 `ui.json` 的 `guidelines` 包含 [AGENTS.md](AGENTS.md) 与 [DESIGN.md](DESIGN.md)。接入现有项目时，请合并适用的规则，保留项目原有约定。将下面提示词的第一行换成自己的需求。
 
 ```text
-请实现一个让用户查看持仓、按涨跌幅排序并查看分时价格的页面。
-读取 ui.json 和随附的规范，保留现有框架与接口。
-从 components 中按 usage 选择组件，沿用 html 的结构、类名和标签关联。
-按顺序引入 styles 中的 tokens.css 和 components.css，参考 javascript 绑定交互。
+请在当前项目中实现持仓界面，支持按涨跌幅排序和查看分时价格。
+确认目标平台，保留现有框架与接口。读取 ui.json 和随附规范，按 usage 选择组件。
+Web 端保留 html 结构、类名和标签关联，依次引入 tokens.css 和 components.css，参考 javascript 绑定交互。
+其他平台按设计变量、信息层级和状态选用对应控件，适配本端单位、导航和无障碍语义。
 按 states 补齐适用的状态。金融数据注明时间、币种和比较基准，示例标为模拟数据。
-在 360、768、1440 px 下检查两种主题、键盘操作与长文本。
+在目标设备上检查两种主题、字号缩放和输入方式。Web 端覆盖 360、768、1440 px。
 交付时列出复用的组件 ID、偏离规范的原因和实际验证结果。
 ```
 
@@ -128,7 +147,7 @@ console.log(getComponent("web-table")?.html);
 console.log(tokens.light["--ui-primary"], styles["tokens.css"]);
 ```
 
-未知 ID 返回 `undefined`。CommonJS 可用 `const { getComponent } = require("ai-ui-guidelines")`。完整规范位于 `ai-ui-guidelines/ui.json`，本地预览位于 `node_modules/ai-ui-guidelines/preview.html`。
+未知 ID 返回 `undefined`。CommonJS 可用 `const { getComponent } = require("ai-ui-guidelines")`。完整规范位于 `ai-ui-guidelines/ui.json`。安装后可从 `node_modules/ai-ui-guidelines/` 打开 `preview.html` 或 `preview.en.html`。
 
 若客户端构建工具支持导入 CSS，按下列顺序引入样式。演示脚本只需在浏览器中、组件挂载后执行一次。
 
@@ -163,9 +182,10 @@ await import("ai-ui-guidelines/styles/behaviors.js");
 | [components/registry.json](components/registry.json) | `components` 数组决定展示顺序。维护 `id`、`name`、`label`、`category`、`usage`、`states`。Web 组件还需指定 `group`。按需设置 `wide`、`research`。 |
 | `components/<目录>/<id>.html` | 每个组件一个纯 HTML 片段，例如 [components/web/web-table.html](components/web/web-table.html)。 |
 | [demo/index.template.html](demo/index.template.html) | 预览目录的页面外壳，包含导航、筛选区和组件展示区。 |
+| [locales/en/](locales/en/) | 目录、示例、使用说明和状态的英文译文。 |
 | [styles/](styles/) | 设计变量、组件样式和示例交互。 |
 
-修改源文件或规范文档后，在仓库根目录重新构建并运行无需浏览器的检查。`index.html`、`ui.json` 和 `preview.html` 均由构建生成，请勿手动编辑。
+修改源文件或规范文档后，在仓库根目录重新构建并运行无需浏览器的检查。`index.html`、`ui.json`、`tokens.json`、`preview.html` 和 `preview.en.html` 均由构建生成，请勿手动编辑。
 
 ```sh
 npm run build
